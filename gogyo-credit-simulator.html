@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고교학점제 시간표 시뮬레이터</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f2f6fb;color:#1e2a3a;height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(120deg,#2563eb,#0ea5a4);color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}header .sub{font-size:12px;opacity:.92}
+header input{border:none;border-radius:999px;padding:8px 14px;font-size:14px;outline:none}
+#name{width:110px}#field{width:230px}
+main{flex:1;display:grid;grid-template-columns:300px 1fr 265px;gap:10px;padding:10px;min-height:0}
+.panel{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,60,110,.08);padding:12px;display:flex;flex-direction:column;min-height:0}
+.panel h2{font-size:15px;margin:0 0 8px}
+.legend{display:flex;gap:5px;flex-wrap:wrap;font-size:11px;margin-bottom:8px}
+.legend span{padding:2px 8px;border-radius:999px;color:#fff}
+#subjects{overflow-y:auto;padding-right:4px}
+.group{font-weight:700;font-size:13px;margin:10px 0 4px;color:#2563eb}
+.subj{display:inline-block;margin:2px;padding:5px 9px;border-radius:999px;font-size:12.5px;cursor:pointer;border:1.5px solid;background:#fff;transition:.15s}
+.subj:hover{transform:translateY(-1px)}
+.subj.used{opacity:.32;pointer-events:none;text-decoration:line-through}
+.t-공통{border-color:#64748b;color:#475569}.t-일반선택{border-color:#3b82f6;color:#1d4ed8}
+.t-진로선택{border-color:#f59e0b;color:#b45309}.t-융합선택{border-color:#8b5cf6;color:#6d28d9}
+.bg-공통{background:#64748b}.bg-일반선택{background:#3b82f6}.bg-진로선택{background:#f59e0b}.bg-융합선택{background:#8b5cf6}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:8px;flex:1;min-height:0}
+.sem{border:2px dashed #cbd5e1;border-radius:14px;padding:8px;overflow-y:auto;background:#fbfdff}
+.sem h3{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between}
+.sem h3 b{color:#2563eb}
+.sem .note1{font-size:11px;color:#64748b;background:#eff6ff;border-radius:8px;padding:4px 7px;margin:-2px 0 6px}
+.semtarget{height:6px;background:#e2e8f0;border-radius:999px;position:relative;margin:0 0 7px}
+.semtarget i{display:block;height:100%;background:#3b82f6;border-radius:999px}
+.semtarget.over i{background:#f59e0b}.semtarget.toomuch i{background:#ef4444}
+.req{margin-top:8px;border-top:1px solid #e2e8f0;padding-top:8px}
+.req h3{font-size:13px;margin:0 0 4px}
+.minibar{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:2px 0 6px}
+.minibar i{display:block;height:100%;background:#0ea5a4;border-radius:999px;transition:.3s}
+.standard{font-size:11.5px;color:#64748b;background:#f8fafc;border-radius:8px;padding:6px 8px;margin:6px 0}
+.chip{display:flex;justify-content:space-between;align-items:center;color:#fff;border-radius:9px;padding:4px 8px;margin:3px 0;font-size:12.5px}
+.chip button{background:none;border:none;color:#fff;cursor:pointer;font-size:13px;padding:0 2px}
+.chip.fixed{opacity:.85}
+.bar{height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#0ea5a4);border-radius:999px;transition:.3s}
+.stat{font-size:13px;margin:5px 0;display:flex;justify-content:space-between}
+.warn{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:7px 9px;font-size:12.5px;margin:5px 0}
+.ok{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:10px;padding:7px 9px;font-size:12.5px;margin:5px 0}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.btns button{flex:1;border:none;border-radius:999px;padding:9px 6px;font-size:13px;cursor:pointer;background:#2563eb;color:#fff;font-weight:700}
+.btns button.alt{background:#e2e8f0;color:#334155}
+footer{font-size:11px;color:#64748b;padding:0 16px 8px;display:flex;justify-content:space-between}
+#modal{position:fixed;inset:0;background:rgba(15,30,55,.45);display:none;align-items:center;justify-content:center;z-index:9}
+#modal .box{background:#fff;border-radius:18px;padding:20px;width:320px;text-align:center}
+#modal h3{margin:0 0 4px}#modal p{font-size:12.5px;color:#64748b;margin:0 0 12px}
+#modal .sems{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#modal .sems button{border:2px solid #3b82f6;background:#eff6ff;border-radius:12px;padding:10px 0;font-size:14px;cursor:pointer;font-weight:700;color:#1d4ed8}
+#modal .cancel{margin-top:12px;background:none;border:none;color:#64748b;cursor:pointer}
+.fieldChips{display:flex;gap:5px;flex-wrap:wrap;width:100%}
+.fieldChips button{border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;font-weight:700}
+.fieldChips button:hover{background:rgba(255,255,255,.3)}
+.fieldChips button.on{background:#fff;color:#1d4ed8;border-color:#fff}
+#recoBar{display:none;width:100%;background:rgba(255,255,255,.94);color:#1e2a3a;border-radius:12px;padding:8px 12px}
+#recoBar .rt{font-size:13px;font-weight:800;color:#b45309;margin-right:6px}
+#recoBar .note{font-size:11.5px;color:#64748b;margin-left:6px}
+.recoChip{display:inline-block;margin:2px;padding:4px 10px;border-radius:999px;font-size:12.5px;cursor:pointer;border:2px solid #f59e0b;background:#fffbeb;font-weight:700;color:#92400e}
+.recoChip:hover{background:#fef3c7}
+.recoChip.used{opacity:.4;pointer-events:none;text-decoration:line-through}
+.subj.reco{border-width:2.5px;background:#fffbeb;box-shadow:0 0 0 2px #fde68a}
+.subj .badge{display:inline-block;background:#f59e0b;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:0 6px;margin-left:5px;vertical-align:1px}
+@media print{header input,.btns,#subjectsPanel,.fieldChips,#recoBar{display:none}main{grid-template-columns:1fr 265px}}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}body{height:auto}#grid{grid-template-columns:repeat(2,1fr)}#subjects{max-height:300px}}
+</style></head><body>
+<header>
+ <div><h1>🎓 고교학점제 시간표 시뮬레이터</h1><div class="sub">과목을 눌러 학기에 넣어 보세요 · 졸업 192학점(교과 174 + 창체 18)</div></div>
+ <input id="name" placeholder="이름 (선택)"><input id="field" placeholder="관심 분야 / 희망 전공 (예: 의사, 기계, 심리)">
+ <div class="fieldChips" id="fieldChips"></div>
+ <div id="recoBar"></div>
+</header>
+<main>
+ <section class="panel" id="subjectsPanel"><h2>📚 과목 고르기</h2>
+  <div class="legend"><span class="bg-공통">공통</span><span class="bg-일반선택">일반선택</span><span class="bg-진로선택">진로선택</span><span class="bg-융합선택">융합선택</span></div>
+  <div id="subjects"></div>
+  <div style="font-size:11.5px;color:#64748b;margin-top:8px">기본수학·기본영어는 공통수학·공통영어의 대안 과목이에요. 학교마다 학점 배정은 다를 수 있어요.</div>
+ </section>
+ <section class="panel"><h2>🗓️ 나의 3개년 시간표</h2><div id="grid"></div></section>
+ <section class="panel"><h2>✅ 학점 검사</h2>
+  <div class="stat"><span>총학점 (창체 18 포함)</span><b id="total">0 / 192</b></div>
+  <div class="bar"><i id="bar" style="width:0%"></i></div>
+  <div class="stat"><span>교과 학점</span><b id="gyogwa">0 / 174</b></div>
+  <div class="stat"><span>국어·수학·영어 합계</span><b id="kme">0 / 81 이하</b></div>
+  <div class="stat"><span>진로선택</span><b id="jinro">0과목</b></div>
+  <div class="stat"><span>융합선택</span><b id="yunghap">0과목</b></div>
+  <div class="standard">한 학기 교과 29학점 + 창체 3학점 = 32학점이 표준이에요.</div>
+  <div class="req"><h3>📌 필수 이수 체크</h3>
+   <div class="stat"><span>체육</span><b id="reqPE">0 / 10학점</b></div><div class="minibar"><i id="barPE" style="width:0%"></i></div>
+   <div class="stat"><span>예술</span><b id="reqArt">0 / 10학점</b></div><div class="minibar"><i id="barArt" style="width:0%"></i></div>
+   <div class="stat"><span>기가·정보·제2외국어·교양 등</span><b id="reqEtc">0 / 16학점</b></div><div class="minibar"><i id="barEtc" style="width:0%"></i></div>
+  </div>
+  <div id="msgs" style="overflow-y:auto"></div>
+  <div class="btns"><button onclick="copyResult()">📋 결과 복사</button><button class="alt" onclick="window.print()">🖨️ 인쇄</button><button class="alt" onclick="resetAll()">↺ 초기화</button></div>
+ </section>
+</main>
+<footer><span>제작: 용이중학교 빈지연</span><span>출처: 2022 개정 교육과정 보통교과 · 교육부 고교학점제 안내</span></footer>
+<div id="modal"><div class="box"><h3 id="mTitle"></h3><p id="mInfo"></p><div class="sems" id="mSems"></div><button class="cancel" onclick="closeModal()">취소</button></div></div>
+<script>
+const DATA=[
+["국어",[["공통",["공통국어1","공통국어2"]],["일반선택",["화법과 언어","독서와 작문","문학"]],["진로선택",["주제 탐구 독서","문학과 영상","직무 의사소통"]],["융합선택",["독서 토론과 글쓰기","매체 의사소통","언어생활 탐구"]]]],
+["수학",[["공통",["공통수학1","공통수학2"]],["일반선택",["대수","미적분Ⅰ","확률과 통계"]],["진로선택",["기하","미적분Ⅱ","경제 수학","인공지능 수학","직무 수학"]],["융합선택",["수학과 문화","실용 통계","수학과제 탐구"]]]],
+["영어",[["공통",["공통영어1","공통영어2"]],["일반선택",["영어Ⅰ","영어Ⅱ","영어 독해와 작문"]],["진로선택",["영미 문학 읽기","영어 발표와 토론","심화 영어","심화 영어 독해와 작문","직무 영어"]],["융합선택",["실생활 영어 회화","미디어 영어","세계 문화와 영어"]]]],
+["사회",[["공통",["한국사1","한국사2","통합사회1","통합사회2"]],["일반선택",["세계시민과 지리","세계사","사회와 문화","현대사회와 윤리"]],["진로선택",["한국지리 탐구","도시의 미래 탐구","동아시아 역사 기행","정치","법과 사회","경제","윤리와 사상","인문학과 윤리","국제 관계의 이해"]],["융합선택",["여행지리","역사로 탐구하는 현대 세계","사회문제 탐구","금융과 경제생활","윤리문제 탐구","기후변화와 지속가능한 세계"]]]],
+["과학",[["공통",["통합과학1","통합과학2","과학탐구실험1","과학탐구실험2"]],["일반선택",["물리학","화학","생명과학","지구과학"]],["진로선택",["역학과 에너지","전자기와 양자","물질과 에너지","화학 반응의 세계","세포와 물질대사","생물의 유전","지구시스템과학","행성우주과학"]],["융합선택",["과학의 역사와 문화","기후변화와 환경생태","융합과학 탐구"]]]],
+["체육",[["일반선택",["체육1","체육2"]],["진로선택",["운동과 건강","스포츠 문화","스포츠 과학"]],["융합선택",["스포츠 생활1","스포츠 생활2"]]]],
+["예술",[["일반선택",["음악","미술","연극"]],["진로선택",["음악 연주와 창작","음악 감상과 비평","미술 창작","미술 감상과 비평"]],["융합선택",["음악과 미디어","미술과 매체"]]]],
+["기술·가정/정보",[["일반선택",["기술·가정","정보"]],["진로선택",["로봇과 공학세계","생활과학 탐구","인공지능 기초","데이터 과학"]],["융합선택",["창의 공학 설계","지식 재산 일반","생애 설계와 자립","이동발달과 부모","소프트웨어와 생활"]]]],
+["제2외국어/한문",[["일반선택",["독일어","프랑스어","스페인어","중국어","일본어","러시아어","아랍어","베트남어","한문"]],["진로선택",["제2외국어 회화","심화 제2외국어","한문 고전 읽기"]],["융합선택",["제2외국어권 문화","언어생활과 한자"]]]],
+["교양",[["일반선택",["진로와 직업","생태와 환경"]],["진로선택",["인간과 철학","논리와 사고","인간과 심리","교육의 이해","삶과 종교","보건"]],["융합선택",["인간과 경제활동","논술"]]]]
+];
+const SEMS=["1-1","1-2","2-1","2-2","3-1","3-2"];
+const SUB={}; // name -> {group,type,credit}
+DATA.forEach(([g,types])=>types.forEach(([t,names])=>names.forEach(n=>{
+ let c=4;
+ if(["체육","예술","교양"].includes(g))c=3;
+ if(n.startsWith("한국사"))c=3;
+ if(n.startsWith("과학탐구실험"))c=1;
+ SUB[n]={group:g,type:t,credit:c};
+})));
+const FIXED={"공통국어1":0,"공통수학1":0,"공통영어1":0,"한국사1":0,"통합사회1":0,"통합과학1":0,"과학탐구실험1":0,
+"공통국어2":1,"공통수학2":1,"공통영어2":1,"한국사2":1,"통합사회2":1,"통합과학2":1,"과학탐구실험2":1};
+const PREREQ={"미적분Ⅰ":"대수","미적분Ⅱ":"미적분Ⅰ","영어Ⅱ":"영어Ⅰ","심화 영어":"영어Ⅱ",
+"역학과 에너지":"물리학","전자기와 양자":"물리학","물질과 에너지":"화학","화학 반응의 세계":"화학",
+"세포와 물질대사":"생명과학","생물의 유전":"생명과학","지구시스템과학":"지구과학","행성우주과학":"지구과학",
+"기하":"대수","확률과 통계":"대수"};
+let state={name:"",field:"",place:{}};
+try{const s=localStorage.getItem("gogyo-sim");if(s)state=JSON.parse(s);}catch(e){}
+Object.assign(state.place,{}); // keep saved
+let pending=null;
+function save(){state.name=document.getElementById("name").value;state.field=document.getElementById("field").value;
+ try{localStorage.setItem("gogyo-sim",JSON.stringify(state));}catch(e){}}
+
+const RECO={
+"의학·보건":{kw:["의사","간호","의학","보건","약사","약학","치과","한의","수의","물리치료","작업치료","임상","방사선","응급","의료","병원","재활"],
+ subj:["화학","생명과학","세포와 물질대사","생물의 유전","물질과 에너지","화학 반응의 세계","확률과 통계","보건","인간과 심리","영어 독해와 작문"]},
+"공학·로봇":{kw:["기계","전기","전자","건축","토목","로봇","공학","자동차","항공","조선","산업공학","엔지니어","반도체","메카트로닉스"],
+ subj:["물리학","대수","미적분Ⅰ","기하","역학과 에너지","전자기와 양자","로봇과 공학세계","창의 공학 설계","정보","데이터 과학"]},
+"컴퓨터·AI":{kw:["컴퓨터","프로그래밍","코딩","소프트웨어","인공지능","ai","데이터","게임","개발자","정보보안","해킹","앱"],
+ subj:["정보","인공지능 기초","데이터 과학","인공지능 수학","확률과 통계","대수","소프트웨어와 생활","미적분Ⅰ","창의 공학 설계","수학과제 탐구"]},
+"자연과학":{kw:["물리","화학","생명","지구과학","천문","수학","과학자","연구","생물","우주"],
+ subj:["물리학","화학","생명과학","지구과학","대수","미적분Ⅰ","확률과 통계","융합과학 탐구","행성우주과학","지구시스템과학"]},
+"인문·어문":{kw:["문학","역사","철학","언어","영어","국어","어문","번역","통역","인문","작가","시인"],
+ subj:["문학","독서와 작문","화법과 언어","주제 탐구 독서","문학과 영상","세계사","동아시아 역사 기행","윤리와 사상","인간과 철학","제2외국어 회화"]},
+"사회·법·행정":{kw:["법","행정","정치","사회","경찰","공무원","외교","국제","사회복지","변호사","검사","판사","군인"],
+ subj:["정치","법과 사회","사회와 문화","현대사회와 윤리","국제 관계의 이해","경제","사회문제 탐구","논술","인간과 심리","세계시민과 지리"]},
+"경영·경제":{kw:["경영","경제","마케팅","회계","금융","창업","무역","은행","증권","사업","ceo"],
+ subj:["경제","확률과 통계","경제 수학","금융과 경제생활","인간과 경제활동","사회와 문화","직무 의사소통","데이터 과학","실용 통계","논술"]},
+"교육":{kw:["교사","선생님","교육","유아","초등","상담","심리","교수","사범"],
+ subj:["교육의 이해","인간과 심리","사회와 문화","독서 토론과 글쓰기","화법과 언어","생애 설계와 자립","이동발달과 부모","논리와 사고","진로와 직업"]},
+"예술·디자인":{kw:["미술","디자인","음악","연극","영화","패션","예술","화가","작곡","공연","무용"],
+ subj:["미술","미술 창작","미술 감상과 비평","미술과 매체","음악","음악 연주와 창작","음악 감상과 비평","음악과 미디어","연극","매체 의사소통"]},
+"체육·스포츠":{kw:["체육","스포츠","운동","선수","트레이너","축구","야구","농구","수영","태권도"],
+ subj:["체육1","체육2","운동과 건강","스포츠 문화","스포츠 과학","스포츠 생활1","스포츠 생활2","보건","인간과 심리","생명과학"]},
+"미디어·언론":{kw:["기자","방송","미디어","언론","영상","pd","광고","유튜버","크리에이터","홍보"],
+ subj:["매체 의사소통","문학과 영상","화법과 언어","독서와 작문","사회와 문화","정치","음악과 미디어","미술과 매체","언어생활 탐구","논술"]},
+"환경·에너지":{kw:["환경공학","환경","에너지","기후","생태","신재생","태양광","수소","탄소","지구온난화"],
+ subj:["생태와 환경","기후변화와 환경생태","기후변화와 지속가능한 세계","지구과학","화학","생명과학","지구시스템과학","융합과학 탐구","사회문제 탐구","데이터 과학"]}
+};
+let recoField=null;
+function matchField(text){
+ const t=(text||"").trim().toLowerCase(); if(!t)return null;
+ let best=null,bestScore=0;
+ Object.entries(RECO).forEach(([f,d])=>{
+  let score=0;
+  if(t===f.toLowerCase())score+=10;
+  f.split("·").forEach(part=>{if(part&&t.includes(part.toLowerCase()))score+=3;});
+  d.kw.forEach(k=>{if(t.includes(k))score+=2;});
+  if(score>bestScore){bestScore=score;best=f;}
+ });
+ return bestScore>0?best:null;
+}
+function recoSubjects(){return recoField?RECO[recoField].subj:[];}
+function renderFieldChips(){
+ const el=document.getElementById("fieldChips");el.innerHTML="";
+ Object.keys(RECO).forEach(f=>{
+  const b=document.createElement("button");b.textContent=f;
+  if(f===recoField)b.className="on";
+  b.onclick=()=>{document.getElementById("field").value=f;updateReco();save();};
+  el.appendChild(b);
+ });
+}
+function renderRecoBar(){
+ const bar=document.getElementById("recoBar");
+ if(!recoField){bar.style.display="none";bar.innerHTML="";return;}
+ bar.style.display="block";bar.innerHTML="";
+ const t=document.createElement("span");t.className="rt";t.textContent="⭐ "+recoField+" 추천 과목";bar.appendChild(t);
+ recoSubjects().forEach(n=>{
+  const c=document.createElement("span");c.className="recoChip";c.textContent=n;
+  if(n in FIXED||n in state.place){c.classList.add("used");c.textContent=n+" ✓";}
+  else c.onclick=()=>openModal(n);
+  bar.appendChild(c);
+ });
+ const note=document.createElement("span");note.className="note";
+ note.textContent="추천은 안내일 뿐이에요. 내 관심에 맞게 자유롭게 골라요.";
+ bar.appendChild(note);
+}
+function updateReco(){
+ recoField=matchField(document.getElementById("field").value);
+ renderFieldChips();renderRecoBar();renderSubjects();
+}
+function renderSubjects(){
+ const el=document.getElementById("subjects");el.innerHTML="";
+ DATA.forEach(([g,types])=>{
+  const d=document.createElement("div");d.className="group";d.textContent=g;el.appendChild(d);
+  types.forEach(([t,names])=>names.forEach(n=>{
+   const b=document.createElement("span");b.className="subj t-"+t;b.textContent=n;
+   if(recoSubjects().includes(n)){b.classList.add("reco");const bd=document.createElement("span");bd.className="badge";bd.textContent="추천";b.appendChild(bd);}
+   if(n in FIXED||n in state.place)b.classList.add("used");
+   b.onclick=()=>openModal(n);el.appendChild(b);
+  }));
+  if(g==="수학")el.insertAdjacentHTML("beforeend",'<div style="font-size:11px;color:#94a3b8;margin:2px 0">대안: 기본수학1 · 기본수학2</div>');
+  if(g==="영어")el.insertAdjacentHTML("beforeend",'<div style="font-size:11px;color:#94a3b8;margin:2px 0">대안: 기본영어1 · 기본영어2</div>');
+ });
+}
+function chip(n,fixed){
+ const s=SUB[n];const d=document.createElement("div");d.className="chip bg-"+s.type+(fixed?" fixed":"");
+ d.innerHTML=`<span>${n} <small>${s.credit}학점</small></span>`+(fixed?"":`<button title="삭제" onclick="removeSubj('${n}')">✕</button>`);
+ return d;
+}
+function renderGrid(){
+ const g=document.getElementById("grid");g.innerHTML="";
+ SEMS.forEach((sem,i)=>{
+  const d=document.createElement("div");d.className="sem";
+  let cr=0;const items=[];
+  Object.entries(FIXED).forEach(([n,s])=>{if(s===i){items.push([n,true]);cr+=SUB[n].credit;}});
+  Object.entries(state.place).forEach(([n,s])=>{if(s===i){items.push([n,false]);cr+=SUB[n].credit;}});
+  d.innerHTML=`<h3>${sem}학기 <b>${cr} / 목표 29학점</b></h3><div class="semtarget${cr>32?" toomuch":cr>29?" over":""}"><i style="width:${Math.min(100,cr/29*100)}%"></i></div>`+(i<2?'<div class="note1">공통 24학점 + 체육·예술·정보 등 약 5학점</div>':"");
+  items.forEach(([n,f])=>d.appendChild(chip(n,f)));
+  g.appendChild(d);
+ });
+}
+function check(){
+ let gyo=0,kme=0,jin=0,yung=0,reqPE=0,reqArt=0,reqEtc=0;const semCr=[0,0,0,0,0,0];const msgs=[];
+ const all={...FIXED,...state.place};
+ Object.entries(all).forEach(([n,s])=>{const c=SUB[n].credit;gyo+=c;semCr[s]+=c;
+  if(["국어","수학","영어"].includes(SUB[n].group))kme+=c;
+  if(SUB[n].type==="진로선택")jin++; if(SUB[n].type==="융합선택")yung++;
+  if(SUB[n].group==="체육")reqPE+=c;
+  if(SUB[n].group==="예술")reqArt+=c;
+  if(["기술·가정/정보","제2외국어/한문","교양"].includes(SUB[n].group))reqEtc+=c;});
+ const total=gyo+18;
+ document.getElementById("total").textContent=total+" / 192";
+ document.getElementById("bar").style.width=Math.min(100,total/192*100)+"%";
+ document.getElementById("gyogwa").textContent=gyo+" / 174";
+ document.getElementById("kme").textContent=kme+" / 81 이하";
+ document.getElementById("jinro").textContent=jin+"과목";
+ document.getElementById("yunghap").textContent=yung+"과목";
+ document.getElementById("reqPE").textContent=reqPE+" / 10학점";
+ document.getElementById("reqArt").textContent=reqArt+" / 10학점";
+ document.getElementById("reqEtc").textContent=reqEtc+" / 16학점";
+ document.getElementById("barPE").style.width=Math.min(100,reqPE/10*100)+"%";
+ document.getElementById("barArt").style.width=Math.min(100,reqArt/10*100)+"%";
+ document.getElementById("barEtc").style.width=Math.min(100,reqEtc/16*100)+"%";
+ if(kme>81)msgs.push(["warn",`⚠️ 국어·수학·영어 합계가 ${kme}학점으로 81학점을 넘어요.`]);
+ semCr.forEach((c,i)=>{if(c>32)msgs.push(["warn",`⚠️ ${SEMS[i]}학기 교과가 ${c}학점이에요. 한 학기 교과 29학점+창체 3학점이 표준이라 너무 많아요.`]);});
+ Object.entries(state.place).forEach(([n,sem])=>{
+  if(sem<2&&["국어","수학","영어","사회","과학"].includes(SUB[n].group)&&SUB[n].type!=="공통")
+   msgs.push(["warn",`⚠️ 1학년은 공통과목 중심이에요. ${n}은(는) 보통 2학년 이후에 들어요.`]);
+ });
+ if(reqPE<10)msgs.push(["warn",`체육 필수 이수까지 ${10-reqPE}학점이 더 필요해요. (10학점)`]);
+ if(reqArt<10)msgs.push(["warn",`예술 필수 이수까지 ${10-reqArt}학점이 더 필요해요. (10학점)`]);
+ if(reqEtc<16)msgs.push(["warn",`기술·가정/정보/제2외국어/한문/교양 필수 이수까지 ${16-reqEtc}학점이 더 필요해요. (16학점)`]);
+ Object.entries(PREREQ).forEach(([n,pre])=>{
+  if(n in state.place){
+   if(!(pre in all))msgs.push(["warn",`⚠️ ${n}을(를) 들으려면 먼저 ${pre}을(를) 넣어야 해요.`]);
+   else if(all[pre]>=state.place[n])msgs.push(["warn",`⚠️ ${n}은(는) ${pre}보다 뒤 학기에 들어야 해요.`]);
+  }});
+ if(total>=192&&kme<=81)msgs.push(["ok","🎉 졸업 학점 192학점을 채웠어요!"]);
+ else if(total<192)msgs.push(["ok",`졸업까지 ${192-total}학점이 더 필요해요. (창체 18학점 포함)`]);
+ if(jin===0)msgs.push(["warn","진로선택 과목을 넣어 희망 전공과 연결해 보세요."]);
+ document.getElementById("msgs").innerHTML=msgs.map(([c,m])=>`<div class="${c}">${m}</div>`).join("");
+ return{gyo,total,kme,reqPE,reqArt,reqEtc};
+}
+function render(){renderFieldChips();renderRecoBar();renderSubjects();renderGrid();check();save();}
+function openModal(n){pending=n;const s=SUB[n];
+ document.getElementById("mTitle").textContent=n;
+ document.getElementById("mInfo").textContent=`${s.group} · ${s.type} · ${s.credit}학점 — 어느 학기에 넣을까요?`;
+ const el=document.getElementById("mSems");el.innerHTML="";
+ SEMS.forEach((sem,i)=>{const b=document.createElement("button");b.textContent=sem+"학기";
+  b.onclick=()=>{state.place[pending]=i;closeModal();render();};el.appendChild(b);});
+ document.getElementById("modal").style.display="flex";}
+function closeModal(){document.getElementById("modal").style.display="none";pending=null;}
+function removeSubj(n){delete state.place[n];render();}
+function resetAll(){if(confirm("시간표를 초기화할까요?")){state.place={};render();}}
+function copyResult(){
+ const{name,field}=state;const{gyo,total,kme,reqPE,reqArt,reqEtc}=check();
+ let t=`[고교학점제 시간표] ${name?name+" ":""}${field?"· 관심 분야: "+field:""}\n`;
+ SEMS.forEach((sem,i)=>{const items=[];
+  Object.entries(FIXED).forEach(([n,s])=>{if(s===i)items.push(n);});
+  Object.entries(state.place).forEach(([n,s])=>{if(s===i)items.push(n);});
+  t+=`${sem}학기: ${items.join(", ")}\n`;});
+ t+=`교과 ${gyo}학점 + 창체 18학점 = 총 ${total}학점 / 192학점, 국·수·영 ${kme}학점 (81 이하)\n필수 이수: 체육 ${reqPE}/10, 예술 ${reqArt}/10, 기술·가정/정보/제2외국어/한문/교양 ${reqEtc}/16`;
+ navigator.clipboard.writeText(t).then(()=>alert("복사했어요! 패들렛에 붙여넣으세요."));
+}
+document.getElementById("name").value=state.name||"";
+document.getElementById("field").value=state.field||"";
+document.getElementById("name").oninput=save;document.getElementById("field").oninput=()=>{save();updateReco();};
+document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal();};
+recoField=matchField(document.getElementById("field").value);
+render();
+</script></body></html>
