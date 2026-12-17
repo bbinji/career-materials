@@ -321,7 +321,10 @@
     <div class="bar">
       <div class="count"><span id="sel-count">0</span> / 10개 선택</div>
       <div class="dots" id="sel-dots"></div>
-      <button class="cta" id="btn-start" disabled>월드컵 시작하기 ⚔️</button>
+      <div style="display:flex;gap:8px">
+        <button class="ghost" id="btn-resume">↩ 지난 시간 내용으로 시작하기</button>
+        <button class="cta" id="btn-start" disabled>월드컵 시작하기 ⚔️</button>
+      </div>
     </div>
   </section>
 
@@ -349,10 +352,19 @@
     <h2>나의 Top 5가 정해졌어요! 🎉</h2>
     <p class="sub">이 중에서 내 삶을 대표할 <b>핵심 키워드 3가지</b>를 정하고, 왜 중요한지 이유를 적어보세요. 키워드는 Top 5에서 골라도 되고, 내 말로 바꿔 써도 돼요.</p>
     <div class="top5" id="top5-row"></div>
+    <div class="name-row" style="margin-bottom:10px">
+      <label for="my-sid-3">학번</label>
+      <input id="my-sid-3" type="text" placeholder="예: 10512" maxlength="10" style="width:110px">
+      <label for="my-name-3">이름</label>
+      <input id="my-name-3" type="text" placeholder="이름을 적어주세요" maxlength="20">
+    </div>
     <div class="kw-rows" id="kw-rows"></div>
     <div class="bar">
-      <span class="hint">키워드 3개를 모두 적으면 선언문을 만들 수 있어요.</span>
-      <button class="cta violet" id="btn-to-declare" disabled>인생 선언문 만들기 ✍️</button>
+      <span class="hint">📌 1차시 마무리: 오늘 내용을 복사해 교재에 적어두세요. 키워드 3개를 모두 적으면 선언문을 만들 수 있어요.</span>
+      <div style="display:flex;gap:8px">
+        <button class="ghost" id="btn-copy-today">📋 오늘 내용 복사</button>
+        <button class="cta violet" id="btn-to-declare" disabled>인생 선언문 만들기 ✍️</button>
+      </div>
     </div>
   </section>
 
@@ -450,7 +462,7 @@ let S = fresh();
 function fresh(){
   return {step:1, selected:[], queue:[], results:[], top5:[],
           keywords:[{kw:"",reason:""},{kw:"",reason:""},{kw:"",reason:""}],
-          name:"", sid:"", life:""};
+          name:"", sid:"", life:"", resume:false};
 }
 let history = [];   // 되돌리기용 스냅샷
 let busy = false;   // 대결 애니메이션 중 중복 클릭 방지
@@ -525,7 +537,7 @@ function startTournament(){
     S.queue.push({a:p[i*2], b:p[i*2+1], phase:"r10",
       label:`10강 ${i+1} / 5경기`,
       guide:"10강에서 이긴 5가지 가치가 나의 <b>Top 5</b>가 됩니다."});
-  S.results = []; S.top5 = []; history = [];
+  S.results = []; S.top5 = []; S.resume = false; history = [];
   S.step = 2;
   render();
 }
@@ -631,13 +643,39 @@ function undo(){
 }
 
 function renderKeywords(){
+  const sidEl = document.getElementById("my-sid-3");
+  sidEl.value = S.sid || "";
+  sidEl.oninput = ()=>{ S.sid = sidEl.value; save(); };
+  const nameEl = document.getElementById("my-name-3");
+  nameEl.value = S.name;
+  nameEl.oninput = ()=>{ S.name = nameEl.value; save(); };
   const medals = ["🥇","🥈","🥉","4위","5위"];
-  document.getElementById("top5-row").innerHTML = S.top5.map((id,i)=>{
-    const v = byId(id);
-    return `<div class="rank ${i===0?"first":""}">
-      <div class="medal">${medals[i]}</div><span class="emo">${v.emo}</span>
-      <div class="nm">${v.id}</div></div>`;
-  }).join("");
+  document.querySelector("#panel-3 h2").textContent = S.resume
+    ? "지난 시간 내용을 입력해 주세요 ↩" : "나의 Top 5가 정해졌어요! 🎉";
+  document.querySelector("#panel-3 .sub").innerHTML = S.resume
+    ? "교재에 적어둔 <b>Top 5를 순위대로 고르고</b>, 핵심 키워드 3가지와 이유를 입력하세요. 다 채우면 선언문 단계로 바로 갈 수 있어요."
+    : "이 중에서 내 삶을 대표할 <b>핵심 키워드 3가지</b>를 정하고, 왜 중요한지 이유를 적어보세요. 키워드는 Top 5에서 골라도 되고, 내 말로 바꿔 써도 돼요.";
+  const top5Row = document.getElementById("top5-row");
+  if(S.resume){
+    top5Row.innerHTML = S.top5.map((id,i)=>`
+      <div class="rank ${i===0?"first":""}">
+        <div class="medal">${medals[i]}</div>
+        <select class="top5-sel" data-i="${i}" style="width:100%;font-family:inherit;font-size:14px;font-weight:800;padding:8px 4px;border-radius:10px;border:1.5px solid var(--line);background:#fdfaf5;color:var(--ink)">
+          <option value="">고르기</option>
+          ${VALUES.map(v=>`<option value="${v.id}" ${v.id===id?"selected":""}>${v.emo} ${v.id}</option>`).join("")}
+        </select>
+      </div>`).join("");
+    top5Row.querySelectorAll(".top5-sel").forEach(sel=>{
+      sel.onchange = ()=>{ S.top5[+sel.dataset.i] = sel.value; save(); renderKeywords(); };
+    });
+  }else{
+    top5Row.innerHTML = S.top5.map((id,i)=>{
+      const v = byId(id);
+      return `<div class="rank ${i===0?"first":""}">
+        <div class="medal">${medals[i]}</div><span class="emo">${v.emo}</span>
+        <div class="nm">${v.id}</div></div>`;
+    }).join("");
+  }
   const rows = document.getElementById("kw-rows");
   rows.innerHTML = "";
   S.keywords.forEach((k,i)=>{
@@ -647,7 +685,7 @@ function renderKeywords(){
       <div class="num">${i+1}</div>
       <div>
         <input class="kw" type="text" maxlength="12" placeholder="핵심 키워드" value="${escapeHtml(k.kw)}">
-        <div class="quick">${S.top5.map(id=>`<button type="button" data-kw="${id}">${byId(id).emo} ${id}</button>`).join("")}</div>
+        <div class="quick">${S.top5.filter(Boolean).map(id=>`<button type="button" data-kw="${id}">${byId(id).emo} ${id}</button>`).join("")}</div>
       </div>
       <input class="reason" type="text" maxlength="80"
         placeholder="이 키워드가 나에게 중요한 이유를 적어보세요" value="${escapeHtml(k.reason)}">`;
@@ -662,8 +700,10 @@ function renderKeywords(){
   syncKwBtn();
 }
 function syncKwBtn(){
+  const top5ok = !S.resume ||
+    (S.top5.length===5 && S.top5.every(Boolean) && new Set(S.top5).size===5);
   document.getElementById("btn-to-declare").disabled =
-    S.keywords.some(k=>!k.kw.trim());
+    S.keywords.some(k=>!k.kw.trim()) || !top5ok;
 }
 function escapeHtml(s){
   return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -724,7 +764,7 @@ function renderCard(){
   if(whoEl) whoEl.textContent = S.name.trim() ? `나 ${S.name.trim()}${josaEun(S.name)}` : "나는";
   const medals = ["🥇","🥈","🥉","4위","5위"];
   document.getElementById("rc-top5").innerHTML =
-    S.top5.map((id,i)=>`<span>${medals[i]} ${byId(id).emo} ${id}</span>`).join("");
+    S.top5.filter(Boolean).map((id,i)=>`<span>${medals[i]} ${byId(id).emo} ${id}</span>`).join("");
   document.getElementById("rc-kw").innerHTML = S.keywords.map((k,i)=>
     `<div><b>키워드 ${i+1}. ${escapeHtml(k.kw)}</b>${k.reason.trim() ? " — " + escapeHtml(k.reason.trim()) : ""}</div>`
   ).join("");
@@ -740,11 +780,43 @@ function cardText(){
   ].join("\n");
 }
 
+function todayText(){
+  const medals = ["🥇 1위","🥈 2위","🥉 3위","4위","5위"];
+  const who = [S.sid.trim(), S.name.trim()].filter(Boolean).join(" ");
+  return [
+    (who ? who + " " : "") + "나의 가치관 월드컵 (1차시)",
+    "",
+    "[나의 Top 5]",
+    ...S.top5.map((id,i)=>id ? `${medals[i]} ${byId(id).emo} ${id}` : `${medals[i]} ○○`),
+    "",
+    "[핵심 키워드 3가지]",
+    ...S.keywords.map((k,i)=>
+      `${i+1}. ${k.kw.trim() || "○○"}${k.reason.trim() ? " — " + k.reason.trim() : ""}`),
+  ].join("\n");
+}
+async function copyText(text, msg){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  toast(msg);
+}
+
 /* ---------- 버튼 ---------- */
 document.getElementById("btn-start").onclick = startTournament;
+document.getElementById("btn-resume").onclick = ()=>{
+  S.resume = true;
+  if(S.top5.length!==5) S.top5 = ["","","","",""];
+  S.step = 3;
+  save(); render();
+};
 document.getElementById("btn-undo").onclick = undo;
 document.getElementById("btn-undo-top").onclick = undo;
 document.getElementById("btn-to-declare").onclick = ()=>{ S.step = 4; render(); };
+document.getElementById("btn-copy-today").onclick = ()=>
+  copyText(todayText(), "📋 복사됐어요! 교재나 메모에 붙여넣어 다음 시간에 이어 쓰세요.");
 document.getElementById("btn-back-kw").onclick = ()=>{ S.step = 3; render(); };
 document.getElementById("btn-print").onclick = ()=>window.print();
 function promptText(){
