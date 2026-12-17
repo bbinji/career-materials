@@ -394,8 +394,8 @@
     <div style="margin:10px 2px 0;font-size:12.5px;line-height:1.6;color:#8a7f72">
       <b style="color:#6b5f4f">🎨 키워드 카드 만들기</b>
       <ol style="margin:2px 0 0;padding-left:20px">
-        <li>프롬프트를 복사해 캔바 AI로 글자 없는 배경 이미지 만들기</li>
-        <li>카드 글자를 복사해 이미지 위에 붙여넣기</li>
+        <li>프롬프트를 복사해 AI 도구(ChatGPT, Gemini, 캔바 AI 등)로 글자 없는 배경 이미지 만들기</li>
+        <li>카드 글자를 복사해 캔바나 미리캔버스에서 이미지 위에 붙여넣기</li>
         <li>글자 위치·크기·색 직접 다듬기</li>
         <li>완성한 카드를 패들렛에 올리기</li>
       </ol>
@@ -765,18 +765,18 @@ document.getElementById("btn-prompt").onclick = async ()=>{
     const ta=document.createElement("textarea"); ta.value=text;
     document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
   }
-  toast(`🎨 복사됐어요! “${text}” 캔바 AI 이미지 생성에 붙여넣으세요.`, 4500);
+  toast(`🎨 복사됐어요! “${text}” AI 도구(ChatGPT, Gemini, 캔바 AI 등)에 붙여넣으세요.`, 4500);
 };
 document.getElementById("btn-copy").onclick = async ()=>{
   const text = cardText();
   try{
     await navigator.clipboard.writeText(text);
-    toast("📋 복사됐어요! 캔바 카드에 글자를 넣어 완성하세요.");
+    toast("📋 복사됐어요! 캔바나 미리캔버스에서 카드에 글자를 넣어 완성하세요.");
   }catch(e){
     const ta = document.createElement("textarea");
     ta.value = text; document.body.appendChild(ta);
     ta.select(); document.execCommand("copy"); ta.remove();
-    toast("📋 복사됐어요! 캔바 카드에 글자를 넣어 완성하세요.");
+    toast("📋 복사됐어요! 캔바나 미리캔버스에서 카드에 글자를 넣어 완성하세요.");
   }
 };
 document.getElementById("btn-reset").onclick = ()=>{
