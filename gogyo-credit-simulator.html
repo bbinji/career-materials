@@ -3,7 +3,7 @@
 <title>고교학점제 시간표 시뮬레이터</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f2f6fb;color:#1e2a3a;height:100vh;display:flex;flex-direction:column}
-header{background:linear-gradient(120deg,#2563eb,#0ea5a4);color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{background:linear-gradient(120deg,#0f766e,#115e59);color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 header h1{font-size:20px;margin:0}header .sub{font-size:12px;opacity:.92}
 header input{border:none;border-radius:999px;padding:8px 14px;font-size:14px;outline:none}
 #name{width:110px}#field{width:230px}
@@ -122,6 +122,97 @@ footer{font-size:12.5px;color:#475569;font-weight:700}
 <style>/* 가시성 보완 */
 .subj .badge{font-size:12px;padding:2px 8px}
 </style>
+
+<style>
+/* 시간표 한눈에 보기: 학기마다 2열×4행=8칸 */
+html,body{max-width:100%;overflow-x:hidden}
+body{height:100dvh}
+header{padding:8px 14px;gap:8px 12px}
+header h1{font-size:19px;line-height:1.2}
+.fieldChips button{padding:4px 10px;font-size:13px}
+#recoBar{padding:6px 10px}
+main{grid-template-columns:285px minmax(0,1fr) 250px;gap:8px;padding:8px}
+.panel{padding:11px;min-width:0}
+#grid{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:7px;overflow:hidden;padding-bottom:0}
+.sem{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:8px}
+.sem h3{flex-wrap:wrap;gap:1px 6px;margin-bottom:5px;font-size:14.5px;line-height:1.25}
+.sem h3 b{white-space:nowrap}
+.semtarget{flex:0 0 6px;margin-bottom:6px}
+.sem .note1{margin-bottom:6px;padding:5px 7px;font-size:12px;line-height:1.35}
+.slots{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.chip,.emptySlot{min-width:0;min-height:0;margin:0;border-radius:8px}
+.chip{position:relative;padding:4px 21px 4px 6px;font-size:13.5px;line-height:1.22;font-weight:800;gap:3px}
+.chip.fixed{padding-right:6px}
+.chipText{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.chip small{font-size:11px;font-weight:800;white-space:nowrap;opacity:.94}
+.chip button{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:17px;padding:0;font-size:15px;line-height:1}
+.slots.many .chip{font-size:12.5px;padding-top:3px;padding-bottom:3px}
+.emptySlot{display:flex;align-items:center;justify-content:center;border:1.5px dashed #c3d0df;background:rgba(255,255,255,.72);color:#9fb0c3;font-size:16px;font-weight:800;line-height:1}
+.subj{max-width:100%;overflow-wrap:anywhere}
+.stat{flex-wrap:wrap;gap:2px 8px}
+.btns button{min-width:0}
+footer{flex-wrap:wrap;gap:2px 12px;padding-bottom:6px}
+@media(max-width:1220px){main{grid-template-columns:250px minmax(0,1fr) 228px}.chip{font-size:13px}}
+@media(max-height:820px) and (min-width:1101px){header{padding-top:7px;padding-bottom:7px}.panel{padding:10px}.sem{padding:7px}.chip{padding-top:3px;padding-bottom:3px}.sem .note1{font-size:11.5px;padding:4px 6px}}
+@media(max-width:1100px){body{height:auto;min-height:100dvh}main{grid-template-columns:minmax(0,1fr)}#grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}.sem{min-height:272px}#subjects{max-height:280px}#msgs{max-height:260px}}
+@media(max-width:700px){header{padding:9px 10px}header input{max-width:100%}#name{width:min(110px,42vw)}#field{width:min(230px,100%)}main{padding:8px;gap:8px}.panel{padding:10px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sem{min-height:0;padding:7px}.sem h3{font-size:13.5px}.sem .note1{font-size:11.5px}.slots{min-height:208px;gap:3px}.chip{font-size:12.8px;padding:4px 19px 4px 5px}.chip.fixed{padding-right:5px}.chip small{font-size:10.5px}}
+@media(max-width:380px){#grid{gap:5px}.sem{padding:6px}.slots{min-height:240px}.chip{font-size:12.3px;line-height:1.18;padding:3px 17px 3px 4px}.chip.fixed{padding-right:4px}.chip button{width:15px;font-size:14px}}
+@media print{body{height:auto;overflow:visible}main{grid-template-columns:minmax(0,1fr) 250px}#grid{overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}.sem{min-height:250px;overflow:visible}.slots{grid-template-rows:none!important;grid-auto-rows:minmax(34px,auto)}.emptySlot{display:none}.chip{font-size:12.5px;padding:4px 6px}}
+</style>
+<style>
+/* 9과목 시간표 + 학점 필터 */
+main{grid-template-columns:272px minmax(0,1fr) 242px;gap:7px}
+.slots{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:4px}
+.chip{padding:4px 18px 4px 5px;font-size:12.7px;line-height:1.18}
+.chip.fixed{padding-right:5px}
+.chip small{display:block;margin-top:1px;font-size:10.5px}
+.chip button{right:2px;width:15px;font-size:14px}
+.slots.many .chip{font-size:11.8px;padding-top:3px;padding-bottom:3px}
+.creditFilter{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 8px;padding:7px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px}
+.creditFilter .cfLabel{font-size:13px;font-weight:800;color:#111827;margin-right:1px}
+.creditFilter button{border:1.5px solid #94a3b8;background:#fff;color:#111827;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;cursor:pointer;line-height:1.25}
+.creditFilter button:hover{background:#e2e8f0}
+.creditFilter button.on{background:#111827;border-color:#111827;color:#fff}
+.subj .creditBadge{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:999px;padding:1px 6px;margin-left:5px;font-size:11.5px;font-weight:800;vertical-align:1px;white-space:nowrap}
+.subj.reco .creditBadge{background:#fef3c7;color:#92400e}
+.recoChip .creditBadge{display:inline-block;background:#fff;color:#92400e;border-radius:999px;padding:0 5px;margin-left:4px;font-size:11px;font-weight:800;white-space:nowrap}
+@media(max-width:1220px){main{grid-template-columns:244px minmax(0,1fr) 224px}.chip{font-size:12.2px}}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,1fr)}.sem{min-height:286px}}
+@media(max-width:700px){.slots{min-height:228px;gap:3px}.chip{font-size:11.9px;padding:3px 16px 3px 4px}.chip.fixed{padding-right:4px}.chip small{font-size:10px}.creditFilter{padding:6px}.creditFilter button{padding:4px 9px}}
+@media(max-width:380px){.slots{min-height:252px}.chip{font-size:11.4px;padding:3px 15px 3px 3px}.chip.fixed{padding-right:3px}.chip button{width:13px;font-size:13px}}
+@media print{.creditFilter{display:none}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.chip{font-size:11.5px;padding:4px 5px}}
+</style>
+<style>
+/* 밝고 알록달록한 과목 구분 색 */
+.legend span{color:#fff!important;font-weight:800;padding:5px 13px;font-size:13.5px;box-shadow:0 2px 6px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.bg-공통{background:linear-gradient(135deg,#38bdf8,#0ea5e9)!important}
+.bg-일반선택{background:linear-gradient(135deg,#3b82f6,#2563eb)!important}
+.bg-진로선택{background:linear-gradient(135deg,#fb923c,#f97316)!important}
+.bg-융합선택{background:linear-gradient(135deg,#c084fc,#9333ea)!important}
+.t-공통{border-color:#0ea5e9!important;color:#0369a1!important;background:#f0f9ff}
+.t-일반선택{border-color:#2563eb!important;color:#1d4ed8!important;background:#eff6ff}
+.t-진로선택{border-color:#f97316!important;color:#c2410c!important;background:#fff7ed}
+.t-융합선택{border-color:#9333ea!important;color:#7e22ce!important;background:#faf5ff}
+.chip{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.22);box-shadow:0 1px 4px rgba(0,0,0,.16)}
+/* 선택 유형별 필터 */
+.typeFilter{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 8px;padding:7px;background:#fff;border:1px solid #cbd5e1;border-radius:12px}
+.typeFilter .tfLabel{font-size:13px;font-weight:800;color:#111827;margin-right:1px}
+.typeFilter button{border:2px solid #94a3b8;background:#fff;color:#334155;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;cursor:pointer;line-height:1.25;transition:transform .12s,box-shadow .12s,background .12s,color .12s}
+.typeFilter button:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.typeFilter button[data-type="공통"]{border-color:#0ea5e9;color:#0369a1;background:#f0f9ff}
+.typeFilter button[data-type="일반선택"]{border-color:#2563eb;color:#1d4ed8;background:#eff6ff}
+.typeFilter button[data-type="진로선택"]{border-color:#f97316;color:#c2410c;background:#fff7ed}
+.typeFilter button[data-type="융합선택"]{border-color:#9333ea;color:#7e22ce;background:#faf5ff}
+.typeFilter button.on{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:0 3px 8px rgba(0,0,0,.24)}
+.typeFilter button[data-type="all"].on{background:#334155;border-color:#334155}
+.typeFilter button[data-type="공통"].on{background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#0369a1}
+.typeFilter button[data-type="일반선택"].on{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:#1d4ed8}
+.typeFilter button[data-type="진로선택"].on{background:linear-gradient(135deg,#ea580c,#c2410c);border-color:#c2410c}
+.typeFilter button[data-type="융합선택"].on{background:linear-gradient(135deg,#9333ea,#7e22ce);border-color:#7e22ce}
+.noSubjects{padding:14px 10px;border:1.5px dashed #cbd5e1;border-radius:12px;background:#f8fafc;color:#475569;font-size:13px;font-weight:700;line-height:1.5;text-align:center}
+@media(max-width:700px){.typeFilter{padding:6px}.typeFilter button{padding:4px 9px}}
+@media print{.typeFilter{display:none}}
+</style>
 </head><body>
 <header>
  <div><h1>🎓 고교학점제 시간표 시뮬레이터</h1><div class="sub">과목을 눌러 학기에 넣어 보세요 · 졸업 192학점(교과 174 + 창체 18)</div></div>
@@ -131,7 +222,8 @@ footer{font-size:12.5px;color:#475569;font-weight:700}
 </header>
 <main>
  <section class="panel" id="subjectsPanel"><h2>📚 과목 고르기</h2>
-  <div class="legend"><span class="bg-공통">공통</span><span class="bg-일반선택">일반선택</span><span class="bg-진로선택">진로선택</span><span class="bg-융합선택">융합선택</span></div>
+  <div class="typeFilter" aria-label="선택 유형별 과목 보기"><span class="tfLabel">유형별</span><button type="button" class="on" data-type="all" aria-pressed="true" onclick="setTypeFilter('all',this)">전체</button><button type="button" data-type="공통" aria-pressed="false" onclick="setTypeFilter('공통',this)">공통</button><button type="button" data-type="일반선택" aria-pressed="false" onclick="setTypeFilter('일반선택',this)">일반선택</button><button type="button" data-type="진로선택" aria-pressed="false" onclick="setTypeFilter('진로선택',this)">진로선택</button><button type="button" data-type="융합선택" aria-pressed="false" onclick="setTypeFilter('융합선택',this)">융합선택</button></div>
+  <div class="creditFilter" aria-label="학점별 과목 보기"><span class="cfLabel">학점별</span><button type="button" class="on" data-credit="all" aria-pressed="true" onclick="setCreditFilter('all',this)">전체</button><button type="button" data-credit="4" aria-pressed="false" onclick="setCreditFilter(4,this)">4학점</button><button type="button" data-credit="3" aria-pressed="false" onclick="setCreditFilter(3,this)">3학점</button><button type="button" data-credit="1" aria-pressed="false" onclick="setCreditFilter(1,this)">1학점</button></div>
   <div id="subjects"></div>
   <div style="font-size:13px;color:#334155;font-weight:600;line-height:1.5;margin-top:8px">기본수학·기본영어는 공통수학·공통영어의 대안 과목이에요. 학교마다 학점 배정은 다를 수 있어요.</div>
  </section>
@@ -165,7 +257,7 @@ const DATA=[
 ["과학",[["공통",["통합과학1","통합과학2","과학탐구실험1","과학탐구실험2"]],["일반선택",["물리학","화학","생명과학","지구과학"]],["진로선택",["역학과 에너지","전자기와 양자","물질과 에너지","화학 반응의 세계","세포와 물질대사","생물의 유전","지구시스템과학","행성우주과학"]],["융합선택",["과학의 역사와 문화","기후변화와 환경생태","융합과학 탐구"]]]],
 ["체육",[["일반선택",["체육1","체육2"]],["진로선택",["운동과 건강","스포츠 문화","스포츠 과학"]],["융합선택",["스포츠 생활1","스포츠 생활2"]]]],
 ["예술",[["일반선택",["음악","미술","연극"]],["진로선택",["음악 연주와 창작","음악 감상과 비평","미술 창작","미술 감상과 비평"]],["융합선택",["음악과 미디어","미술과 매체"]]]],
-["기술·가정/정보",[["일반선택",["기술·가정","정보"]],["진로선택",["로봇과 공학세계","생활과학 탐구","인공지능 기초","데이터 과학"]],["융합선택",["창의 공학 설계","지식 재산 일반","생애 설계와 자립","이동발달과 부모","소프트웨어와 생활"]]]],
+["기술·가정/정보",[["일반선택",["기술·가정","정보"]],["진로선택",["로봇과 공학세계","생활과학 탐구","인공지능 기초","데이터 과학"]],["융합선택",["창의 공학 설계","지식 재산 일반","생애 설계와 자립","아동발달과 부모","소프트웨어와 생활"]]]],
 ["제2외국어/한문",[["일반선택",["독일어","프랑스어","스페인어","중국어","일본어","러시아어","아랍어","베트남어","한문"]],["진로선택",["제2외국어 회화","심화 제2외국어","한문 고전 읽기"]],["융합선택",["제2외국어권 문화","언어생활과 한자"]]]],
 ["교양",[["일반선택",["진로와 직업","생태와 환경"]],["진로선택",["인간과 철학","논리와 사고","인간과 심리","교육의 이해","삶과 종교","보건"]],["융합선택",["인간과 경제활동","논술"]]]]
 ];
@@ -207,7 +299,7 @@ const RECO={
 "경영·경제":{kw:["경영","경제","마케팅","회계","금융","창업","무역","은행","증권","사업","ceo"],
  subj:["경제","확률과 통계","경제 수학","금융과 경제생활","인간과 경제활동","사회와 문화","직무 의사소통","데이터 과학","실용 통계","논술"]},
 "교육":{kw:["교사","선생님","교육","유아","초등","상담","심리","교수","사범"],
- subj:["교육의 이해","인간과 심리","사회와 문화","독서 토론과 글쓰기","화법과 언어","생애 설계와 자립","이동발달과 부모","논리와 사고","진로와 직업"]},
+ subj:["교육의 이해","인간과 심리","사회와 문화","독서 토론과 글쓰기","화법과 언어","생애 설계와 자립","아동발달과 부모","논리와 사고","진로와 직업"]},
 "예술·디자인":{kw:["미술","디자인","음악","연극","영화","패션","예술","화가","작곡","공연","무용"],
  subj:["미술","미술 창작","미술 감상과 비평","미술과 매체","음악","음악 연주와 창작","음악 감상과 비평","음악과 미디어","연극","매체 의사소통"]},
 "체육·스포츠":{kw:["체육","스포츠","운동","선수","트레이너","축구","야구","농구","수영","태권도"],
@@ -218,6 +310,18 @@ const RECO={
  subj:["생태와 환경","기후변화와 환경생태","기후변화와 지속가능한 세계","지구과학","화학","생명과학","지구시스템과학","융합과학 탐구","사회문제 탐구","데이터 과학"]}
 };
 let recoField=null;
+let creditFilter="all";
+let typeFilter="all";
+function setTypeFilter(v,btn){
+ typeFilter=v;
+ document.querySelectorAll(".typeFilter button").forEach(b=>{const on=b===btn;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");});
+ renderSubjects();
+}
+function setCreditFilter(v,btn){
+ creditFilter=v;
+ document.querySelectorAll(".creditFilter button").forEach(b=>{const on=b===btn;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");});
+ renderSubjects();
+}
 function matchField(text){
  const t=(text||"").trim().toLowerCase(); if(!t)return null;
  let best=null,bestScore=0;
@@ -246,8 +350,8 @@ function renderRecoBar(){
  bar.style.display="block";bar.innerHTML="";
  const t=document.createElement("span");t.className="rt";t.textContent="⭐ "+recoField+" 추천 과목";bar.appendChild(t);
  recoSubjects().forEach(n=>{
-  const c=document.createElement("span");c.className="recoChip";c.textContent=n;
-  if(n in FIXED||n in state.place){c.classList.add("used");c.textContent=n+" ✓";}
+  const c=document.createElement("span");c.className="recoChip";c.innerHTML=n+' <span class="creditBadge">'+SUB[n].credit+'학점</span>';
+  if(n in FIXED||n in state.place){c.classList.add("used");c.innerHTML=n+' <span class="creditBadge">'+SUB[n].credit+'학점</span> ✓';}
   else c.onclick=()=>openModal(n);
   bar.appendChild(c);
  });
@@ -261,21 +365,29 @@ function updateReco(){
 }
 function renderSubjects(){
  const el=document.getElementById("subjects");el.innerHTML="";
+ let anyVisible=false;
  DATA.forEach(([g,types])=>{
+  const visible=types
+   .filter(([t])=>typeFilter==="all"||t===typeFilter)
+   .map(([t,names])=>[t,names.filter(n=>creditFilter==="all"||SUB[n].credit===creditFilter)])
+   .filter(([,names])=>names.length);
+  if(!visible.length)return;
+  anyVisible=true;
   const d=document.createElement("div");d.className="group";d.textContent=g;el.appendChild(d);
-  types.forEach(([t,names])=>names.forEach(n=>{
-   const b=document.createElement("span");b.className="subj t-"+t;b.textContent=n;
+  visible.forEach(([t,names])=>names.forEach(n=>{
+   const b=document.createElement("span");b.className="subj t-"+t;b.innerHTML=n+' <span class="creditBadge">'+SUB[n].credit+'학점</span>';
    if(recoSubjects().includes(n)){b.classList.add("reco");const bd=document.createElement("span");bd.className="badge";bd.textContent="추천";b.appendChild(bd);}
    if(n in FIXED||n in state.place)b.classList.add("used");
    b.onclick=()=>openModal(n);el.appendChild(b);
   }));
-  if(g==="수학")el.insertAdjacentHTML("beforeend",'<div style="font-size:12.5px;color:#475569;font-weight:700;margin:3px 0">대안: 기본수학1 · 기본수학2</div>');
-  if(g==="영어")el.insertAdjacentHTML("beforeend",'<div style="font-size:12.5px;color:#475569;font-weight:700;margin:3px 0">대안: 기본영어1 · 기본영어2</div>');
+  if((typeFilter==="all"||typeFilter==="공통")&&(creditFilter==="all"||creditFilter===4)&&g==="수학")el.insertAdjacentHTML("beforeend",'<div style="font-size:12.5px;color:#475569;font-weight:700;margin:3px 0">대안: 기본수학1 · 기본수학2</div>');
+  if((typeFilter==="all"||typeFilter==="공통")&&(creditFilter==="all"||creditFilter===4)&&g==="영어")el.insertAdjacentHTML("beforeend",'<div style="font-size:12.5px;color:#475569;font-weight:700;margin:3px 0">대안: 기본영어1 · 기본영어2</div>');
  });
+ if(!anyVisible)el.innerHTML='<div class="noSubjects">선택한 유형과 학점에 맞는 과목이 없어요.<br>다른 조합으로 골라 보세요.</div>';
 }
 function chip(n,fixed){
  const s=SUB[n];const d=document.createElement("div");d.className="chip bg-"+s.type+(fixed?" fixed":"");
- d.innerHTML=`<span>${n} <small>${s.credit}학점</small></span>`+(fixed?"":`<button title="삭제" onclick="removeSubj('${n}')">✕</button>`);
+ d.innerHTML=`<span class="chipText"><span class="chipName">${n}</span> <small>${s.credit}학점</small></span>`+(fixed?"":`<button title="삭제" onclick="removeSubj('${n}')">✕</button>`);
  return d;
 }
 function renderGrid(){
@@ -285,8 +397,12 @@ function renderGrid(){
   let cr=0;const items=[];
   Object.entries(FIXED).forEach(([n,s])=>{if(s===i){items.push([n,true]);cr+=SUB[n].credit;}});
   Object.entries(state.place).forEach(([n,s])=>{if(s===i){items.push([n,false]);cr+=SUB[n].credit;}});
-  d.innerHTML=`<h3>${sem}학기 <b>${cr} / 목표 29학점</b></h3><div class="semtarget${cr>32?" toomuch":cr>29?" over":""}"><i style="width:${Math.min(100,cr/29*100)}%"></i></div>`+(i<2?'<div class="note1">공통 24학점 + 체육·예술·정보 등 약 5학점</div>':"");
-  items.forEach(([n,f])=>d.appendChild(chip(n,f)));
+  d.innerHTML=`<h3>${sem}학기 <b>${cr}/목표 29학점</b></h3><div class="semtarget${cr>32?" toomuch":cr>29?" over":""}"><i style="width:${Math.min(100,cr/29*100)}%"></i></div>`+(i<2?'<div class="note1">공통 24학점 + 약 5학점 선택</div>':"");
+  const slots=document.createElement("div");slots.className="slots"+(items.length>9?" many":"");
+  slots.style.gridTemplateRows=`repeat(${Math.max(3,Math.ceil(items.length/3))},minmax(0,1fr))`;
+  items.forEach(([n,f])=>slots.appendChild(chip(n,f)));
+  for(let k=items.length;k<9;k++){const e=document.createElement("div");e.className="emptySlot";e.setAttribute("aria-hidden","true");e.textContent="+";slots.appendChild(e);}
+  d.appendChild(slots);
   g.appendChild(d);
  });
 }
