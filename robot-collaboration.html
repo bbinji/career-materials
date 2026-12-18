@@ -45,13 +45,15 @@ h1,h2,h3,nav button,.btn,.jobs button,label,.preview h2,#toast{font-family:'Jua'
 button{font:inherit}h1{font-size:30px;color:#4a3f7a}h2{font-size:24px;color:#4a3f7a}.bin h3{font-size:19px}
 nav button{font-size:17px}.btn{font-size:16px;border-radius:999px}.jobs button{font-size:15.5px}.chip{font-size:15.5px}
 label{font-size:15.5px;color:#5a4f8a}.sub{font-size:14px}
+.card>h2{margin:2px 0 12px}nav button{line-height:1.35;word-break:keep-all}
 @media(max-width:700px){h1{font-size:24px}nav button{font-size:14.5px}}
 </style></head><body><div class="wrap">
 <header><div><h1>🤖 로봇과 함께하는 미래</h1><div class="sub">로봇 협업 시뮬레이터 · 교재 Ⅱ-04 p.28~29</div></div>
 <div><button class="btn ghost" onclick="resumeBox()">↩ 지난 시간 내용으로 시작하기</button><button class="btn ghost" onclick="resetAll()">처음부터</button></div></header>
-<nav><button id="t1" class="on" onclick="step(1)">1단계 협업 나누기</button><button id="t2" onclick="step(2)">2단계 반려 로봇 기획</button><button id="t3" onclick="step(3)">3단계 프롬프트 복사</button></nav>
+<nav><button id="t1" class="on" onclick="step(1)">1. 로봇의 습격? 아니, 협업!</button><button id="t2" onclick="step(2)">2. 나의 단짝, '미래 반려 로봇' 구상하기</button><button id="t3" onclick="step(3)">3. AI 디자이너와 협업하기</button></nav>
 
 <section id="s1" class="card">
+<h2>1. 로봇의 습격? 아니, 협업!</h2>
 <p><b>직업을 고르고, 일 카드를 눌러 선택한 뒤</b> 로봇 칸이나 인간 칸을 눌러 넣어보세요. 반복·정확·위험한 일은 로봇, 창의·공감·판단은 인간이 잘해요.</p>
 <div class="jobs" id="jobs"></div>
 <div class="pool"><b>일 카드</b> <span id="remain"></span><div id="pool"></div></div>
@@ -61,11 +63,11 @@ label{font-size:15.5px;color:#5a4f8a}.sub{font-size:14px}
 </div>
 <button class="btn" onclick="check()">정답 확인</button>
 <button class="btn ghost" onclick="clearJob()">이 직업 다시 하기</button>
-<button class="btn green" onclick="step(2)">다음: 반려 로봇 기획 →</button>
+<button class="btn green" onclick="step(2)">다음: 2. 나의 단짝, '미래 반려 로봇' 구상하기 →</button>
 <div class="msg" id="msg"></div>
 </section>
 
-<section id="s2" class="card hidden"><div class="grid"><div>
+<section id="s2" class="card hidden"><h2>2. 나의 단짝, '미래 반려 로봇' 구상하기</h2><div class="grid"><div>
 <label>학번·이름</label><input id="who" placeholder="예: 30101 홍길동">
 <label>로봇 이름</label><input id="rname" placeholder="예: 단짝이">
 <label>핵심 기능 1 (제어·자동화)</label><input id="f1" placeholder="예: 내 표정을 읽고 응원해 주기">
@@ -74,19 +76,19 @@ label{font-size:15.5px;color:#5a4f8a}.sub{font-size:14px}
 <label>주변 배경</label><input id="bg" placeholder="예: 내 책상, 교실, 우주">
 <label>로봇의 행동</label><input id="act" placeholder="예: 손 흔들기, 공부 지켜보기, 한 바퀴 돌기">
 <button class="btn" onclick="copyToday()">📋 오늘 내용 복사 (1차시 마무리)</button>
-<button class="btn green" onclick="step(3)">다음: 프롬프트 복사 →</button>
-<p class="sub">📌 1차시 마무리: 오늘 내용을 복사해 교재에 적어두세요. 2차시에는 첫 화면 '지난 시간 내용으로 시작하기'로 이어 쓸 수 있어요.</p>
+<button class="btn green" onclick="step(3)">다음: 3. AI 디자이너와 협업하기 →</button>
+<p class="sub">📌 1차시 마무리: “2. 나의 단짝, '미래 반려 로봇' 구상하기” 내용을 복사해 교재에 적어두세요. 2차시에는 첫 화면 '지난 시간 내용으로 시작하기'로 불러와 “3. AI 디자이너와 협업하기”를 이어갈 수 있어요.</p>
 </div><div class="preview" id="preview"></div></div></section>
 
 <section id="s3" class="card hidden">
-<h2>🎬 로봇 영상 만들기</h2>
+<h2>3. AI 디자이너와 협업하기</h2>
 <ol style="line-height:2">
-<li>영상 프롬프트를 복사해 AI 도구(ChatGPT, Gemini, 캔바 AI, Luma AI 등)에 붙여넣어 영상을 만드세요.</li>
+<li>“3. AI 디자이너와 협업하기”: 영상 프롬프트를 복사해 AI 도구(ChatGPT, Gemini, 캔바 AI, Luma AI 등)에 붙여넣어 영상을 만드세요.</li>
 <li>기획서 글자를 복사해 영상과 함께 정리하세요.</li>
 <li>완성한 영상을 패들렛에 올리세요.</li></ol>
 <label>영상 프롬프트</label><textarea id="prompt" rows="4" readonly></textarea>
-<button class="btn" onclick="copyText(promptText(),'AI 도구에 붙여넣으세요.')">🎬 영상 프롬프트 복사</button>
-<button class="btn green" onclick="copyText(planText(),'영상과 함께 정리하세요.')">📋 기획서 글자 복사</button>
+<button class="btn" onclick="copyText(promptText(),'“3. AI 디자이너와 협업하기” AI 도구에 붙여넣으세요.')">🎬 영상 프롬프트 복사</button>
+<button class="btn green" onclick="copyText(planText(),'“2. 나의 단짝, \'미래 반려 로봇\' 구상하기” 내용을 영상과 함께 정리하세요.')">📋 기획서 글자 복사</button>
 <div class="msg" id="msg3"></div>
 </section>
 <footer>제작: 용이중학교 빈지연 · 미래사회와 진로설계 교재 Ⅱ-04 (p.28~29)</footer>
@@ -126,7 +128,7 @@ const F=['who','rname','f1','f2','look','bg','act'];
 F.forEach(id=>{$(id).value=state.form[id]||'';$(id).addEventListener('input',()=>{state.form[id]=$(id).value;save();preview()})});
 function v(id){return $(id).value.trim()}
 function preview(){$('preview').innerHTML=`<h2>🤖 ${v('rname')||'나의 미래 반려 로봇'}</h2><p><b>핵심 기능</b><br>1) ${v('f1')||'-'}<br>2) ${v('f2')||'-'}</p><p><b>모습</b> ${v('look')||'-'}</p><p><b>배경</b> ${v('bg')||'-'}</p><p><b>행동</b> ${v('act')||'-'}</p>`}
-function planText(){return `[나의 미래 반려 로봇 기획서]\n${v('who')}\n로봇 이름: ${v('rname')}\n핵심 기능: 1) ${v('f1')} 2) ${v('f2')}\n모습: ${v('look')}\n배경: ${v('bg')}\n행동: ${v('act')}`}
+function planText(){return `[2. 나의 단짝, '미래 반려 로봇' 구상하기]\n${v('who')}\n로봇 이름: ${v('rname')}\n핵심 기능: 1) ${v('f1')} 2) ${v('f2')}\n모습: ${v('look')}\n배경: ${v('bg')}\n행동: ${v('act')}`}
 function promptText(){return `${v('bg')||'밝은 공간'}에서 ${v('look')||'귀여운 로봇'} 모습의 반려 로봇 '${v('rname')||'로봇'}'이(가) ${v('act')||'손을 흔드는'} 장면을 따뜻하고 희망찬 느낌의 짧은 영상으로 만들어 주세요. 핵심 기능인 ${v('f1')}와 ${v('f2')}가 드러나게 해주세요. 글자는 넣지 마세요.`}
 let toastTimer;
 function toast(m){const el=$('toast');el.textContent=m;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
@@ -135,7 +137,7 @@ async function copyText(t,m){let ok=false;
   try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.focus();a.select();ok=document.execCommand('copy');a.remove()}catch(e2){ok=false}}
  if(ok){toast('✅ 복사됐어요! '+(m||''))}
  else{$('copyFailText').value=t;$('copyFail').style.display='flex';setTimeout(()=>{$('copyFailText').focus();$('copyFailText').select()},50)}}
-function copyToday(){copyText(planText(),'교재에 적어두세요.')}
+function copyToday(){copyText(planText(),'교재에 적어두세요. 다음 시간 “3. AI 디자이너와 협업하기”에서 이어 써요.')}
 function resumeBox(){const t=prompt('지난 시간에 복사한 기획서 내용을 붙여넣으세요.');if(!t)return;
  const get=(k)=>{const m=t.match(new RegExp(k+':\\s*(.+)'));return m?m[1].trim():''};
  const map={rname:get('로봇 이름'),look:get('모습'),bg:get('배경'),act:get('행동')};
