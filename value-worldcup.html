@@ -816,7 +816,7 @@ document.getElementById("btn-undo").onclick = undo;
 document.getElementById("btn-undo-top").onclick = undo;
 document.getElementById("btn-to-declare").onclick = ()=>{ S.step = 4; render(); };
 document.getElementById("btn-copy-today").onclick = ()=>
-  copyText(todayText(), "📋 복사됐어요! 교재나 메모에 붙여넣어 다음 시간에 이어 쓰세요.");
+  copyText(todayText(), "📋 복사됐어요! 교재에 적어두세요. 다음 시간에는 교재를 보고 다시 입력해요.");
 document.getElementById("btn-back-kw").onclick = ()=>{ S.step = 3; render(); };
 document.getElementById("btn-print").onclick = ()=>window.print();
 function promptText(){
