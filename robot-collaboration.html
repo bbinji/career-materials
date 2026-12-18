@@ -49,7 +49,18 @@ nav button{font-size:17px}.btn{font-size:16px;border-radius:999px}.jobs button{f
 label{font-size:15.5px;color:#5a4f8a}.sub{font-size:14px}
 .card>h2{margin:2px 0 12px}nav button{line-height:1.35;word-break:keep-all}
 @media(max-width:700px){h1{font-size:24px}nav button{font-size:14.5px}}
-</style></head><body><div class="wrap">
+</style>
+<style>
+/* 가시성 개선 2026-12-18 */
+body{color:#2f2a45}
+.sub{font-size:15px;color:#4f5875;font-weight:700}
+.chip{font-weight:700}
+.msg{font-size:16px;font-weight:600;color:#37304f}
+.preview{font-size:17px}
+footer{font-size:13.5px;color:#59637d;font-weight:700}
+@media(max-width:700px){nav button{font-size:15px}}
+</style>
+</head><body><div class="wrap">
 <header><div><h1>🤖 로봇과 함께하는 미래</h1><div class="sub">로봇 협업 시뮬레이터 · 교재 Ⅱ-04 p.28~29</div></div>
 <div><button class="btn ghost" onclick="resumeLast()">↩ 지난 시간 내용으로 시작하기</button><button class="btn ghost" onclick="resetAll()">처음부터</button></div></header>
 <nav><button id="t1" class="on" onclick="step(1)">1. 로봇의 습격? 아니, 협업!</button><button id="t2" onclick="step(2)">2. 나의 단짝, '미래 반려 로봇' 구상하기</button><button id="t3" onclick="step(3)">3. AI 디자이너와 협업하기</button></nav>

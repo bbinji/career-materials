@@ -246,6 +246,40 @@
 h1,h2,h3,h4,button,.brand,.title{font-family:'Jua','Gowun Dodum','Apple SD Gothic Neo',sans-serif;font-weight:400;letter-spacing:.01em}
 input,textarea,select{font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
 </style>
+
+<style>
+/* 가시성 개선 2026-12-18 */
+:root{--text-muted:#bcc9da}
+html{font-size:17px}
+body{line-height:1.55}
+.pill{font-size:.82rem;padding:4px 10px;font-weight:700}
+select.job-select,button{font-size:.95rem}
+.call-topbar{font-size:.95rem;font-weight:700}
+.ai-badge{font-size:.86rem;padding:6px 13px}
+.speaker-tag{font-size:.95rem;font-weight:700}
+.source-badge{font-size:.84rem;font-weight:700;color:#8ff0c8}
+.q-chip{font-size:.92rem;font-weight:700;padding:8px 13px;color:#f1f5f9}
+.custom-input-row input{font-size:.98rem}
+.card-box h3{font-size:1rem}
+.db-grid{font-size:.9rem;line-height:1.55}
+.db-item strong{font-size:.82rem;color:#bcc9da}
+.chat-msg{font-size:.98rem;line-height:1.65}
+.chat-msg .chat-name{font-size:.82rem;opacity:1}
+.chat-system{font-size:.88rem;color:#bcc9da;font-weight:700}
+.mat-sub{font-size:.95rem;color:#334155;font-weight:600;line-height:1.6}
+.mat-section h3{font-size:1.02rem}
+.mat-quote,.mat-check{font-size:.98rem}
+.mat-feedback{font-size:.95rem}
+.maker-credit{font-size:.86rem;color:#bcc9da;font-weight:700;padding:8px 12px 10px}
+.home .lead{font-size:1rem;font-weight:600}
+.result-count{font-size:.95rem;font-weight:700}
+.field-badge,.future-badge{font-size:.8rem;padding:4px 10px}
+.job-card .person{font-size:.92rem;font-weight:700}
+.job-card .desc{font-size:.92rem;line-height:1.6;font-weight:600}
+.link-btns a{font-size:.92rem;padding:8px 12px}
+.link-note{font-size:.84rem;line-height:1.55;font-weight:600}
+@media(max-width:560px){.db-grid{font-size:.94rem}}
+</style>
 </head>
 <body>
 
@@ -276,7 +310,7 @@ input,textarea,select{font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Go
   <div class="video-stage">
     <div class="call-topbar">
       <div><span class="rec-dot"></span><strong>채팅 인터뷰 연결됨</strong> · <span id="call-timer">00:00</span></div>
-      <div style="color:#94a3b8; font-size:0.78rem;" id="call-source-note">자료 참고: 커리어넷 · 고용24 (학습용 가상 인터뷰)</div>
+      <div style="color:#bcc9da; font-size:0.9rem; font-weight:600;" id="call-source-note">자료 참고: 커리어넷 · 고용24 (학습용 가상 인터뷰)</div>
     </div>
 
     <div class="avatar-viewport" id="avatar-viewport">
@@ -309,7 +343,7 @@ input,textarea,select{font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Go
     </div>
 
   <div class="card-box chat-card">
-      <h3>💬 채팅 인터뷰 <span style="font-size:0.74rem; color:#94a3b8;">대화 내용은 표지 재료 모으기에 활용됩니다</span></h3>
+      <h3>💬 채팅 인터뷰 <span style="font-size:0.86rem; color:#bcc9da; font-weight:600;">대화 내용은 표지 재료 모으기에 활용됩니다</span></h3>
       <div class="chat-area" id="chat-area" role="log" aria-live="polite" aria-label="가상 직업인과의 채팅 인터뷰"></div>
     <div class="question-panel">
       <div class="preset-btns">
