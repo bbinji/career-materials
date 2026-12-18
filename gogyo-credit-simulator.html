@@ -63,7 +63,9 @@ footer{font-size:11px;color:#64748b;padding:0 16px 8px;display:flex;justify-cont
 .recoChip.used{opacity:.4;pointer-events:none;text-decoration:line-through}
 .subj.reco{border-width:2.5px;background:#fffbeb;box-shadow:0 0 0 2px #fde68a}
 .subj .badge{display:inline-block;background:#f59e0b;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:0 6px;margin-left:5px;vertical-align:1px}
-@media print{header input,.btns,#subjectsPanel,.fieldChips,#recoBar{display:none}main{grid-template-columns:1fr 265px}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:#1e2a3a;color:#fff;padding:13px 26px;border-radius:22px;font-size:14px;font-weight:700;opacity:0;transition:.3s;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media print{header input,.btns,#subjectsPanel,.fieldChips,#recoBar,.toast{display:none}main{grid-template-columns:1fr 265px}}
 @media(max-width:900px){main{grid-template-columns:1fr;height:auto}body{height:auto}#grid{grid-template-columns:repeat(2,1fr)}#subjects{max-height:300px}}
 </style></head><body>
 <header>
@@ -98,6 +100,7 @@ footer{font-size:11px;color:#64748b;padding:0 16px 8px;display:flex;justify-cont
 </main>
 <footer><span>제작: 용이중학교 빈지연</span><span>출처: 2022 개정 교육과정 보통교과 · 교육부 고교학점제 안내</span></footer>
 <div id="modal"><div class="box"><h3 id="mTitle"></h3><p id="mInfo"></p><div class="sems" id="mSems"></div><button class="cancel" onclick="closeModal()">취소</button></div></div>
+<div class="toast" id="toast"></div>
 <script>
 const DATA=[
 ["국어",[["공통",["공통국어1","공통국어2"]],["일반선택",["화법과 언어","독서와 작문","문학"]],["진로선택",["주제 탐구 독서","문학과 영상","직무 의사소통"]],["융합선택",["독서 토론과 글쓰기","매체 의사소통","언어생활 탐구"]]]],
@@ -293,7 +296,25 @@ function copyResult(){
   Object.entries(state.place).forEach(([n,s])=>{if(s===i)items.push(n);});
   t+=`${sem}학기: ${items.join(", ")}\n`;});
  t+=`교과 ${gyo}학점 + 창체 18학점 = 총 ${total}학점 / 192학점, 국·수·영 ${kme}학점 (81 이하)\n필수 이수: 체육 ${reqPE}/10, 예술 ${reqArt}/10, 기술·가정/정보/제2외국어/한문/교양 ${reqEtc}/16`;
- navigator.clipboard.writeText(t).then(()=>alert("복사했어요! 패들렛에 붙여넣으세요."));
+ const done=()=>showToast("✅ 복사됐어요! 패들렛에 붙여넣으세요.");
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(t).then(done).catch(()=>fallbackCopy(t,done));
+ }else fallbackCopy(t,done);
+}
+function showToast(msg){
+ const el=document.getElementById("toast");
+ el.textContent=msg;el.classList.add("show");
+ clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove("show"),2400);
+}
+function fallbackCopy(text,done){
+ const ta=document.createElement("textarea");
+ ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+ document.body.appendChild(ta);ta.focus();ta.select();
+ let ok=false;
+ try{ok=document.execCommand("copy");}catch(e){}
+ ta.remove();
+ if(ok)done();
+ else showToast("복사가 안 됐어요. 다시 한 번 눌러 주세요.");
 }
 document.getElementById("name").value=state.name||"";
 document.getElementById("field").value=state.field||"";
