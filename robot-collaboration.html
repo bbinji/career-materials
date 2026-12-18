@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로봇과 함께하는 미래 - 로봇 협업 시뮬레이터</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:linear-gradient(135deg,#eef6ff,#f3efff);color:#223}
+.wrap{max-width:1180px;margin:0 auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+h1{font-size:26px;margin:4px 0}.sub{color:#667;font-size:13px}
+nav{display:flex;gap:8px;margin:12px 0}
+nav button{flex:1;padding:12px;border:0;border-radius:14px;background:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0001}
+nav button.on{background:#5b6cff;color:#fff}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 24px #3352}
+.hidden{display:none}
+.jobs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.jobs button{padding:9px 14px;border-radius:999px;border:2px solid #dbe3ff;background:#fff;cursor:pointer;font-weight:700}
+.jobs button.on{background:#223;border-color:#223;color:#fff}
+.jobs button.done{border-color:#35b57f}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bin{border-radius:16px;padding:14px;min-height:190px}
+.bin.r{background:#e8f1ff;border:2px dashed #7aa7ff}.bin.h{background:#fff0e6;border:2px dashed #ffb37a}
+.bin h3{margin:0 0 10px}
+.pool{margin:14px 0;background:#f7f8fc;border-radius:16px;padding:14px}
+.chip{display:inline-block;margin:5px;padding:10px 13px;border-radius:999px;background:#fff;border:2px solid #ccd;cursor:pointer;font-weight:600}
+.chip.sel{border-color:#5b6cff;background:#eef0ff}
+.chip.ok{border-color:#35b57f;background:#eafff4}.chip.no{border-color:#ff6b6b;background:#fff0f0}
+.btn{padding:12px 20px;border:0;border-radius:12px;background:#5b6cff;color:#fff;font-weight:800;cursor:pointer;margin:6px 4px 0 0}
+.btn.ghost{background:#eef0f7;color:#334}.btn.green{background:#159a6c}
+.msg{margin-top:12px;padding:12px;border-radius:12px;background:#fff8e6;display:none;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:700;font-size:14px;display:block;margin:10px 0 5px}
+input,textarea,select{width:100%;padding:11px;border:1.5px solid #d5dbe8;border-radius:11px;font:inherit}
+textarea{resize:vertical}
+.preview{background:linear-gradient(135deg,#334,#5b6cff);color:#fff;border-radius:18px;padding:20px;line-height:1.7;min-height:300px}
+.preview h2{margin-top:0}
+footer{text-align:center;color:#889;font-size:12px;margin:14px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#223;color:#fff;padding:14px 22px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 8px 28px #0004;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#copyFail{display:none;position:fixed;inset:0;background:#0007;z-index:100;align-items:center;justify-content:center;padding:16px}
+#copyFail .box{background:#fff;border-radius:18px;padding:20px;max-width:560px;width:100%}
+#copyFail textarea{height:150px;margin:10px 0}
+@media(max-width:700px){.bins,.grid{grid-template-columns:1fr}h1{font-size:21px}nav button{font-size:13px;padding:10px 4px}}
+</style></head><body><div class="wrap">
+<header><div><h1>🤖 로봇과 함께하는 미래</h1><div class="sub">로봇 협업 시뮬레이터 · 교재 Ⅱ-04 p.28~29</div></div>
+<div><button class="btn ghost" onclick="resumeBox()">↩ 지난 시간 내용으로 시작하기</button><button class="btn ghost" onclick="resetAll()">처음부터</button></div></header>
+<nav><button id="t1" class="on" onclick="step(1)">1단계 협업 나누기</button><button id="t2" onclick="step(2)">2단계 반려 로봇 기획</button><button id="t3" onclick="step(3)">3단계 프롬프트 복사</button></nav>
+
+<section id="s1" class="card">
+<p><b>직업을 고르고, 일 카드를 눌러 선택한 뒤</b> 로봇 칸이나 인간 칸을 눌러 넣어보세요. 반복·정확·위험한 일은 로봇, 창의·공감·판단은 인간이 잘해요.</p>
+<div class="jobs" id="jobs"></div>
+<div class="pool"><b>일 카드</b> <span id="remain"></span><div id="pool"></div></div>
+<div class="bins">
+<div class="bin r" onclick="place('r')"><h3>🤖 로봇이 잘하는 일 (자동화)</h3><div id="binR"></div></div>
+<div class="bin h" onclick="place('h')"><h3>🧑 인간이 잘하는 일 (창의·공감)</h3><div id="binH"></div></div>
+</div>
+<button class="btn" onclick="check()">정답 확인</button>
+<button class="btn ghost" onclick="clearJob()">이 직업 다시 하기</button>
+<button class="btn green" onclick="step(2)">다음: 반려 로봇 기획 →</button>
+<div class="msg" id="msg"></div>
+</section>
+
+<section id="s2" class="card hidden"><div class="grid"><div>
+<label>학번·이름</label><input id="who" placeholder="예: 30101 홍길동">
+<label>로봇 이름</label><input id="rname" placeholder="예: 단짝이">
+<label>핵심 기능 1 (제어·자동화)</label><input id="f1" placeholder="예: 내 표정을 읽고 응원해 주기">
+<label>핵심 기능 2</label><input id="f2" placeholder="예: 공부 시간 알려주고 칭찬하기">
+<label>모습 (형태·색·재질·크기)</label><textarea id="look" rows="2" placeholder="예: 둥근 얼굴, 하늘색, 부드러운 실리콘, 책상 위에 올라가는 크기"></textarea>
+<label>주변 배경</label><input id="bg" placeholder="예: 내 책상, 교실, 우주">
+<label>로봇의 행동</label><input id="act" placeholder="예: 손 흔들기, 공부 지켜보기, 한 바퀴 돌기">
+<button class="btn" onclick="copyToday()">📋 오늘 내용 복사 (1차시 마무리)</button>
+<button class="btn green" onclick="step(3)">다음: 프롬프트 복사 →</button>
+<p class="sub">📌 1차시 마무리: 오늘 내용을 복사해 교재에 적어두세요. 2차시에는 첫 화면 '지난 시간 내용으로 시작하기'로 이어 쓸 수 있어요.</p>
+</div><div class="preview" id="preview"></div></div></section>
+
+<section id="s3" class="card hidden">
+<h2>🎬 로봇 영상 만들기</h2>
+<ol style="line-height:2">
+<li>영상 프롬프트를 복사해 AI 도구(ChatGPT, Gemini, 캔바 AI, Luma AI 등)에 붙여넣어 영상을 만드세요.</li>
+<li>기획서 글자를 복사해 영상과 함께 정리하세요.</li>
+<li>완성한 영상을 패들렛에 올리세요.</li></ol>
+<label>영상 프롬프트</label><textarea id="prompt" rows="4" readonly></textarea>
+<button class="btn" onclick="copyText(promptText(),'AI 도구에 붙여넣으세요.')">🎬 영상 프롬프트 복사</button>
+<button class="btn green" onclick="copyText(planText(),'영상과 함께 정리하세요.')">📋 기획서 글자 복사</button>
+<div class="msg" id="msg3"></div>
+</section>
+<footer>제작: 용이중학교 빈지연 · 미래사회와 진로설계 교재 Ⅱ-04 (p.28~29)</footer>
+</div>
+<div id="toast"></div>
+<div id="copyFail"><div class="box"><b>복사가 안 됐어요. 아래 글을 길게 눌러 직접 복사해주세요.</b><textarea id="copyFailText" readonly></textarea><button class="btn" onclick="document.getElementById('copyFail').style.display='none'">닫기</button></div></div>
+<script>
+const JOBS=[
+{n:'의사',e:'🩺',t:[['수술 로봇 제어','r'],['AI 진단 보조','r'],['환자 기록 정리','r'],['환자 심리 상담','h'],['복잡한 치료 결정','h'],['보호자에게 설명하기','h']],x:'정확한 수술과 자료 분석은 로봇이, 환자의 마음과 최종 판단은 인간 의사가 맡아요.'},
+{n:'농부',e:'🌾',t:[['드론으로 씨뿌리기','r'],['자동 수확','r'],['토양 데이터 분석','r'],['새 품종 아이디어 내기','h'],['이웃과 협동하기','h'],['날씨 변화에 맞춰 판단하기','h']],x:'반복 작업과 데이터 분석은 로봇이, 새로운 시도와 상황 판단은 인간이 해요.'},
+{n:'웹툰 작가',e:'🎨',t:[['배경 채색','r'],['컷 정리','r'],['자료 검색','r'],['이야기 구상','h'],['캐릭터 감정 표현','h'],['독자 반응 살피기','h']],x:'반복 작업은 로봇이 돕고, 이야기와 감정은 작가의 창의력이 필요해요.'},
+{n:'요리사',e:'👨‍🍳',t:[['재료 정확히 계량하기','r'],['같은 온도 유지하며 굽기','r'],['재고 확인','r'],['새 메뉴 개발','h'],['손님 취향 맞추기','h'],['맛의 균형 판단하기','h']],x:'정확하고 반복적인 조리는 로봇이, 맛과 취향을 읽는 건 인간 요리사가 잘해요.'},
+{n:'소방관',e:'🚒',t:[['위험 지역 먼저 탐색','r'],['열화상 분석','r'],['호스 압력 조절','r'],['구조 우선순위 판단','h'],['이재민 위로하기','h'],['현장 지휘하기','h']],x:'위험한 곳은 로봇이 먼저 들어가고, 판단과 위로는 인간 소방관이 해요.'},
+{n:'교사',e:'👩‍🏫',t:[['채점하기','r'],['출결 정리','r'],['맞춤 자료 추천','r'],['학생 고민 상담','h'],['수업 분위기 이끌기','h'],['창의 활동 설계','h']],x:'정리와 채점은 로봇이 돕고, 공감과 수업 설계는 교사가 해요.'},
+{n:'택배 기사',e:'📦',t:[['최적 경로 계산','r'],['물건 분류','r'],['배송 알림 보내기','r'],['고객 응대','h'],['돌발 상황 대처','h'],['받는 사람 사정 배려하기','h']],x:'경로와 분류는 로봇이, 사람과의 소통과 돌발 대처는 인간이 맡아요.'},
+{n:'간호사',e:'💉',t:[['활력징후 기록','r'],['약품 재고 확인','r'],['환자 이동 보조','r'],['환자 불안 달래기','h'],['가족에게 설명하기','h'],['상태 변화 알아차리기','h']],x:'기록과 보조는 로봇이, 환자의 마음을 돌보는 일은 간호사가 해요.'}];
+let cur=0,sel=null,state=JSON.parse(localStorage.getItem('robotSim')||'{}');
+state.place=state.place||{};state.done=state.done||{};state.form=state.form||{};
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('robotSim',JSON.stringify(state))}
+function step(n){[1,2,3].forEach(i=>{$('s'+i).classList.toggle('hidden',i!=n);$('t'+i).classList.toggle('on',i==n)});if(n==3)$('prompt').value=promptText();window.scrollTo(0,0)}
+function renderJobs(){$('jobs').innerHTML=JOBS.map((j,i)=>`<button class="${i==cur?'on':''} ${state.done[i]?'done':''}" onclick="cur=${i};sel=null;render()">${j.e} ${j.n}${state.done[i]?' ✓':''}</button>`).join('')}
+function chip(j,idx,zone){const p=(state.place[cur]||{})[idx];const mark=state.checked&&state.checked[cur]?(p==j.t[idx][1]?'ok':'no'):'';return `<span class="chip ${sel==idx?'sel':''} ${mark}" onclick="event.stopPropagation();sel=${idx};render()">${j.t[idx][0]}</span>`}
+function render(){renderJobs();const j=JOBS[cur],p=state.place[cur]||{};
+ $('pool').innerHTML=j.t.map((t,i)=>p[i]?'':chip(j,i)).join('')||'<span class="sub">모두 배치했어요. 정답 확인을 눌러보세요.</span>';
+ $('binR').innerHTML=j.t.map((t,i)=>p[i]=='r'?chip(j,i):'').join('');
+ $('binH').innerHTML=j.t.map((t,i)=>p[i]=='h'?chip(j,i):'').join('');
+ $('remain').textContent=`(${j.t.filter((t,i)=>!p[i]).length}개 남음)`;save()}
+function place(z){if(sel==null)return;state.place[cur]=state.place[cur]||{};state.place[cur][sel]=z;sel=null;render()}
+function clearJob(){state.place[cur]={};if(state.checked)state.checked[cur]=false;state.done[cur]=false;$('msg').style.display='none';render()}
+function check(){const j=JOBS[cur],p=state.place[cur]||{};if(Object.keys(p).length<j.t.length){show('msg','아직 배치하지 않은 일 카드가 있어요.');return}
+ state.checked=state.checked||{};state.checked[cur]=true;const score=j.t.filter((t,i)=>p[i]==t[1]).length;
+ if(score==j.t.length)state.done[cur]=true;
+ show('msg',`<b>${j.e} ${j.n}: ${score}/${j.t.length}개 맞혔어요!</b><br>${j.x}<br><span class="sub">완료한 직업 ${Object.values(state.done).filter(Boolean).length}/8</span>`);render()}
+function show(id,t){const m=$(id);m.innerHTML=t;m.style.display='block'}
+const F=['who','rname','f1','f2','look','bg','act'];
+F.forEach(id=>{$(id).value=state.form[id]||'';$(id).addEventListener('input',()=>{state.form[id]=$(id).value;save();preview()})});
+function v(id){return $(id).value.trim()}
+function preview(){$('preview').innerHTML=`<h2>🤖 ${v('rname')||'나의 미래 반려 로봇'}</h2><p><b>핵심 기능</b><br>1) ${v('f1')||'-'}<br>2) ${v('f2')||'-'}</p><p><b>모습</b> ${v('look')||'-'}</p><p><b>배경</b> ${v('bg')||'-'}</p><p><b>행동</b> ${v('act')||'-'}</p>`}
+function planText(){return `[나의 미래 반려 로봇 기획서]\n${v('who')}\n로봇 이름: ${v('rname')}\n핵심 기능: 1) ${v('f1')} 2) ${v('f2')}\n모습: ${v('look')}\n배경: ${v('bg')}\n행동: ${v('act')}`}
+function promptText(){return `${v('bg')||'밝은 공간'}에서 ${v('look')||'귀여운 로봇'} 모습의 반려 로봇 '${v('rname')||'로봇'}'이(가) ${v('act')||'손을 흔드는'} 장면을 따뜻하고 희망찬 느낌의 짧은 영상으로 만들어 주세요. 핵심 기능인 ${v('f1')}와 ${v('f2')}가 드러나게 해주세요. 글자는 넣지 마세요.`}
+let toastTimer;
+function toast(m){const el=$('toast');el.textContent=m;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+async function copyText(t,m){let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+  try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.focus();a.select();ok=document.execCommand('copy');a.remove()}catch(e2){ok=false}}
+ if(ok){toast('✅ 복사됐어요! '+(m||''))}
+ else{$('copyFailText').value=t;$('copyFail').style.display='flex';setTimeout(()=>{$('copyFailText').focus();$('copyFailText').select()},50)}}
+function copyToday(){copyText(planText(),'교재에 적어두세요.')}
+function resumeBox(){const t=prompt('지난 시간에 복사한 기획서 내용을 붙여넣으세요.');if(!t)return;
+ const get=(k)=>{const m=t.match(new RegExp(k+':\\s*(.+)'));return m?m[1].trim():''};
+ const map={rname:get('로봇 이름'),look:get('모습'),bg:get('배경'),act:get('행동')};
+ const fm=t.match(/핵심 기능:\s*1\)\s*(.*?)\s*2\)\s*(.+)/);if(fm){map.f1=fm[1];map.f2=fm[2]}
+ Object.entries(map).forEach(([k,val])=>{if(val){$(k).value=val;state.form[k]=val}});save();preview();step(2)}
+function resetAll(){if(confirm('처음부터 다시 할까요?')){localStorage.removeItem('robotSim');location.reload()}}
+render();preview();
+</script></body></html>
