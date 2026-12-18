@@ -13,12 +13,8 @@ nav button{flex:1;padding:12px;border:0;border-radius:14px;background:#fff;font-
 nav button.on{background:#7c6cf0;color:#fff}
 .card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 24px #3352}
 .hidden{display:none}
-.resumeBox{margin:0 0 12px;border:2px solid #d9d2ff}
-.resumeBox p{margin:6px 0 10px}
-.resumeBox .example{color:#8a8fa3;background:#f7f8fc;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.65;white-space:pre-line}
-.resumeBox textarea{margin-top:10px}
-.resumeBox textarea::placeholder{color:#a8adbd}
-.resumeErr{display:none;color:#c0392b;font-weight:700;margin-top:10px;line-height:1.5}
+.resumeBanner{display:none;margin:0 0 14px;padding:13px 16px;border:2px solid #d9d2ff;border-radius:14px;background:#f4f1ff;color:#4a3f7a;font-weight:700;line-height:1.6}
+.resumeBanner.show{display:block}
 .jobs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .jobs button{padding:9px 14px;border-radius:999px;border:2px solid #dbe3ff;background:#fff;cursor:pointer;font-weight:700}
 .jobs button.on{background:#4a3f7a;border-color:#4a3f7a;color:#fff}
@@ -55,21 +51,7 @@ label{font-size:15.5px;color:#5a4f8a}.sub{font-size:14px}
 @media(max-width:700px){h1{font-size:24px}nav button{font-size:14.5px}}
 </style></head><body><div class="wrap">
 <header><div><h1>🤖 로봇과 함께하는 미래</h1><div class="sub">로봇 협업 시뮬레이터 · 교재 Ⅱ-04 p.28~29</div></div>
-<div><button class="btn ghost" onclick="resumeBox()">↩ 지난 시간 내용으로 시작하기</button><button class="btn ghost" onclick="resetAll()">처음부터</button></div></header>
-<section id="resumePanel" class="card resumeBox hidden">
-<h2>↩ 지난 시간 내용으로 시작하기</h2>
-<p><b>지난 시간에 복사해서 교재에 적어둔 기획서를 여기에 붙여넣으세요.</b></p>
-<div class="example">예시)
-로봇 이름: 단짝이
-핵심 기능: 1) 내 표정을 읽고 응원해 주기 2) 공부 시간 알려주고 칭찬하기
-모습: 둥근 얼굴, 하늘색
-배경: 내 책상
-행동: 손 흔들기</div>
-<textarea id="resumeText" rows="7" placeholder="여기에 붙여넣으세요. 예) 로봇 이름: 단짝이"></textarea>
-<div class="resumeErr" id="resumeErr"></div>
-<button class="btn green" onclick="loadResume()">불러오기</button>
-<button class="btn ghost" onclick="toggleResume(false)">닫기</button>
-</section>
+<div><button class="btn ghost" onclick="resumeLast()">↩ 지난 시간 내용으로 시작하기</button><button class="btn ghost" onclick="resetAll()">처음부터</button></div></header>
 <nav><button id="t1" class="on" onclick="step(1)">1. 로봇의 습격? 아니, 협업!</button><button id="t2" onclick="step(2)">2. 나의 단짝, '미래 반려 로봇' 구상하기</button><button id="t3" onclick="step(3)">3. AI 디자이너와 협업하기</button></nav>
 
 <section id="s1" class="card">
@@ -87,7 +69,7 @@ label{font-size:15.5px;color:#5a4f8a}.sub{font-size:14px}
 <div class="msg" id="msg"></div>
 </section>
 
-<section id="s2" class="card hidden"><h2>2. 나의 단짝, '미래 반려 로봇' 구상하기</h2><div class="grid"><div>
+<section id="s2" class="card hidden"><h2>2. 나의 단짝, '미래 반려 로봇' 구상하기</h2><div id="resumeBanner" class="resumeBanner">↩ 지난 시간에 교재에 적어둔 기획서를 보고 그대로 다시 적어주세요. 다 적으면 “3. AI 디자이너와 협업하기”로 넘어가세요.</div><div class="grid"><div>
 <label>학번·이름</label><input id="who" placeholder="예: 30101 홍길동">
 <label>로봇 이름</label><input id="rname" placeholder="예: 단짝이">
 <label>핵심 기능 1 (제어·자동화)</label><input id="f1" placeholder="예: 내 표정을 읽고 응원해 주기">
@@ -97,7 +79,7 @@ label{font-size:15.5px;color:#5a4f8a}.sub{font-size:14px}
 <label>로봇의 행동</label><input id="act" placeholder="예: 손 흔들기, 공부 지켜보기, 한 바퀴 돌기">
 <button class="btn" onclick="copyToday()">📋 오늘 내용 복사 (1차시 마무리)</button>
 <button class="btn green" onclick="step(3)">다음: 3. AI 디자이너와 협업하기 →</button>
-<p class="sub">📌 1차시 마무리: “2. 나의 단짝, '미래 반려 로봇' 구상하기” 내용을 복사해 교재에 적어두세요. 2차시에는 첫 화면 '지난 시간 내용으로 시작하기'로 불러와 “3. AI 디자이너와 협업하기”를 이어갈 수 있어요.</p>
+<p class="sub">📌 1차시 마무리: “2. 나의 단짝, '미래 반려 로봇' 구상하기” 내용을 복사해 교재에 적어두세요. 2차시에는 첫 화면 '지난 시간 내용으로 시작하기'를 눌러 교재에 적어둔 기획서를 보고 다시 적은 뒤 “3. AI 디자이너와 협업하기”로 넘어가세요.</p>
 </div><div class="preview" id="preview"></div></div></section>
 
 <section id="s3" class="card hidden">
@@ -158,21 +140,7 @@ async function copyText(t,m){let ok=false;
  if(ok){toast('✅ 복사됐어요! '+(m||''))}
  else{$('copyFailText').value=t;$('copyFail').style.display='flex';setTimeout(()=>{$('copyFailText').focus();$('copyFailText').select()},50)}}
 function copyToday(){copyText(planText(),'교재에 적어두세요. 다음 시간 “3. AI 디자이너와 협업하기”에서 이어 써요.')}
-function resumeBox(){toggleResume($('resumePanel').classList.contains('hidden'))}
-function toggleResume(open){$('resumePanel').classList.toggle('hidden',!open);if(open){$('resumeErr').style.display='none';$('resumePanel').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('resumeText').focus(),80)}}
-function loadResume(){const t=$('resumeText').value.trim();
- const err=()=>{const e=$('resumeErr');e.textContent='기획서 형식이 아니에요. 오늘 내용 복사로 복사한 글을 붙여넣어주세요.';e.style.display='block'};
- if(!t){err();return}
- const get=(k)=>{const m=t.match(new RegExp(k+':\\s*(.+)'));return m?m[1].trim():''};
- const map={rname:get('로봇 이름'),look:get('모습'),bg:get('배경'),act:get('행동')};
- const fm=t.match(/핵심 기능:\s*1\)\s*(.*?)\s*2\)\s*(.+)/);if(fm){map.f1=fm[1].trim();map.f2=fm[2].trim()}
- const lines=t.split(/\n/).map(x=>x.trim()).filter(Boolean);
- const nameIdx=lines.findIndex(x=>x.startsWith('로봇 이름'));
- if(nameIdx>0&&!lines[nameIdx-1].startsWith('['))map.who=lines[nameIdx-1];
- const labels=['로봇 이름','핵심 기능','모습','배경','행동'].filter(k=>t.includes(k+':')).length;
- const found=Object.values(map).filter(Boolean).length;
- if(labels<2||found<1){err();return}
- Object.entries(map).forEach(([k,val])=>{if(val){$(k).value=val;state.form[k]=val}});save();preview();toggleResume(false);step(2);toast('✅ 지난 시간 내용을 불러왔어요')}
+function resumeLast(){step(2);$('resumeBanner').classList.add('show')}
 function resetAll(){if(confirm('처음부터 다시 할까요?')){localStorage.removeItem('robotSim');location.reload()}}
 render();preview();
 </script></body></html>
