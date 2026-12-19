@@ -100,8 +100,8 @@
   .cta.teal{background:linear-gradient(135deg,var(--teal),#1d9e8c); box-shadow:0 8px 20px rgba(43,179,163,.35)}
   .cta.violet{background:linear-gradient(135deg,var(--violet),#5f4fc4); box-shadow:0 8px 20px rgba(124,107,217,.35)}
   /* 아직 못 넘어갈 때도 눌러서 이유를 확인할 수 있게 disabled 대신 이 표시를 쓴다 */
-  #btn-to-declare.not-ready{background:#ddd3c4; box-shadow:none; color:#7a7264}
-  .kw-row input.missing, .top5-sel.missing{outline:3px solid #e4572e; outline-offset:1px; border-color:#e4572e !important}
+  #btn-to-declare.not-ready, #btn-kw-done.not-ready{background:#ddd3c4; box-shadow:none; color:#7a7264}
+  .kw-row input.missing, .kw-row textarea.missing, .top5-sel.missing{outline:3px solid #e4572e; outline-offset:1px; border-color:#e4572e !important}
 
   /* 2단계: 대결 */
   .match-head{display:flex; align-items:center; justify-content:space-between; gap:12px}
@@ -556,7 +556,8 @@ main{min-height:0}.panel{min-height:0}
 #panel-3 .quick{flex-wrap:nowrap;gap:4px;margin-top:4px}
 #panel-3 .quick button{font-size:12.5px;padding:3px 7px;white-space:nowrap}
 #panel-3 .kw-row textarea.reason{min-height:0;height:100%;padding:10px 13px}
-#panel-3 .bar{flex:0 0 auto;margin-top:7px}
+#panel-3 .bar{flex:0 0 auto;margin-top:7px;flex-wrap:wrap}
+#panel-3 .bar .cta{white-space:nowrap}
 @media(max-width:900px) and (min-width:641px){
   #panel-3 .kw-row{grid-template-columns:34px 252px minmax(0,1fr)}
   #panel-3 .quick{flex-wrap:wrap}
@@ -585,6 +586,127 @@ main{min-height:0}.panel{min-height:0}
   .step{font-size:12.5px;line-height:1.2;padding:6px 2px;white-space:normal;word-break:keep-all;letter-spacing:-.8px}
   #panel-3 .kw-row{grid-template-columns:30px minmax(0,1fr)}
   #panel-3 .quick{flex-wrap:wrap}
+}
+</style>
+<style>/* 제목 확대 2026-12-19: 전체 화면에서 활동이 바로 보이게 */
+/* 헤더는 제목·부제를 키우되 세로 높이는 최소로 늘리고, 늘어난 높이는 카드 영역이 흡수한다 */
+header{padding-top:6px;padding-bottom:0}
+.brand{gap:11px}
+.brand .trophy{width:46px;height:46px;font-size:24px;border-radius:13px;flex:0 0 auto}
+.brand h1{font-size:clamp(29px,3.4vh,35px);line-height:1.05;letter-spacing:.01em;white-space:nowrap}
+.brand p{font-size:16px;line-height:1.3;margin-top:1px;white-space:nowrap}
+.steps{margin-top:6px}
+main{padding-top:7px}
+.panel h2{font-size:clamp(27px,3.6vh,33px);line-height:1.16;letter-spacing:.01em}
+.panel .sub{font-size:16.5px;line-height:1.45;margin:3px 0 7px}
+#match-guide{font-size:18px;font-weight:800;color:#554e63}
+/* 1단계 카드 영역에서 제목이 늘어난 만큼을 조정 */
+.grid{gap:6px;min-height:0}
+.vcard{min-height:0;padding:5px 6px;gap:1px}
+.vcard .emo{font-size:24px;line-height:1.1}
+.vcard .nm{font-size:16.5px;line-height:1.25}
+.vcard .ds{font-size:12.5px;line-height:1.35}
+@media(min-width:641px) and (max-height:860px){
+  header{padding-top:4px}
+  .brand .trophy{width:42px;height:42px;font-size:22px}
+  .brand h1{font-size:28px}
+  .brand p{font-size:14.5px}
+  .steps{margin-top:5px}
+  main{padding-top:5px}
+  .panel h2{font-size:26px}
+  .panel .sub{font-size:15.5px;margin-bottom:5px}
+  #match-guide{font-size:16.5px}
+  .vcard .emo{font-size:22px}
+}
+@media(min-width:641px) and (max-height:760px){
+  .brand .trophy{width:38px;height:38px;font-size:20px}
+  .brand h1{font-size:25px}
+  .brand p{display:block;font-size:13px;line-height:1.25}
+  .panel h2{font-size:23px}
+  .panel .sub{font-size:14.5px}
+  #match-guide{font-size:15.5px}
+  .grid{gap:5px}
+  .vcard{padding:3px 5px}
+  .vcard .emo{font-size:20px}
+  .vcard .nm{font-size:15.5px}
+  .vcard .ds{font-size:11.5px}
+}
+@media(max-width:640px){
+  header{padding-top:5px}
+  .brand{gap:8px}
+  .brand .trophy{width:40px;height:40px;font-size:21px}
+  .brand h1{font-size:22px;line-height:1.1;white-space:normal}
+  .brand p{font-size:13px;line-height:1.3;white-space:normal}
+  main{padding-top:6px}
+  .panel h2{font-size:23px;line-height:1.2}
+  .panel .sub{font-size:14.5px;line-height:1.45}
+  #match-guide{font-size:15.5px}
+  .grid{gap:5px}
+  .vcard{padding:4px 3px}
+}
+</style>
+<style>/* 제목 위계 조정 2026-12-19: 맨 위 제목 확대, 단계 제목 축소 */
+header{padding-top:5px}
+.brand{gap:13px}
+.brand .trophy{width:56px;height:56px;font-size:29px;border-radius:15px}
+.brand h1{font-size:clamp(38px,4.4vh,46px);line-height:1.02}
+.brand p{font-size:15.5px;line-height:1.25}
+.steps{margin-top:5px}
+main{padding-top:6px}
+.panel h2{font-size:clamp(24px,3vh,28px);line-height:1.16}
+@media(min-width:641px) and (max-height:860px){
+  .brand .trophy{width:50px;height:50px;font-size:26px}
+  .brand h1{font-size:36px}
+  .brand p{font-size:14px}
+  .panel h2{font-size:23px}
+}
+@media(min-width:641px) and (max-height:760px){
+  .brand .trophy{width:44px;height:44px;font-size:23px}
+  .brand h1{font-size:31px}
+  .brand p{font-size:12.5px}
+  .panel h2{font-size:21px}
+}
+@media(max-width:640px){
+  .brand{gap:9px}
+  .brand .trophy{width:46px;height:46px;font-size:24px}
+  .brand h1{font-size:27px;line-height:1.08}
+  .brand p{font-size:12.5px}
+  .panel h2{font-size:21px}
+}
+</style>
+<style>/* 학번·이름 칸 또렷하게 2026-12-19 */
+.name-row label{font-size:17px;font-weight:900;color:var(--ink);letter-spacing:.02em}
+.name-row input{
+  font-size:17.5px;font-weight:700;color:var(--ink);
+  padding:8px 14px;border:2.5px solid var(--violet);border-radius:12px;
+  background:#fff;box-shadow:0 2px 8px rgba(124,107,217,.18);
+}
+.name-row input::placeholder{color:#8a8296;font-weight:600}
+.name-row input:focus{outline:3px solid rgba(124,107,217,.35);border-color:#5b4bc4}
+#my-name,#my-name-3{width:260px}
+@media(max-width:640px){
+  .name-row label{font-size:15.5px}
+  .name-row input{font-size:16px;padding:7px 10px}
+  #my-name,#my-name-3{width:auto;flex:1}
+}
+</style>
+<style>/* 제목 위 여백 2026-12-19: 답답하지 않게 띄우고, 늘어난 높이는 카드 영역에서 흡수 */
+header{padding-top:18px}
+.steps{margin-top:3px}
+main{padding-top:3px}
+.grid{gap:5px}
+.vcard{padding-top:4px;padding-bottom:4px}
+@media(min-width:641px) and (max-height:860px){
+  header{padding-top:14px}
+}
+@media(min-width:641px) and (max-height:760px){
+  header{padding-top:10px}
+  .grid{gap:4px}
+  .vcard{padding-top:3px;padding-bottom:3px}
+}
+@media(max-width:640px){
+  header{padding-top:12px}
+  main{padding-top:4px}
 }
 </style>
 </head>
@@ -662,6 +784,7 @@ main{min-height:0}.panel{min-height:0}
     <div class="bar">
       <span class="hint" id="kw-hint">📌 키워드 3개와 이유 3개를 모두 적으면 선언문을 만들 수 있어요. Top 5와 핵심 키워드·이유는 교재에 작성해 두세요. 다음 시간에는 교재를 보고 다시 입력해요.</span>
       <div style="display:flex;gap:8px">
+        <button type="button" class="cta teal not-ready" id="btn-kw-done" aria-disabled="true">키워드 완성 ✅</button>
         <button type="button" class="cta violet not-ready" id="btn-to-declare" aria-disabled="true">인생 선언문 만들기 ✍️</button>
       </div>
     </div>
@@ -1065,43 +1188,35 @@ function top5Ok(){
   return !S.resume ||
     (S.top5.length===5 && S.top5.every(Boolean) && new Set(S.top5).size===5);
 }
-let kwWasComplete = null;
-function syncKwBtn(showPopup){
+function syncKwBtn(){
   readKwInputs();
   const ok = top5Ok() && kwProblems().length===0;
-  /* 완성되는 순간에만 팝업을 띄운다. 처음 열 때 이미 완성돼 있던 경우와
-     선언문으로 이동하는 클릭에서는 띄우지 않는다. 다시 미완성이 됐다가
-     완성되면 또 뜬다. */
-  if(kwWasComplete===false && ok && showPopup!==false && S.step===3){
-    const doneModal = document.getElementById("done-modal");
-    if(doneModal){
-      doneModal.classList.add("open");
-      const goBtn = document.getElementById("btn-done-declare");
-      if(goBtn) goBtn.focus();
-    }
-  }
-  kwWasComplete = ok;
-  const btn = document.getElementById("btn-to-declare");
-  /* disabled로 막으면 눌러도 아무 안내가 없어 '클릭이 안 된다'고 느끼므로,
-     버튼은 항상 눌리게 두고 부족한 점은 클릭할 때 알려준다. */
-  btn.disabled = false;
-  btn.classList.toggle("not-ready", !ok);
-  btn.setAttribute("aria-disabled", ok ? "false" : "true");
+  /* 팝업은 자동으로 띄우지 않는다. 마지막 이유를 쓰는 도중에 뜨면
+     글을 마저 쓸 수 없으므로, '키워드 완성' 버튼을 눌렀을 때만 띄운다. */
+  ["btn-kw-done", "btn-to-declare"].forEach(id=>{
+    const btn = document.getElementById(id);
+    if(!btn) return;
+    /* disabled로 막으면 눌러도 아무 안내가 없어 '클릭이 안 된다'고 느끼므로,
+       버튼은 항상 눌리게 두고 부족한 점은 클릭할 때 알려준다. */
+    btn.disabled = false;
+    btn.classList.toggle("not-ready", !ok);
+    btn.setAttribute("aria-disabled", ok ? "false" : "true");
+  });
   const hint = document.getElementById("kw-hint");
   if(hint){
     hint.textContent = !top5Ok()
       ? "📌 교재에 적어둔 Top 5를 순위대로 먼저 골라 주세요."
       : kwProblems().length
         ? `📌 아직 ${kwProblems().join("과 ")}가 필요해요. 이유에는 내 경험·생각을 연결해 적어보세요.`
-        : "✅ 키워드와 이유 3개 완성! Top 5와 핵심 키워드·이유를 교재에 작성해 두세요. 다음 시간에는 교재를 보고 다시 입력해요. 선언문 만들기로 넘어갈 수도 있어요.";
+        : "✅ 키워드와 이유 3개를 다 적었어요! '키워드 완성' 버튼을 눌러 주세요.";
   }
   return ok;
 }
-/* 선언문 단계로 이동. 부족하면 무엇이 빠졌는지 알리고 그 칸으로 안내한다. */
-function goDeclare(){
+/* 부족하면 무엇이 빠졌는지 알리고 그 칸으로 안내한다. 완성됐으면 true. */
+function kwReadyOrGuide(){
   readKwInputs();
   save();
-  if(syncKwBtn(false)){ S.step = 4; render(); return; }
+  if(syncKwBtn()) return true;
   document.querySelectorAll("#kw-rows .missing, #top5-row .top5-sel.missing")
     .forEach(el=>el.classList.remove("missing"));
   let msg = "", target = null;
@@ -1135,6 +1250,21 @@ function goDeclare(){
     target.scrollIntoView({block:"center", behavior:"smooth"});
     target.focus({preventScroll:true});
   }
+  return false;
+}
+/* '키워드 완성' 버튼: 다 적었을 때만 교재 작성 안내 팝업을 띄운다. */
+function completeKeywords(){
+  if(!kwReadyOrGuide()) return;
+  const doneModal = document.getElementById("done-modal");
+  if(doneModal){
+    doneModal.classList.add("open");
+    const goBtn = document.getElementById("btn-done-declare");
+    if(goBtn) goBtn.focus();
+  }
+}
+/* 선언문 단계로 이동. */
+function goDeclare(){
+  if(kwReadyOrGuide()){ S.step = 4; render(); }
 }
 function escapeHtml(s){
   return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1260,6 +1390,7 @@ document.getElementById("btn-resume").onclick = ()=>{
 };
 document.getElementById("btn-undo").onclick = undo;
 document.getElementById("btn-undo-top").onclick = undo;
+document.getElementById("btn-kw-done").onclick = completeKeywords;
 document.getElementById("btn-to-declare").onclick = goDeclare;
 document.getElementById("btn-back-kw").onclick = ()=>{ S.step = 3; render(); };
 const methodModal = document.getElementById("method-modal");
