@@ -99,6 +99,9 @@
   .cta:disabled{background:#ddd3c4; box-shadow:none; cursor:not-allowed}
   .cta.teal{background:linear-gradient(135deg,var(--teal),#1d9e8c); box-shadow:0 8px 20px rgba(43,179,163,.35)}
   .cta.violet{background:linear-gradient(135deg,var(--violet),#5f4fc4); box-shadow:0 8px 20px rgba(124,107,217,.35)}
+  /* 아직 못 넘어갈 때도 눌러서 이유를 확인할 수 있게 disabled 대신 이 표시를 쓴다 */
+  #btn-to-declare.not-ready{background:#ddd3c4; box-shadow:none; color:#7a7264}
+  .kw-row input.missing, .top5-sel.missing{outline:3px solid #e4572e; outline-offset:1px; border-color:#e4572e !important}
 
   /* 2단계: 대결 */
   .match-head{display:flex; align-items:center; justify-content:space-between; gap:12px}
@@ -324,8 +327,265 @@ footer{font-size:13.5px;font-weight:700;color:#5c5568}
  #panel-4 .bar .ghost{font-size:13px} #panel-4 .bar .cta{font-size:13.5px}
 }
 </style>
+<style>/* 수행평가 루브릭 영역1 보완 */
+.guide-box{background:#fff8ea;border:1.5px solid #f3ddae;border-radius:14px;padding:8px 14px;
+  font-size:14px;line-height:1.55;color:#5c4a1f;font-weight:600;margin-bottom:10px}
+.guide-box b{color:#9a6a00}
+.action-row{display:flex;align-items:center;gap:8px;margin-top:10px;text-align:left}
+.action-row label{font-size:14px;font-weight:800;color:#5f4fc4;white-space:nowrap}
+.declare textarea.action{font-size:16px;text-align:left;padding:8px 12px}
+/* 한 화면 배치: 3·4단계 간격 압축 */
+#panel-3 .sub{margin-bottom:8px}
+#panel-3 .top5{margin-bottom:8px}
+#panel-3 .rank{padding:6px 8px}
+#panel-3 .rank .medal{font-size:18px}
+#panel-3 .rank .emo{font-size:24px}
+#panel-3 .name-row{margin-bottom:8px !important}
+#panel-3 .kw-rows{gap:8px}
+#panel-3 .kw-row{padding:8px 14px}
+#panel-3 .kw-row input{padding:9px 12px}
+#panel-3 .bar{margin-top:10px;padding:10px 16px}
+#panel-4 .declare{padding:12px 20px}
+@media(max-width:640px){
+  .guide-box{font-size:12.5px;padding:7px 10px;margin-bottom:8px}
+  .action-row{flex-direction:column;align-items:stretch;gap:4px}
+  .action-row .life-suffix{display:none}
+  .declare textarea.action{font-size:14.5px}
+  .brand{gap:8px;min-width:0} .brand h1{font-size:16px}
+  .brand p{white-space:normal;line-height:1.3}
+  .head-actions .ghost{font-size:11.5px;padding:6px 8px}
+}
+</style>
 <style>/* 가시성 보완 */
 @media(max-width:640px){.step{font-size:12px;letter-spacing:-.8px}.brand p{font-size:12.5px}}
+</style>
+
+<style>/* 한 화면 압축 2026-12-19: 칸 간격 축소 */
+header{padding:8px 22px 2px}
+.brand{gap:9px}.brand .trophy{width:38px;height:38px;font-size:20px;border-radius:11px}
+.brand h1{font-size:20px}.brand p{margin-top:0}
+.steps{margin-top:5px;padding:0 22px;gap:5px}.step{padding:5px 4px}
+main{padding:9px 22px 4px;min-height:0}
+.panel{min-height:0}.panel h2{font-size:19px}
+.panel .sub{margin:2px 0 7px;line-height:1.45}
+.bar{margin-top:8px;padding:8px 14px;gap:10px}
+.cta{padding:10px 24px}.ghost{padding:7px 13px}
+footer{padding:2px 22px 7px}
+/* 1·2단계 */
+.grid{gap:7px}.vcard{padding:7px 6px 6px;gap:1px}.vcard .emo{font-size:23px}
+.versus{margin-top:9px;gap:14px}.fighter{padding:16px 18px;gap:5px}
+.fighter .emo{font-size:60px}.fighter .nm{font-size:31px}
+.match-foot{margin-top:8px}#match-guide{margin-top:5px !important}
+/* 3단계 키워드·이유 */
+.guide-box{padding:5px 12px;margin-bottom:6px;line-height:1.45}
+#panel-3 .sub{margin-bottom:5px}
+#panel-3 .top5{gap:7px;margin-bottom:6px}
+#panel-3 .rank{padding:3px 6px;border-radius:14px}
+#panel-3 .rank .medal{font-size:16px;line-height:1.2}
+#panel-3 .rank .emo{font-size:21px;line-height:1.15;margin:0}
+#panel-3 .rank .nm{font-size:15px;line-height:1.25}
+#panel-3 .top5-sel{padding:5px 3px !important}
+#panel-3 .name-row{margin-bottom:6px !important;gap:7px}
+.name-row input{padding:7px 12px}
+#panel-3 .kw-rows{gap:5px;flex:none}
+#panel-3 .kw-row{padding:5px 12px;gap:9px;border-radius:14px;grid-template-columns:36px 252px 1fr}
+#panel-3 .kw-row .num{width:30px;height:30px;font-size:15px}
+#panel-3 .kw-row input{padding:7px 11px}
+#panel-3 .quick{gap:3px;margin-top:3px}
+#panel-3 .quick button{font-size:12px;padding:2px 7px;line-height:1.35}
+#panel-3 .bar{margin-top:7px;padding:7px 14px}
+/* 4단계 선언문 */
+#panel-4 .sub{margin-bottom:5px}
+#panel-4 .name-row{margin-bottom:6px;gap:7px}
+#panel-4 .declare{padding:8px 18px;font-size:17.5px;line-height:1.55}
+#panel-4 .declare input{font-size:17.5px;padding:0 6px}
+.life-row{margin-top:4px;gap:7px}
+.declare textarea{font-size:17.5px;line-height:1.4;padding:5px 12px}
+.life-suffix{padding-bottom:6px}
+.action-row{margin-top:5px;gap:7px}
+.declare textarea.action{font-size:15px;padding:5px 11px;line-height:1.4}
+#panel-4 .result-card{margin-top:8px;padding:12px 24px;min-height:0}
+.result-card .rc-name{font-size:23px;margin:2px 0 2px}
+.result-card .rc-sentence{font-size:19.5px;line-height:1.45}
+#panel-4 .result-card .rc-top5{margin-top:8px;gap:6px}
+.result-card .rc-top5 span{padding:4px 11px}
+#panel-4 .result-card .rc-kw{margin-top:7px;line-height:1.5}
+#panel-4 .bar{margin-top:8px;padding:7px 14px}
+#panel-4>div:last-child{margin-top:6px !important;font-size:13.5px !important;line-height:1.45 !important}
+#panel-4>div:last-child ol{margin-top:1px !important}
+@media(min-width:641px){
+  body{height:100dvh;overflow:hidden}
+}
+@media(min-width:641px) and (max-height:780px){
+  header{padding-top:5px}.brand .trophy{width:32px;height:32px;font-size:17px}
+  .brand h1{font-size:18px}.brand p{font-size:12px}
+  .step{padding:3px 4px;font-size:12.5px}
+  main{padding-top:6px}.panel h2{font-size:17.5px}
+  .panel .sub{font-size:14px;margin-bottom:4px}
+  .guide-box{font-size:13px;padding:4px 10px;margin-bottom:5px}
+  #panel-3 .rank .medal{font-size:14px}#panel-3 .rank .emo{font-size:18px}
+  #panel-3 .kw-row{padding:4px 10px}
+  #panel-3 .kw-row input{padding:5px 10px}
+  #panel-3 .quick button{padding:1px 6px}
+  #panel-4 .declare{font-size:16.5px;padding:6px 16px;line-height:1.45}
+  #panel-4 .declare input,.declare textarea{font-size:16.5px}
+  .result-card .rc-name{font-size:21px}.result-card .rc-sentence{font-size:18px}
+  #panel-4>div:last-child{font-size:12.5px !important;line-height:1.4 !important}
+  #panel-4>div:last-child ol{columns:2;column-gap:28px}
+  footer{padding-bottom:4px}
+}
+@media(max-width:640px){
+  header{padding:6px 12px 0}.steps{padding:0 12px;margin-top:4px}
+  main{padding:7px 12px 4px}.panel .sub{margin:2px 0 6px}
+  .guide-box{padding:5px 9px;margin-bottom:5px}
+  #panel-3 .top5{gap:4px;margin-bottom:5px}
+  #panel-3 .rank{padding:2px 2px}
+  #panel-3 .rank .medal{font-size:13px}#panel-3 .rank .emo{font-size:17px}
+  #panel-3 .rank .nm{font-size:13px}
+  #panel-3 .name-row{margin-bottom:5px !important}
+  .name-row input{padding:6px 9px}
+  #panel-3 .kw-rows{gap:4px}
+  #panel-3 .kw-row{grid-template-columns:30px 1fr;padding:5px 8px;gap:4px 7px}
+  #panel-3 .kw-row .num{width:26px;height:26px;font-size:13.5px}
+  #panel-3 .kw-row input{padding:6px 9px;font-size:14.5px}
+  #panel-3 .quick{gap:2px;margin-top:2px}
+  #panel-3 .quick button{font-size:11.5px;padding:1px 6px}
+  #panel-3 .bar{margin-top:6px;padding:7px 10px}
+  #panel-4 .declare{padding:7px 10px;line-height:1.6}
+  .life-row{margin-top:3px}.action-row{margin-top:4px}
+  #panel-4 .result-card{margin-top:7px;padding:11px 15px}
+  #panel-4 .bar{margin-top:7px;padding:7px 9px}
+  #panel-4>div:last-child{font-size:12.5px !important;line-height:1.42 !important}
+}
+@media(min-width:641px) and (max-height:720px){
+  .brand p{display:none}.brand .trophy{width:28px;height:28px;font-size:15px}
+  .brand h1{font-size:17px}.step{padding:2px 4px}
+  .panel h2{font-size:16.5px}.panel .sub{font-size:13.5px}
+  .name-row input{padding:5px 10px}
+  #panel-4 .declare{font-size:15.5px;padding:5px 14px}
+  #panel-4 .declare input,.declare textarea{font-size:15.5px;line-height:1.35}
+  .declare textarea.action{font-size:14px}
+  #panel-4 .result-card{padding:9px 20px}
+  .result-card .rc-name{font-size:19px}.result-card .rc-sentence{font-size:17px;line-height:1.4}
+  #panel-4 .result-card .rc-kw{font-size:13.5px;line-height:1.4;margin-top:5px}
+  #panel-4 .result-card .rc-top5{margin-top:6px}
+  .bar{padding:6px 12px}.cta{padding:8px 20px}
+  #panel-4>div:last-child{font-size:12px !important}
+  footer{font-size:12px;padding-bottom:3px}
+}
+</style>
+
+
+<style>/* 스크린샷 지적 수정 2026-12-19: 대결 글씨·이유 칸·카드 잘림·방법 탭 */
+header,.steps,main,footer{max-width:1360px}
+main{min-height:0}.panel{min-height:0}
+/* 1) 월드컵 대결: 큰 칸에 맞게 글씨 확대 */
+.fighter{gap:14px;padding:24px 28px}
+.fighter .emo{font-size:clamp(76px,11vh,118px);line-height:1.05}
+.fighter .nm{font-size:clamp(42px,5.4vh,58px);line-height:1.15}
+.fighter .ds{font-size:clamp(19px,2.5vh,24px);line-height:1.5;max-width:540px;font-weight:700}
+/* 2) 키워드 3개: 아래 여백을 이유 쓰는 칸으로 */
+#panel-3 .kw-rows{flex:1 1 auto;min-height:0;gap:8px}
+#panel-3 .kw-row{flex:1 1 0;align-items:stretch;padding:10px 14px;grid-template-columns:40px 284px 1fr}
+#panel-3 .kw-row .num{align-self:center}
+#panel-3 .kw-row>div:not(.num){display:flex;flex-direction:column;justify-content:center}
+#panel-3 .kw-row input.kw{font-size:18px;padding:12px}
+#panel-3 .quick button{font-size:13px;padding:4px 10px}
+#panel-3 .kw-row textarea.reason{
+  width:100%;height:100%;min-height:92px;resize:none;
+  font-family:inherit;font-size:17.5px;line-height:1.55;font-weight:600;
+  padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fdfaf5;color:var(--ink);
+}
+#panel-3 .kw-row textarea.reason:focus{outline:none;border-color:var(--violet);background:#fff}
+.kw-row textarea.missing{outline:3px solid #e4572e;outline-offset:1px;border-color:#e4572e !important}
+/* 3) 인생 선언문 카드: 내용만큼 높이 확보, 잘림 방지 */
+#panel-4{overflow-y:auto}
+#panel-4 .declare{flex:0 0 auto}
+#panel-4 .result-card{flex:0 0 auto;min-height:max-content;width:100%;padding:18px 34px;justify-content:flex-start}
+#panel-4 .result-card .rc-sentence{max-width:none;font-size:20.5px}
+#panel-4 .result-card .rc-kw{font-size:15.5px;line-height:1.62}
+#panel-4 .bar{flex:0 0 auto;flex-wrap:wrap}
+/* 4) 카드 만드는 방법: 버튼 + 큰 설명 창 */
+.method-btn{background:#fff3d6 !important;border-color:#f0cf8a !important;color:#7a5200 !important;font-weight:800}
+.submit-btn{background:#dff6ec !important;border-color:#8fd8b8 !important;color:#0b6b4a !important}
+.method-modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:22px;background:rgba(45,42,50,.52)}
+.method-modal.open{display:grid}
+.method-box{background:#fff;border-radius:26px;max-width:880px;width:100%;max-height:92dvh;overflow-y:auto;padding:30px 38px 26px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.method-box h3{font-size:29px;margin-bottom:8px}
+.method-box .method-sub{font-size:16.5px;color:#554e63;font-weight:700;line-height:1.55;margin-bottom:14px}
+.method-box ol{padding-left:28px;font-size:19px;line-height:1.72;font-weight:600;color:#2d2a32}
+.method-box li{margin:11px 0;padding-left:4px}
+.method-box li b{color:#5f4fc4}
+.method-close-row{display:flex;justify-content:flex-end;margin-top:20px}
+.done-box{max-width:640px;text-align:center}
+.done-box .done-text{font-size:21px;line-height:1.65;font-weight:700;color:#2d2a32}
+.done-btn-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+@media(min-width:641px) and (max-height:720px){
+  .fighter .emo{font-size:72px}.fighter .nm{font-size:38px}.fighter .ds{font-size:18px}
+  #panel-3 .kw-row textarea.reason{min-height:64px;font-size:16px;padding:10px 12px}
+  #panel-4 .result-card{padding:13px 26px}
+  #panel-4 .result-card .rc-sentence{font-size:18.5px}
+  #panel-4 .result-card .rc-kw{font-size:14.5px;line-height:1.5}
+}
+@media(max-width:640px){
+  .fighter{gap:8px;padding:18px 10px}
+  .fighter .emo{font-size:58px}.fighter .nm{font-size:34px}.fighter .ds{font-size:16.5px}
+  #panel-3 .kw-rows{flex:none}
+  #panel-3 .kw-row{flex:none;grid-template-columns:30px 1fr}
+  #panel-3 .kw-row textarea.reason{grid-column:1/-1;min-height:78px;font-size:16px}
+  #panel-4 .result-card{padding:15px 18px}
+  #panel-4 .result-card .rc-sentence{font-size:18px}
+  .method-box{padding:22px 20px}.method-box h3{font-size:24px}.method-box ol{font-size:17px}
+}
+@media print{.method-modal{display:none !important}}
+</style>
+<style>/* 스크린샷 지적 수정 2026-12-19: 키워드 3행 잘림·과정 순서 탭 확대 */
+/* 과정 순서 탭을 또렷하게 키운다 */
+.steps{gap:8px;margin-top:7px}
+.step{font-size:16.5px;line-height:1.25;font-weight:800;padding:8px 6px}
+/* 키워드 세 행이 남은 높이를 나눠 갖고, 버튼 줄 위에서 끝나게 한다 */
+#panel-3{min-height:0}
+#panel-3 .kw-rows{flex:1 1 auto;min-height:0;gap:7px}
+#panel-3 .kw-row{
+  flex:1 1 0;min-height:0;padding:8px 12px;
+  grid-template-columns:38px 356px minmax(0,1fr);
+}
+#panel-3 .kw-row>div:not(.num){min-height:0;justify-content:center}
+#panel-3 .kw-row input.kw{font-size:17px;padding:8px 10px}
+#panel-3 .quick{flex-wrap:nowrap;gap:4px;margin-top:4px}
+#panel-3 .quick button{font-size:12.5px;padding:3px 7px;white-space:nowrap}
+#panel-3 .kw-row textarea.reason{min-height:0;height:100%;padding:10px 13px}
+#panel-3 .bar{flex:0 0 auto;margin-top:7px}
+@media(max-width:900px) and (min-width:641px){
+  #panel-3 .kw-row{grid-template-columns:34px 252px minmax(0,1fr)}
+  #panel-3 .quick{flex-wrap:wrap}
+}
+@media(min-width:641px) and (max-height:860px){
+  .step{font-size:15.5px;padding:7px 5px}
+  #panel-3 .sub{margin-bottom:4px}
+  .guide-box{margin-bottom:5px}
+  #panel-3 .top5{margin-bottom:5px}
+  #panel-3 .rank{padding:2px 5px}
+  #panel-3 .name-row{margin-bottom:5px !important}
+  #panel-3 .kw-row{padding:7px 11px}
+}
+@media(min-width:641px) and (max-height:760px){
+  .step{font-size:14.5px;padding:5px 4px}
+  #panel-3 .rank{display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 5px}
+  #panel-3 .rank .medal{font-size:14px}
+  #panel-3 .rank .emo{font-size:17px}
+  #panel-3 .rank .nm{font-size:14px}
+  #panel-3 .rank .top5-sel{flex:1;min-width:0;padding:4px !important}
+  #panel-3 .kw-row{padding:6px 10px}
+  #panel-3 .kw-row textarea.reason{font-size:16px;padding:8px 11px}
+}
+@media(max-width:640px){
+  .steps{gap:4px}
+  .step{font-size:12.5px;line-height:1.2;padding:6px 2px;white-space:normal;word-break:keep-all;letter-spacing:-.8px}
+  #panel-3 .kw-row{grid-template-columns:30px minmax(0,1fr)}
+  #panel-3 .quick{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -390,6 +650,7 @@ footer{font-size:13.5px;font-weight:700;color:#5c5568}
   <section class="panel" id="panel-3">
     <h2>나의 Top 5가 정해졌어요! 🎉</h2>
     <p class="sub">이 중에서 내 삶을 대표할 <b>핵심 키워드 3가지</b>를 정하고, 왜 중요한지 이유를 적어보세요. 키워드는 Top 5에서 골라도 되고, 내 말로 바꿔 써도 돼요.</p>
+    <div class="guide-box">🧭 <b>선정 기준</b> 오래전부터 나에게 중요했던 것 · 중요한 선택을 할 때 기준이 되는 것 · 앞으로도 지키고 싶은 것 — 이 기준으로 <b>서로 다른 키워드 3개</b>를 고르세요.</div>
     <div class="top5" id="top5-row"></div>
     <div class="name-row" style="margin-bottom:10px">
       <label for="my-sid-3">학번</label>
@@ -399,10 +660,9 @@ footer{font-size:13.5px;font-weight:700;color:#5c5568}
     </div>
     <div class="kw-rows" id="kw-rows"></div>
     <div class="bar">
-      <span class="hint">📌 1차시 마무리: 오늘 내용을 복사해 교재에 적어두세요. 키워드 3개를 모두 적으면 선언문을 만들 수 있어요.</span>
+      <span class="hint" id="kw-hint">📌 키워드 3개와 이유 3개를 모두 적으면 선언문을 만들 수 있어요. Top 5와 핵심 키워드·이유는 교재에 작성해 두세요. 다음 시간에는 교재를 보고 다시 입력해요.</span>
       <div style="display:flex;gap:8px">
-        <button class="ghost" id="btn-copy-today">📋 오늘 내용 복사</button>
-        <button class="cta violet" id="btn-to-declare" disabled>인생 선언문 만들기 ✍️</button>
+        <button type="button" class="cta violet not-ready" id="btn-to-declare" aria-disabled="true">인생 선언문 만들기 ✍️</button>
       </div>
     </div>
   </section>
@@ -410,7 +670,7 @@ footer{font-size:13.5px;font-weight:700;color:#5c5568}
   <!-- 4단계 -->
   <section class="panel" id="panel-4">
     <h2>미래의 나에게 보내는 인생 선언문</h2>
-    <p class="sub">빈칸을 채워 선언문을 완성하세요.</p>
+    <p class="sub">키워드 3개를 모두 넣고, <b>앞으로 무엇을 하겠다</b>는 실천까지 적어 선언문을 완성하세요.</p>
     <div class="name-row">
       <label for="my-sid">학번</label>
       <input id="my-sid" type="text" placeholder="예: 10512" maxlength="10" style="width:110px">
@@ -424,7 +684,12 @@ footer{font-size:13.5px;font-weight:700;color:#5c5568}
       <input id="d-kw3" type="text" maxlength="12">을(를) 바탕으로
       <div class="life-row">
         <textarea id="d-life" rows="2" maxlength="60" placeholder="예: 도전하며 성장하는"></textarea>
-        <span class="life-suffix">삶을 살겠습니다.”</span>
+        <span class="life-suffix">삶을 살겠습니다.</span>
+      </div>
+      <div class="action-row">
+        <label for="d-action">앞으로의 실천</label>
+        <textarea class="action" id="d-action" rows="1" maxlength="80" placeholder="예: 매일 30분씩 책을 읽고, 힘든 친구에게 먼저 말을 걸겠습니다."></textarea>
+        <span class="life-suffix">”</span>
       </div>
     </div>
     <div class="result-card" id="result-card">
@@ -435,21 +700,13 @@ footer{font-size:13.5px;font-weight:700;color:#5c5568}
       <div class="rc-kw" id="rc-kw"></div>
     </div>
     <div class="bar">
-      <button class="ghost" id="btn-back-kw">← 키워드 수정하기</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="btn-back-kw">← 키워드 수정하기</button><button type="button" class="ghost method-btn" id="btn-method">🎨 카드 만드는 방법</button><button type="button" class="ghost method-btn submit-btn" id="btn-submit-method">📨 구글 폼으로 제출하는 방법</button></div>
       <div style="display:flex;gap:8px">
         <button class="ghost" id="btn-prompt">🎨 키워드 카드 프롬프트 복사</button>
         <button class="cta teal" id="btn-copy">📋 카드 글자 복사</button>
-        <button class="cta violet" id="btn-print">🖨️ 인쇄하기</button>
+        <button class="cta violet" id="btn-copy-full">📋 전체 결과 복사</button>
+        <button class="ghost" id="btn-print">🖨️ 인쇄하기</button>
       </div>
-    </div>
-    <div style="margin:10px 2px 0;font-size:14px;line-height:1.65;color:#5c5568;font-weight:600">
-      <b style="color:#6b5f4f">🎨 키워드 카드 만들기</b>
-      <ol style="margin:2px 0 0;padding-left:20px">
-        <li>프롬프트를 복사해 AI 도구(ChatGPT, Gemini, 캔바 AI 등)로 글자 없는 배경 이미지 만들기</li>
-        <li>카드 글자를 복사해 캔바나 미리캔버스에서 이미지 위에 붙여넣기</li>
-        <li>글자 위치·크기·색 직접 다듬기</li>
-        <li>완성한 카드를 패들렛에 올리기</li>
-      </ol>
     </div>
   </section>
 </main>
@@ -458,6 +715,46 @@ footer{font-size:13.5px;font-weight:700;color:#5c5568}
   <span>만든 사람: 용이중학교 빈지연 선생님</span>
   <span>교재 p.14~15 · 나의 가치관 월드컵</span>
 </footer>
+
+<div class="method-modal" id="method-modal" role="dialog" aria-modal="true" aria-labelledby="method-title">
+  <div class="method-box">
+    <h3 id="method-title">🎨 키워드 카드 만드는 방법</h3>
+    <p class="method-sub">AI는 글자 없는 배경 그림만 만들고, 글자는 내가 직접 넣어요. 그래야 한글이 깨지지 않아요.</p>
+    <ol>
+      <li><b>프롬프트 복사</b> 버튼을 눌러 AI 도구(ChatGPT, Gemini, 캔바 AI 등)에 붙여넣고 <b>글자 없는 배경 이미지</b> 만들기</li>
+      <li><b>카드 글자 복사</b> 버튼을 눌러 캔바나 미리캔버스에서 이미지 위에 붙여넣기</li>
+      <li>글자 <b>위치·크기·색</b> 직접 다듬기 — 배경의 복잡한 부분은 피하고, 배경과 반대되는 색이나 반투명 상자·그림자를 써서 글자가 또렷하게 보이게 하기</li>
+      <li>올리기 전 확인하기 — 키워드 3개와 선언문이 모두 들어갔는지, 작게 줄여 봐도 글자가 잘 읽히는지, 잘린 글자는 없는지 확인하기</li>
+      <li>완성한 카드를 패들렛에 올리기</li>
+    </ol>
+    <div class="method-close-row"><button type="button" class="cta violet" id="btn-method-close">닫기</button></div>
+  </div>
+</div>
+
+<div class="method-modal" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-title">
+  <div class="method-box">
+    <h3 id="submit-title">📨 구글 폼으로 제출하는 방법</h3>
+    <p class="method-sub">복사해서 붙여넣고, 만든 카드를 첨부하면 끝이에요.</p>
+    <ol>
+      <li><b>전체 결과 복사</b> 버튼을 눌러 복사하기 — 키워드·선정 이유·인생 선언문이 모두 들어 있어요.</li>
+      <li>선생님이 알려 준 <b>구글 폼</b>을 열고, <b>기록 칸</b>에 복사한 내용을 붙여넣기</li>
+      <li>만든 <b>키워드 카드를 다운로드</b>해서 폼의 <b>파일 첨부 칸</b>에 첨부하기</li>
+      <li><b>학번·이름</b>이 맞는지 확인하고 <b>제출</b> 버튼 누르기</li>
+    </ol>
+    <div class="method-close-row"><button type="button" class="cta violet" id="btn-submit-close">닫기</button></div>
+  </div>
+</div>
+
+<div class="method-modal" id="done-modal" role="dialog" aria-modal="true" aria-labelledby="done-title">
+  <div class="method-box done-box">
+    <h3 id="done-title">🎉 완성했어요!</h3>
+    <p class="done-text">✅ 키워드와 이유 3개 완성! Top 5와 핵심 키워드·이유를 교재에 작성해 두세요. 다음 시간에는 교재를 보고 다시 입력해요. 선언문 만들기로 넘어갈 수도 있어요.</p>
+    <div class="done-btn-row">
+      <button type="button" class="cta violet" id="btn-done-declare">선언문 만들러 가기</button>
+      <button type="button" class="ghost" id="btn-done-close">닫기</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -501,7 +798,7 @@ let S = fresh();
 function fresh(){
   return {step:1, selected:[], queue:[], results:[], top5:[],
           keywords:[{kw:"",reason:""},{kw:"",reason:""},{kw:"",reason:""}],
-          name:"", sid:"", life:"", resume:false};
+          name:"", sid:"", life:"", action:"", resume:false};
 }
 let history = [];   // 되돌리기용 스냅샷
 let busy = false;   // 대결 애니메이션 중 중복 클릭 방지
@@ -726,23 +1023,118 @@ function renderKeywords(){
         <input class="kw" type="text" maxlength="12" placeholder="핵심 키워드" value="${escapeHtml(k.kw)}">
         <div class="quick">${S.top5.filter(Boolean).map(id=>`<button type="button" data-kw="${id}">${byId(id).emo} ${id}</button>`).join("")}</div>
       </div>
-      <input class="reason" type="text" maxlength="80"
-        placeholder="이 키워드가 나에게 중요한 이유를 적어보세요" value="${escapeHtml(k.reason)}">`;
+      <textarea class="reason" rows="3" maxlength="120"
+        placeholder="내 경험·생각과 연결해 적어보세요. 예: ○○할 때 …해서 소중해요">${escapeHtml(k.reason)}</textarea>`;
     const kwInput = row.querySelector(".kw"), rsInput = row.querySelector(".reason");
-    kwInput.oninput = ()=>{ S.keywords[i].kw = kwInput.value; syncKwBtn(); save(); };
-    rsInput.oninput = ()=>{ S.keywords[i].reason = rsInput.value; save(); };
+    const syncKw = ()=>{ S.keywords[i].kw = kwInput.value; kwInput.classList.remove("missing"); syncKwBtn(); save(); };
+    const syncReason = ()=>{ S.keywords[i].reason = rsInput.value; rsInput.classList.remove("missing"); syncKwBtn(); save(); };
+    kwInput.oninput = kwInput.onchange = kwInput.oncompositionend = syncKw;
+    rsInput.oninput = rsInput.onchange = rsInput.oncompositionend = syncReason;
     row.querySelectorAll(".quick button").forEach(b=>{
-      b.onclick = ()=>{ S.keywords[i].kw = b.dataset.kw; kwInput.value = b.dataset.kw; syncKwBtn(); save(); };
+      b.onclick = ()=>{ S.keywords[i].kw = b.dataset.kw; kwInput.value = b.dataset.kw; kwInput.classList.remove("missing"); syncKwBtn(); save(); };
     });
     rows.appendChild(row);
   });
   syncKwBtn();
 }
-function syncKwBtn(){
-  const top5ok = !S.resume ||
+/* 화면에 적힌 값을 상태로 다시 읽어온다.
+   입력 이벤트를 놓친 경우(붙여넣기·자동완성·한글 조합 등)에도
+   다 적었는데 버튼이 안 열리는 일이 없게 하기 위해서다. */
+function readKwInputs(){
+  document.querySelectorAll("#kw-rows .kw-row").forEach((row,i)=>{
+    if(!S.keywords[i]) return;
+    const kw = row.querySelector(".kw"), rs = row.querySelector(".reason");
+    if(kw) S.keywords[i].kw = kw.value;
+    if(rs) S.keywords[i].reason = rs.value;
+  });
+  if(S.resume){
+    document.querySelectorAll("#top5-row .top5-sel").forEach(sel=>{
+      S.top5[+sel.dataset.i] = sel.value;
+    });
+  }
+}
+function kwProblems(){
+  const kws = S.keywords.map(k=>k.kw.trim());
+  const problems = [];
+  if(kws.some(k=>!k)) problems.push("키워드 3개");
+  else if(new Set(kws).size!==3) problems.push("서로 다른 키워드 3개");
+  if(S.keywords.some(k=>!k.reason.trim())) problems.push("키워드마다 선정 이유");
+  return problems;
+}
+function top5Ok(){
+  return !S.resume ||
     (S.top5.length===5 && S.top5.every(Boolean) && new Set(S.top5).size===5);
-  document.getElementById("btn-to-declare").disabled =
-    S.keywords.some(k=>!k.kw.trim()) || !top5ok;
+}
+let kwWasComplete = null;
+function syncKwBtn(showPopup){
+  readKwInputs();
+  const ok = top5Ok() && kwProblems().length===0;
+  /* 완성되는 순간에만 팝업을 띄운다. 처음 열 때 이미 완성돼 있던 경우와
+     선언문으로 이동하는 클릭에서는 띄우지 않는다. 다시 미완성이 됐다가
+     완성되면 또 뜬다. */
+  if(kwWasComplete===false && ok && showPopup!==false && S.step===3){
+    const doneModal = document.getElementById("done-modal");
+    if(doneModal){
+      doneModal.classList.add("open");
+      const goBtn = document.getElementById("btn-done-declare");
+      if(goBtn) goBtn.focus();
+    }
+  }
+  kwWasComplete = ok;
+  const btn = document.getElementById("btn-to-declare");
+  /* disabled로 막으면 눌러도 아무 안내가 없어 '클릭이 안 된다'고 느끼므로,
+     버튼은 항상 눌리게 두고 부족한 점은 클릭할 때 알려준다. */
+  btn.disabled = false;
+  btn.classList.toggle("not-ready", !ok);
+  btn.setAttribute("aria-disabled", ok ? "false" : "true");
+  const hint = document.getElementById("kw-hint");
+  if(hint){
+    hint.textContent = !top5Ok()
+      ? "📌 교재에 적어둔 Top 5를 순위대로 먼저 골라 주세요."
+      : kwProblems().length
+        ? `📌 아직 ${kwProblems().join("과 ")}가 필요해요. 이유에는 내 경험·생각을 연결해 적어보세요.`
+        : "✅ 키워드와 이유 3개 완성! Top 5와 핵심 키워드·이유를 교재에 작성해 두세요. 다음 시간에는 교재를 보고 다시 입력해요. 선언문 만들기로 넘어갈 수도 있어요.";
+  }
+  return ok;
+}
+/* 선언문 단계로 이동. 부족하면 무엇이 빠졌는지 알리고 그 칸으로 안내한다. */
+function goDeclare(){
+  readKwInputs();
+  save();
+  if(syncKwBtn(false)){ S.step = 4; render(); return; }
+  document.querySelectorAll("#kw-rows .missing, #top5-row .top5-sel.missing")
+    .forEach(el=>el.classList.remove("missing"));
+  let msg = "", target = null;
+  if(!top5Ok()){
+    msg = "📌 교재에 적어둔 Top 5를 순위대로 먼저 골라 주세요. 서로 다른 5개여야 해요.";
+    const sels = [...document.querySelectorAll("#top5-row .top5-sel")];
+    target = sels.find(sel=>!sel.value) ||
+      sels.find(sel=>sels.filter(s=>s.value===sel.value).length>1) || sels[0];
+  }else{
+    const rows = [...document.querySelectorAll("#kw-rows .kw-row")];
+    const emptyKw = S.keywords.findIndex(k=>!k.kw.trim());
+    const emptyReason = S.keywords.findIndex(k=>!k.reason.trim());
+    if(emptyKw>=0){
+      msg = `📌 아직 ${emptyKw+1}번째 키워드가 필요해요. 키워드를 적어주세요.`;
+      target = rows[emptyKw] && rows[emptyKw].querySelector(".kw");
+    }else if(new Set(S.keywords.map(k=>k.kw.trim())).size!==3){
+      msg = "📌 키워드 3개가 서로 달라야 해요. 서로 다른 키워드 3개를 골라 주세요.";
+      const kws = S.keywords.map(k=>k.kw.trim());
+      const dup = kws.findIndex((k,i)=>kws.indexOf(k)!==i);
+      target = rows[dup] && rows[dup].querySelector(".kw");
+    }else if(emptyReason>=0){
+      msg = `📌 아직 ${emptyReason+1}번째 키워드 선정 이유가 필요해요. 내 경험·생각과 연결해 적어보세요.`;
+      target = rows[emptyReason] && rows[emptyReason].querySelector(".reason");
+    }
+  }
+  if(msg) toast(msg, 4500);
+  const hint = document.getElementById("kw-hint");
+  if(hint && msg) hint.textContent = msg;
+  if(target){
+    target.classList.add("missing");
+    target.scrollIntoView({block:"center", behavior:"smooth"});
+    target.focus({preventScroll:true});
+  }
 }
 function escapeHtml(s){
   return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -773,10 +1165,14 @@ function lifePhrase(){
   if(life.endsWith("하는")) return life + " 삶";
   return life + "하는 삶";
 }
+function actionSentence(){
+  const action = (S.action||"").trim().replace(/[.。]+$/, "").trim();
+  return action ? action + "." : "앞으로 ○○하겠습니다.";
+}
 function sentence(){
   const [a,b,c] = S.keywords.map(k=>k.kw.trim()||"○○");
   const who = S.name.trim() ? `나 ${S.name.trim()}${josaEun(S.name)}` : "나는";
-  return `${who} ${a}, ${b}, ${c}${josaEul(c)} 바탕으로 ${lifePhrase()}을 살겠습니다.`;
+  return `${who} ${a}, ${b}, ${c}${josaEul(c)} 바탕으로 ${lifePhrase()}을 살겠습니다. ${actionSentence()}`;
 }
 function renderDeclare(){
   const sidEl = document.getElementById("my-sid");
@@ -793,6 +1189,9 @@ function renderDeclare(){
   const lifeEl = document.getElementById("d-life");
   lifeEl.value = S.life;
   lifeEl.oninput = ()=>{ S.life = lifeEl.value; renderCard(); save(); };
+  const actionEl = document.getElementById("d-action");
+  actionEl.value = S.action || "";
+  actionEl.oninput = ()=>{ S.action = actionEl.value; renderCard(); save(); };
   renderCard();
 }
 function renderCard(){
@@ -819,19 +1218,27 @@ function cardText(){
   ].join("\n");
 }
 
-function todayText(){
+function fullText(){
   const medals = ["🥇 1위","🥈 2위","🥉 3위","4위","5위"];
   const who = [S.sid.trim(), S.name.trim()].filter(Boolean).join(" ");
   return [
-    (who ? who + " " : "") + "나의 가치관 월드컵 (1차시)",
+    (who ? who + " " : "") + "나의 가치관 월드컵",
     "",
     "[나의 Top 5]",
     ...S.top5.map((id,i)=>id ? `${medals[i]} ${byId(id).emo} ${id}` : `${medals[i]} ○○`),
     "",
-    "[핵심 키워드 3가지]",
-    ...S.keywords.map((k,i)=>
-      `${i+1}. ${k.kw.trim() || "○○"}${k.reason.trim() ? " — " + k.reason.trim() : ""}`),
+    "[핵심 키워드 3가지와 선정 이유]",
+    ...S.keywords.map((k,i)=>`${i+1}. ${k.kw.trim()} — ${k.reason.trim()}`),
+    "",
+    "[인생 선언문]",
+    "“" + sentence() + "”",
   ].join("\n");
+}
+function declareProblems(){
+  const problems = kwProblems();
+  if(!S.life.trim()) problems.push("선언문의 삶 표현");
+  if(!(S.action||"").trim()) problems.push("앞으로의 실천");
+  return problems;
 }
 async function copyText(text, msg){
   try{ await navigator.clipboard.writeText(text); }
@@ -853,21 +1260,41 @@ document.getElementById("btn-resume").onclick = ()=>{
 };
 document.getElementById("btn-undo").onclick = undo;
 document.getElementById("btn-undo-top").onclick = undo;
-document.getElementById("btn-to-declare").onclick = ()=>{ S.step = 4; render(); };
-document.getElementById("btn-copy-today").onclick = ()=>
-  copyText(todayText(), "📋 복사됐어요! 교재에 적어두세요. 다음 시간에는 교재를 보고 다시 입력해요.");
+document.getElementById("btn-to-declare").onclick = goDeclare;
 document.getElementById("btn-back-kw").onclick = ()=>{ S.step = 3; render(); };
-document.getElementById("btn-print").onclick = ()=>window.print();
+const methodModal = document.getElementById("method-modal");
+document.getElementById("btn-method").onclick = ()=>methodModal.classList.add("open");
+document.getElementById("btn-method-close").onclick = ()=>methodModal.classList.remove("open");
+methodModal.addEventListener("click", e=>{ if(e.target===methodModal) methodModal.classList.remove("open"); });
+const submitModal = document.getElementById("submit-modal");
+document.getElementById("btn-submit-method").onclick = ()=>submitModal.classList.add("open");
+document.getElementById("btn-submit-close").onclick = ()=>submitModal.classList.remove("open");
+submitModal.addEventListener("click", e=>{ if(e.target===submitModal) submitModal.classList.remove("open"); });
+const doneModal = document.getElementById("done-modal");
+document.getElementById("btn-done-close").onclick = ()=>doneModal.classList.remove("open");
+document.getElementById("btn-done-declare").onclick = ()=>{ doneModal.classList.remove("open"); goDeclare(); };
+doneModal.addEventListener("click", e=>{ if(e.target===doneModal) doneModal.classList.remove("open"); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ methodModal.classList.remove("open"); submitModal.classList.remove("open"); doneModal.classList.remove("open"); } });
+document.getElementById("btn-print").onclick = ()=>{
+  const problems = declareProblems();
+  if(problems.length){ toast(`🖨️ 인쇄 전에 ${problems.join(", ")}를 채워 주세요.`, 4000); return; }
+  window.print();
+};
+document.getElementById("btn-copy-full").onclick = ()=>{
+  const problems = declareProblems();
+  if(problems.length){ toast(`📋 전체 결과를 복사하려면 ${problems.join(", ")}가 필요해요.`, 4000); return; }
+  copyText(fullText(), "📋 복사됐어요! 키워드·선정 이유·인생 선언문이 모두 들어 있어요.");
+};
 function promptText(){
   const kws = S.keywords.map(k=>k.kw.trim()).filter(Boolean).join(", ");
   const hasLife = !!S.life.trim();
   if(kws && hasLife)
-    return `내 인생의 3가지 키워드인 [${kws}]를 바탕으로 ${lifePhrase()}을 살겠다는 다짐을 상징하는, 따뜻하고 희망찬 느낌의 키워드 카드 배경 이미지. 글자는 넣지 마세요`;
+    return `내 인생의 3가지 키워드인 [${kws}]를 바탕으로 ${lifePhrase()}을 살겠다는 다짐을 상징하는, 따뜻하고 희망찬 느낌의 키워드 카드 배경 이미지. 글자는 넣지 마세요. 글자를 올릴 가운데 부분은 단순하게 비워 두세요`;
   if(kws)
-    return `내 인생의 3가지 키워드인 [${kws}]를 상징하는, 따뜻하고 희망찬 느낌의 키워드 카드 배경 이미지. 글자는 넣지 마세요`;
+    return `내 인생의 3가지 키워드인 [${kws}]를 상징하는, 따뜻하고 희망찬 느낌의 키워드 카드 배경 이미지. 글자는 넣지 마세요. 글자를 올릴 가운데 부분은 단순하게 비워 두세요`;
   if(hasLife)
-    return `${lifePhrase()}을 살겠다는 다짐을 상징하는, 따뜻하고 희망찬 느낌의 키워드 카드 배경 이미지. 글자는 넣지 마세요`;
-  return "따뜻하고 희망찬 느낌의 키워드 카드 배경 이미지. 글자는 넣지 마세요";
+    return `${lifePhrase()}을 살겠다는 다짐을 상징하는, 따뜻하고 희망찬 느낌의 키워드 카드 배경 이미지. 글자는 넣지 마세요. 글자를 올릴 가운데 부분은 단순하게 비워 두세요`;
+  return "따뜻하고 희망찬 느낌의 키워드 카드 배경 이미지. 글자는 넣지 마세요. 글자를 올릴 가운데 부분은 단순하게 비워 두세요";
 }
 document.getElementById("btn-prompt").onclick = async ()=>{
   const text = promptText();
@@ -879,6 +1306,8 @@ document.getElementById("btn-prompt").onclick = async ()=>{
   toast(`🎨 복사됐어요! “${text}” AI 도구(ChatGPT, Gemini, 캔바 AI 등)에 붙여넣으세요.`, 4500);
 };
 document.getElementById("btn-copy").onclick = async ()=>{
+  const problems = declareProblems();
+  if(problems.length){ toast(`📋 카드 글자를 복사하려면 ${problems.join(", ")}가 필요해요.`, 4000); return; }
   const text = cardText();
   try{
     await navigator.clipboard.writeText(text);
