@@ -462,6 +462,27 @@ footer span{text-align:center}
 /* 파란 결과 복사 버튼 글씨 번짐 (2026-12-19): 주아체는 보통 굵기만 있는데 .btns·.writeFoot 규칙의 font-weight:700이 전역 button 400보다 우선해 브라우저가 인위적으로 굵게 그려 흰 글씨가 파란 배경에서 번져 보였음. 겹친 굵기를 빼서 또렷하게 */
 .btns button,.writeFoot button{font-weight:400;letter-spacing:.02em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 </style>
+
+<style>
+/* 학점 검사 안내 가시성 (2026-12-21): 필수이수 아래 안내가 얇게 잘려 안 보이던 문제.
+   안내 영역 최소 높이를 확보하고, 대신 위쪽 여백·버튼 높이를 줄여 한 화면 유지 */
+#msgs .warn{background:#ffedd5;border:1.5px solid #ea580c;color:#7c2d12;font-weight:700}
+#msgs .ok{background:#d1fae5;border:1.5px solid #059669;color:#064e3b;font-weight:700}
+@media(min-width:901px){
+  #msgs{flex:1 1 auto;min-height:66px;overflow-y:auto!important;overflow-x:hidden!important;margin-top:6px;padding-right:2px;scrollbar-width:thin}
+  #msgs .warn,#msgs .ok{flex:0 0 auto;font-size:12.5px;line-height:1.4;padding:6px 8px;margin:0 0 4px;overflow:visible}
+  .stat{margin:1px 0}
+  .bar{height:8px;margin:1px 0 4px}
+  .standard{font-size:11.5px;line-height:1.35;padding:5px 7px;margin:4px 0}
+  .req{margin-top:4px;padding-top:4px}
+  .minibar{height:6px;margin:1px 0 3px}
+  #writeBtn{margin-top:6px;padding:7px 6px}
+  .submitRow{margin-top:6px}
+  .submitRow .imgSaveBtn,.submitRow .submitOpenBtn{padding:6px 5px;font-size:12.5px;line-height:1.3}
+  .btns{margin-top:6px;padding-top:6px}
+  .btns button{padding:6px 2px}
+}
+</style>
 </head><body>
 <header>
  <div><h1>🎓 고교학점제 시간표 시뮬레이터</h1><div class="sub">과목을 눌러 학기에 넣어 보세요 · 졸업 192학점(교과 174 + 창체 18)</div></div>
@@ -482,9 +503,8 @@ footer span{text-align:center}
   <div class="bar"><i id="bar" style="width:0%"></i></div>
   <div class="stat"><span>교과 학점</span><b id="gyogwa">0 / 174</b></div>
   <div class="stat kmeStat" id="kmeStat"><span>국어·수학·영어 합계</span><b id="kme">0 / 81 이하</b></div><div class="kmeAlert" id="kmeAlert" role="alert" aria-live="polite" hidden>⚠️ 81학점을 넘었어요.</div>
-  <div class="stat"><span>진로선택</span><b id="jinro">0과목</b></div>
-  <div class="stat"><span>융합선택</span><b id="yunghap">0과목</b></div>
-  <div class="standard"><b>📌 공강이 생기지 않도록, 학기마다 교과 28~32학점 범위 안에서 넣어 보세요.</b><br>창체 18학점은 학교가 정하고 학기마다 배정 학점이 다를 수 있어요. 여기서는 합계만 더해요.</div>
+  <div class="stat"><span>진로선택 · 융합선택</span><b><span id="jinro">0과목</span> · <span id="yunghap">0과목</span></b></div>
+  <div class="standard"><b>📌 공강이 생기지 않도록 학기마다 교과 28~32학점 범위 안에서 넣어 보세요.</b> 창체 18학점은 합계만 더해요.</div>
   <div class="req"><h3>📌 필수 이수 체크</h3>
    <div class="stat"><span>체육</span><b id="reqPE">0 / 10학점</b></div><div class="minibar"><i id="barPE" style="width:0%"></i></div>
    <div class="stat"><span>예술</span><b id="reqArt">0 / 10학점</b></div><div class="minibar"><i id="barArt" style="width:0%"></i></div>
@@ -520,7 +540,7 @@ footer span{text-align:center}
   <p class="writeHint">위 파란 상자의 내 시간표 숫자를 보면서, 규칙을 잘 지켰으면 체크하세요.</p>
   <div class="checkList">
    <label class="checkItem"><input type="checkbox" id="ruleReq"><span class="checkText"><b>필수 이수</b> — 체육 10학점, 예술 10학점, 기술·가정/정보/제2외국어/한문/교양 16학점을 모두 채웠어요.<span class="checkStatus" id="ruleReqStatus"></span></span></label>
-   <label class="checkItem"><input type="checkbox" id="ruleCredit"><span class="checkText"><b>학점 제한</b> — 총 192학점에 맞추고, 한 학기 교과를 28~32학점 범위 안에서 나눴으며, 국어·수학·영어는 81학점 이하예요.<span class="checkStatus" id="ruleCreditStatus"></span></span></label>
+   <label class="checkItem"><input type="checkbox" id="ruleCredit"><span class="checkText"><b>학점 제한</b> — 총 192학점 이상으로 채우고, 한 학기 교과를 28~32학점 범위 안에서 나눴으며, 국어·수학·영어는 81학점 이하예요.<span class="checkStatus" id="ruleCreditStatus"></span></span></label>
    <label class="checkItem"><input type="checkbox" id="rulePrereq"><span class="checkText"><b>선수과목 순서</b> — 먼저 들어야 하는 과목을 더 이른 학기에 배치했어요.<span class="checkStatus" id="rulePrereqStatus"></span></span></label>
   </div>
   <div class="writeFoot"><button type="button" onclick="copyResult()">📋 결과 복사 (이유+규칙 체크)</button><button type="button" style="background:#fff3d6;color:#9a5b00;border:2px solid #f2b04e" onclick="saveTimetableImage()">🖼️ 시간표 이미지 저장 (PNG)</button><button type="button" class="blinkSubmit" style="background:#dff6ec;color:#0b6b4a;border:2px solid #8fd8b8" onclick="openSubmit()" aria-haspopup="dialog">📨 구글 폼으로 제출하는 방법</button><button type="button" class="alt" onclick="closeWrite()">닫고 시간표로 돌아가기</button></div>
@@ -567,8 +587,7 @@ const FIXED={"공통국어1":0,"공통수학1":0,"공통영어1":0,"한국사1":
 "공통국어2":1,"공통수학2":1,"공통영어2":1,"한국사2":1,"통합사회2":1,"통합과학2":1,"과학탐구실험2":1};
 const PREREQ={"미적분Ⅰ":"대수","미적분Ⅱ":"미적분Ⅰ","영어Ⅱ":"영어Ⅰ","심화 영어":"영어Ⅱ",
 "역학과 에너지":"물리학","전자기와 양자":"물리학","물질과 에너지":"화학","화학 반응의 세계":"화학",
-"세포와 물질대사":"생명과학","생물의 유전":"생명과학","지구시스템과학":"지구과학","행성우주과학":"지구과학",
-"기하":"대수","확률과 통계":"대수"};
+"세포와 물질대사":"생명과학","생물의 유전":"생명과학","지구시스템과학":"지구과학","행성우주과학":"지구과학"};
 let state={sid:"",name:"",field:"",place:{},core:[{subject:"",reason:""}],rules:{req:false,credit:false,prereq:false}};
 try{const s=localStorage.getItem("gogyo-sim");if(s)state=JSON.parse(s);}catch(e){}
 if(!state.place||typeof state.place!=="object")state.place={};
@@ -740,10 +759,9 @@ function check(){
  document.getElementById("barArt").style.width=Math.min(100,reqArt/10*100)+"%";
  document.getElementById("barEtc").style.width=Math.min(100,reqEtc/16*100)+"%";
  if(kme>81)msgs.push(["warn",`⚠️ 국어·수학·영어 합계가 ${kme}학점으로 81학점을 넘어요.`]);
- Object.entries(state.place).forEach(([n,sem])=>{
-  if(sem<2&&["국어","수학","영어","사회","과학"].includes(SUB[n].group)&&SUB[n].type!=="공통")
-   msgs.push(["warn",`⚠️ 1학년은 공통과목 중심이에요. ${n}은(는) 보통 2학년 이후에 들어요.`]);
- });
+ /* 1학년 선택과목은 경고하지 않음 (2026-12-21): 공통과목만으로 28학점을 채우기 어려워 선택과목을 넣을 수 있고, 개설 학년은 학교마다 다름 */
+ const earlyElectives=Object.entries(state.place).filter(([n,sem])=>sem<2&&["국어","수학","영어","사회","과학"].includes(SUB[n].group)&&SUB[n].type!=="공통").map(([n])=>n);
+ if(earlyElectives.length)msgs.push(["ok",`ℹ️ ${earlyElectives.join("·")}은(는) 보통 2학년 이후에 듣지만, 학교마다 달라요. 1학년에 넣어도 괜찮아요.`]);
  if(reqPE<10)msgs.push(["warn",`체육 필수 이수까지 ${10-reqPE}학점이 더 필요해요. (10학점)`]);
  if(reqArt<10)msgs.push(["warn",`예술 필수 이수까지 ${10-reqArt}학점이 더 필요해요. (10학점)`]);
  if(reqEtc<16)msgs.push(["warn",`기술·가정/정보/제2외국어/한문/교양 필수 이수까지 ${16-reqEtc}학점이 더 필요해요. (16학점)`]);
@@ -752,9 +770,9 @@ function check(){
    if(!(pre in all))msgs.push(["warn",`⚠️ ${pre} 먼저 들어야 해요. ${n}보다 이른 학기에 넣어주세요.`]);
    else if(all[pre]>=state.place[n])msgs.push(["warn",`⚠️ ${pre} 먼저 들어야 해요. 지금 ${pre}은(는) ${SEMS[all[pre]]}학기, ${n}은(는) ${SEMS[state.place[n]]}학기예요. ${pre} ${n}보다 이른 학기에 넣어주세요.`]);
   }});
- if(total>192)msgs.push(["warn",`⚠️ 총 ${total}학점으로 졸업 기준 192학점을 ${total-192}학점 넘었어요. 과목을 줄여보세요.`]);
- else if(total>=192&&kme<=81&&reqPE>=10&&reqArt>=10&&reqEtc>=16)msgs.push(["ok","🎉 졸업 학점 192학점과 필수 이수를 모두 채웠어요!"]);
- else if(total>=192)msgs.push(["warn","⚠️ 192학점은 채웠지만 국어·수학·영어 81학점 이하와 필수 이수(체육 10·예술 10·기가 등 16)를 함께 확인하세요."]);
+ /* 총 192학점 초과 자체는 경고하지 않음 (2026-12-21): 학기마다 교과 28~32학점 범위 안에서 짜면 총량이 192를 넘을 수 있고, 범위 밖인 경우도 공정한 평가를 위해 색·경고로 지적하지 않음 */
+ if(total>=192&&kme<=81&&reqPE>=10&&reqArt>=10&&reqEtc>=16)msgs.push(["ok","🎉 졸업 기준 192학점 이상과 필수 이수를 모두 채웠어요!"]);
+ else if(total>=192)msgs.push(["warn","⚠️ 졸업 기준 192학점 이상은 채웠지만 국어·수학·영어 81학점 이하와 필수 이수(체육 10·예술 10·기가 등 16)를 함께 확인하세요."]);
  else if(total<192)msgs.push(["ok",`졸업까지 ${192-total}학점이 더 필요해요. (창체 18학점 포함)`]);
  if(jin===0)msgs.push(["warn","진로선택 과목을 넣어 희망 전공과 연결해 보세요."]);
  document.getElementById("msgs").innerHTML=msgs.map(([c,m])=>`<div class="${c}">${m}</div>`).join("");
@@ -901,7 +919,7 @@ function openWrite(){
   `학기별 교과 학점 — ${SEMS.map((sem,i)=>sem+"학기 "+semCr[i]+"학점").join(" · ")}`;
  const setStatus=(id,ok,text)=>{const el=document.getElementById(id);if(el){el.textContent=text;el.classList.toggle("warn",!ok);}};
  setStatus("ruleReqStatus",reqPE>=10&&reqArt>=10&&reqEtc>=16,`내 시간표: 체육 ${reqPE}/10 · 예술 ${reqArt}/10 · 기가·정보·제2외국어·교양 등 ${reqEtc}/16`);
- setStatus("ruleCreditStatus",total===192&&kme<=81,`내 시간표: 총 ${total}/192학점 · 국어·수학·영어 ${kme}/81학점 이하 · 학기별 교과 ${semCr.join("·")}학점`);
+ setStatus("ruleCreditStatus",total>=192&&kme<=81,`내 시간표: 총 ${total}/192학점 · 국어·수학·영어 ${kme}/81학점 이하 · 학기별 교과 ${semCr.join("·")}학점`);
  const allSubj={...FIXED,...state.place};
  const prereqBad=Object.entries(PREREQ).filter(([n,pre])=>n in state.place&&(!(pre in allSubj)||allSubj[pre]>=state.place[n])).length;
  setStatus("rulePrereqStatus",prereqBad===0,prereqBad===0?"내 시간표: 선수과목 순서를 어긴 과목이 없어요.":`내 시간표: 선수과목 순서를 확인해야 하는 과목이 ${prereqBad}개 있어요.`);
