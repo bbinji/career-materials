@@ -448,119 +448,922 @@ main{display:block;padding:10px 20px 28px}
 @media(max-width:900px){#poster .p-reflect{margin-top:2.4cqw;padding:2.1cqw 2.4cqw}#poster .p-reflect h3{font-size:2.7cqw}#poster .p-reflect p{font-size:2.25cqw}}
 @media(max-width:560px){#poster .p-reflect{margin-top:4.2cqw;padding:3.6cqw 4.2cqw;gap:1.6cqw}#poster .p-reflect h3{font-size:4.8cqw}#poster .p-reflect p{font-size:4.1cqw}}
 </style>
+
+<style>
+/* 표지 / Part 페이지 / 마지막 장 구성, PDF 저장 (2026-12-21) */
+.poster-wrap{position:sticky;top:10px;width:min(100%,640px,calc((100dvh - 132px)*.7071));justify-self:center;min-width:0}
+@media(max-width:900px){.poster-wrap{position:static;width:min(100%,640px)}}
+#poster{container-type:inline-size;aspect-ratio:auto;min-height:0;padding:0;background:none!important;box-shadow:none;border-radius:0;overflow:visible;color:#fff}
+.pf-page{min-height:141.4cqw;border-radius:14px;padding:4.2cqw 4.6cqw 3.6cqw;margin-bottom:0;box-shadow:0 5px 16px rgba(50,60,110,.20),0 1px 3px rgba(50,60,110,.16);display:flex;flex-direction:column;position:relative;overflow:hidden;color:#fff}
+.pf-pagenum{position:absolute;right:4.6cqw;bottom:2.4cqw;font-size:1.9cqw;font-weight:700;opacity:.9}
+.pf-foot{position:absolute;left:4.6cqw;bottom:2.4cqw;font-size:1.9cqw;font-weight:700;opacity:.9}
+.pf-kicker{font-size:2cqw;letter-spacing:.55cqw;font-weight:700;opacity:.92;text-align:center}
+.pf-cover-title{font-size:6.4cqw;line-height:1.22;text-align:center;margin:2.2cqw 0 1cqw;word-break:keep-all}
+.pf-slogan{text-align:center;font-size:3cqw;line-height:1.45;font-weight:700;word-break:keep-all;min-height:4.4cqw}
+.pf-emblem{width:42cqw;height:42cqw;margin:3.4cqw auto 1cqw;border-radius:50%;background:rgba(255,255,255,.94);border:1.1cqw solid rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;color:#54666f;font-size:2.4cqw;font-weight:700;line-height:1.5;padding:3cqw}
+.pf-emblem img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-emblem-cap{display:flex;align-items:center;justify-content:center;gap:2.2cqw;text-align:center;font-size:2.1cqw;font-weight:700;opacity:.95;min-height:5.4cqw}
+.pf-bgm-tab{display:inline-flex;align-items:center;gap:1.1cqw;background:rgba(255,255,255,.96);color:var(--accent);border:1.5px solid rgba(255,255,255,.75);border-radius:999px;padding:.85cqw 2.6cqw;font-size:2.25cqw;font-weight:800;line-height:1;text-decoration:none;box-shadow:0 3px 10px rgba(30,40,80,.22);white-space:nowrap}
+.pf-bgm-tab svg{width:2.5cqw;height:2.5cqw;flex:0 0 auto}
+.pf-bgm-tab:active{transform:scale(.97)}
+#poster .pf-page .p-meta{justify-content:center;display:flex;flex-wrap:wrap;gap:1cqw;margin:2.6cqw 0 0}
+#poster .pf-page .chip{font-size:2.2cqw;padding:.7cqw 1.9cqw}
+.pf-who{text-align:center;font-size:2.7cqw;margin-top:2.2cqw;font-weight:700}
+.pf-who b{font-size:3.1cqw}
+.pf-toc{background:rgba(255,255,255,.96);color:#263238;border-radius:3cqw;padding:2.6cqw 3.2cqw;margin-top:auto;margin-bottom:4.6cqw}
+.pf-toc h3{font-size:2.9cqw;margin-bottom:1.4cqw;color:var(--accent)}
+.pf-toc-row{display:flex;gap:1.6cqw;font-size:2.25cqw;line-height:1.45;padding:.75cqw 0;border-top:1.5px dashed #dbe4ea;font-weight:600;word-break:keep-all}
+.pf-toc-row:first-of-type{border-top:none}
+.pf-toc-row b{flex:0 0 11cqw;color:var(--accent)}
+.pf-page-head{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;font-size:2.1cqw;font-weight:700;opacity:.95;margin-bottom:1.6cqw}
+.pf-part{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.5);border-radius:3cqw;padding:2.1cqw 2.6cqw;margin-bottom:2.2cqw}
+.pf-part:last-of-type{margin-bottom:4.6cqw}
+.pf-part-head{display:flex;align-items:flex-start;gap:1.8cqw}
+.pf-part-badge{flex:0 0 auto;background:#fff;color:var(--accent);border-radius:999px;padding:.55cqw 2cqw;font-size:2.2cqw;font-weight:800}
+.pf-part h3{font-size:3.5cqw;line-height:1.3;word-break:keep-all}
+.pf-point{font-size:2.35cqw;font-weight:700;opacity:.96;margin-top:.7cqw;word-break:keep-all}
+.pf-includes{font-size:2.05cqw;font-weight:600;opacity:.9;margin-top:.5cqw;word-break:keep-all}
+/* 작품 카드(2026-12-21): 그림은 왼쪽 가득, 작품 이름·보러 가기는 오른쪽에 작게(처음 작업 배치). 작품 QR 없이 그림·버튼 링크로 열기 */
+.pf-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.8cqw;margin-top:2cqw}
+.pf-cards .p-card{flex-direction:row;min-height:25cqw;border-radius:2cqw}
+.pf-cards .p-card .thumb{position:relative;flex:0 0 55%;height:auto;min-height:100%;align-self:stretch;background:#eef4f3;overflow:hidden}
+.pf-cards .p-card .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:.45cqw;box-sizing:border-box;border-radius:0;background:#eef4f3}
+.pf-cards .p-card .body{flex:1 1 auto;min-width:0;padding:1.2cqw 1.15cqw;justify-content:center;gap:.3cqw}
+.pf-cards .p-card .unit{font-size:1.42cqw;line-height:1.35;word-break:keep-all}
+.pf-cards .p-card h3{font-size:2.12cqw;line-height:1.32;color:#263238;word-break:keep-all}
+.pf-cards .p-card-foot{display:flex;flex-direction:column;align-items:flex-start;gap:.55cqw;margin-top:.9cqw}
+.pf-cards .p-card-foot a.go{position:static;font-size:1.52cqw;padding:.55cqw 1.05cqw;white-space:nowrap}
+.pf-cards .p-card .go-note{font-size:1.22cqw;color:#6b7a83;font-weight:700;line-height:1.35}
+#poster .pf-page .p-reflect{margin-top:0;margin-bottom:4.6cqw;padding:2.4cqw 3cqw;border-radius:3cqw;display:block}
+#poster .pf-page .p-reflect h3{font-size:2.9cqw;margin-bottom:1cqw}
+#poster .pf-page .p-reflect p{font-size:2.3cqw;line-height:1.55;margin-top:.7cqw}
+.pf-page2 .pf-part{padding:1.7cqw 2.4cqw;margin-bottom:1.8cqw}
+.pf-page2 .pf-part:last-of-type{margin-bottom:4.6cqw}
+.pf-page2 .pf-part h3{font-size:3.2cqw}
+.pf-page2 .pf-cards{margin-top:1.6cqw;gap:1.6cqw}
+.pf-page2 .pf-cards .p-card{min-height:22cqw}
+.pf-page2 .pf-cards .p-card .body{padding:1cqw 1.05cqw}
+.pf-page2 .pf-cards .p-card .unit{font-size:1.36cqw}
+.pf-page2 .pf-cards .p-card h3{font-size:2cqw}
+.pf-page2 .pf-cards .p-card-foot a.go{font-size:1.46cqw;padding:.5cqw .95cqw}
+@media(max-width:560px){.pf-page2 .pf-cards .p-card{min-height:23cqw}}
+.part-input{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#fcfdfe}
+.part-input-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.part-del{flex:0 0 auto;border:none;background:#fdecec;color:#c0392b;border-radius:8px;padding:5px 11px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:800}
+.part-del:disabled{opacity:.35;cursor:default}
+#addPartBtn{width:100%;margin:2px 0 12px}
+#poster .pf-reflect-page .p-reflect{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3.2cqw}
+#poster .pf-reflect-page .p-reflect h3{font-size:4.2cqw}
+#poster .pf-reflect-page .p-reflect p{font-size:3cqw;line-height:1.7}
+.pf-reflect-empty{text-align:center;font-size:2.6cqw;font-weight:700;opacity:.95;line-height:1.7}
+.part-input .part-input-head{font-weight:800;font-size:14.5px;color:var(--accent)}
+.part-input label{margin:7px 0 4px}
+@media(max-width:560px){.pf-cards{grid-template-columns:1fr 1fr}.pf-cards .p-card{min-height:27cqw}}
+.book-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.book-nav button{border:none;border-radius:999px;padding:10px 18px;background:var(--accent,#5b6ee1);color:#fff;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(50,60,110,.25)}
+.book-nav button:disabled{opacity:.35;cursor:default;box-shadow:none}
+.book-nav .book-pos{font-weight:800;font-size:15px;color:#33454f;text-align:center}
+.book-nav .book-dots{display:block;font-size:12px;letter-spacing:4px;color:#8aa0ad;margin-top:2px}
+/* 책장 넘기기(2026-12-21): 얇은 책장이 조각별로 둥글게 휘며 넘어가고 투명해짐. 단단한 판처럼 전체가 한 번에 돌지 않음 */
+#poster{position:relative;perspective:2300px;perspective-origin:50% 50%}
+#poster .pf-page{display:none;backface-visibility:hidden;transform-style:preserve-3d}
+#poster .pf-page.active{display:flex;position:relative;z-index:1}
+#poster .pf-page.flip-next{transform-origin:left center;animation:pfEnterNext 1.02s cubic-bezier(.25,.7,.25,1) both}
+#poster .pf-page.flip-prev{transform-origin:right center;animation:pfEnterPrev 1.02s cubic-bezier(.25,.7,.25,1) both}
+@keyframes pfEnterNext{from{transform:translateX(14px) rotateY(3.5deg);opacity:.5;filter:brightness(.96)}60%{opacity:.88}to{transform:translateX(0) rotateY(0);opacity:1;filter:brightness(1)}}
+@keyframes pfEnterPrev{from{transform:translateX(-14px) rotateY(-3.5deg);opacity:.5;filter:brightness(.96)}60%{opacity:.88}to{transform:translateX(0) rotateY(0);opacity:1;filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){#poster .pf-page.flip-next,#poster .pf-page.flip-prev{animation-duration:.01s}}
+.work select.part-select{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14.5px;font-weight:700;background:#f4f8ff;color:#263238}
+.cover-badge{display:inline-block;background:#fff3d6;color:#8a5a00;border:1.5px solid #f0d48a;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:800}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  header,.top-panel,.side-col,footer,.poster-wrap>p,.poster-wrap .book-nav,.method-modal{display:none!important}
+  #poster .pf-page{display:flex!important;animation:none!important}
+    main,.below-grid{display:block;padding:0;margin:0}
+  .poster-wrap{position:static;width:100%}
+  #poster{box-shadow:none}
+  .pf-page{box-shadow:none;border-radius:0;margin:0;height:100vh;aspect-ratio:auto;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pf-page:last-child{page-break-after:auto}
+}
+</style>
+
+<style>
+/* 단계형 입력 흐름 (2026-12-22 교재 순서): 1 보물 수집(링크) → 2 테마(표지) → 3 목차(파트+분류) → 4 제작 → 5 완료.
+   기존 교재 단계 제목을 재배열해 재사용하고, 미리보기는 오른쪽에 고정(sticky)해 함께 봄 */
+h1,h2,h3,h4,button,.pick-guide .pick-title,.bgm-box .bgm-title,.works-label,.ref-title,.status-title,.stage-nav button{font-family:'Jua','Gowun Dodum','Apple SD Gothic Neo',sans-serif;font-weight:400;font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 20px 2px}
+header h1{font-size:28px}
+.steps{margin:0}
+.steps button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px;color:#33454f;cursor:pointer}
+.steps button b{color:var(--accent)}
+.steps button:nth-child(1){background:#dcfce7;border-color:#86efac;color:#14532d}.steps button:nth-child(1) b{color:#16a34a}
+.steps button:nth-child(2){background:#ffe4e6;border-color:#fda4af;color:#881337}.steps button:nth-child(2) b{color:#e11d48}
+.steps button:nth-child(3){background:#fef3c7;border-color:#fcd34d;color:#78350f}.steps button:nth-child(3) b{color:#d97706}
+.steps button:nth-child(4){background:#dbeafe;border-color:#93c5fd;color:#1e3a8a}.steps button:nth-child(4) b{color:#2563eb}
+.steps button:nth-child(5){background:#ede9fe;border-color:#c4b5fd;color:#4c1d95}.steps button:nth-child(5) b{color:#7c3aed}
+.steps button.on{outline:3px solid #263238;outline-offset:1px}
+main{padding:8px 20px 22px}
+.stage-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
+.stage-col{min-width:0}
+.stage-panel{display:none;margin-bottom:0}
+.stage-panel.active{display:block}
+.poster-wrap{width:min(640px,calc((100dvh - 150px)*.7071))}
+.stage-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;position:sticky;bottom:10px;background:rgba(255,255,255,.94);border:1.5px solid var(--line);border-radius:14px;padding:9px 11px;box-shadow:0 6px 18px rgba(60,70,120,.12);z-index:5}
+.stage-nav .nav-side{display:flex;gap:8px;flex-wrap:wrap}
+.stage-nav button{border:none;border-radius:999px;padding:10px 20px;font-size:15.5px;cursor:pointer}
+.stage-nav .nav-next{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff}
+.stage-nav .nav-prev{background:#eef1fe;color:#33448f;border:1.5px solid #b9c6f2}
+.stage-nav .nav-sub{background:#fff;color:#33454f;border:1.5px solid var(--line);font-size:13.5px;padding:8px 14px}
+/* 1단계: 작품 참고 목록 + 파트 입력 2열 */
+.ref-works{background:#fff8e6;border:2px solid #f2d492;border-radius:14px;padding:10px 13px;margin:0 0 12px}
+.ref-title{font-size:15.5px;color:#8a5a00;margin-bottom:7px}
+.ref-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ref-chip{background:#fff;border:1.5px solid #e8b84b;color:#6b4a00;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}
+.ref-chip small{color:#98a5ad;font-weight:600;margin-left:5px}
+.ref-chip.cover{border-color:#8fd8b8;color:#0b6b4a;background:#e8f7f1}
+#partInputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#partInputs .part-input{margin:0}
+.part-del-note{font-size:13.5px;color:#465862;font-weight:600;margin:2px 0 0;word-break:keep-all}
+#addPartBtn{margin:10px 0 8px}
+/* 2단계: 파트별 배치 현황 */
+.part-status{background:#f4f8ff;border:2px solid #b9d4f2;border-radius:14px;padding:10px 13px;margin:0 0 12px}
+.status-title{font-size:15.5px;color:#0e5aa8;margin-bottom:8px}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:8px}
+.status-card{background:#fff;border:1.5px solid #d7e5f5;border-radius:12px;padding:8px 11px;min-width:0}
+.status-card .st-head{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:800;color:var(--accent)}
+.status-card .st-count{flex:0 0 auto;background:var(--soft);border-radius:999px;padding:1px 9px}
+.status-card .st-topic{font-size:13.5px;font-weight:700;line-height:1.4;margin-top:3px;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.status-card .st-works{font-size:12.5px;color:#54666f;font-weight:600;line-height:1.45;margin-top:3px;word-break:keep-all}
+.stage-panel .top-grid{margin-top:0}
+.stage-panel .attach-tip{margin-top:10px;padding:8px 13px;font-size:13.5px}
+.works-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.works-head .works-label{margin:0}
+.works-head #addWork{width:auto;padding:8px 16px;font-size:13.5px}
+#works{padding:7px 2px}
+#works .work{flex-basis:322px;padding:10px 13px}
+#works .work label{margin:6px 0 3px}
+#works .img-row img{width:88px;height:62px}
+.bgm-box p{font-size:13.5px;line-height:1.55}
+.pick-guide p{font-size:13.5px}
+/* 3단계: 표지 입력 2열 */
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.theme-grid .full{grid-column:1/-1}
+.theme-grid textarea{min-height:40px}
+/* 대표색 8개 (2026-12-22): 교재 테마 정하기 표의 빨강~분홍 순서. 원색 단색이 아닌 은은한 그라데이션 */
+.themes{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-top:2px}
+.theme-btn{display:flex;flex-direction:column;align-items:center;gap:5px;border:2px solid var(--line);border-radius:14px;padding:9px 2px 7px;font-size:13.5px;cursor:pointer;background:#fff;color:#33454f;position:relative;transition:border-color .15s,background .15s}
+.theme-btn .dot{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 2px 6px rgba(50,60,110,.22)}
+.theme-btn .chk{position:absolute;top:3px;right:6px;font-size:12px;font-weight:800;opacity:0}
+.theme-btn.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft) inset,0 3px 10px rgba(50,60,110,.16);transform:none}
+.theme-btn.on .chk{opacity:1}
+@media(max-width:900px){.themes{grid-template-columns:repeat(4,1fr)}}
+/* 4단계 요약 */
+.make-summary{background:var(--soft);border-radius:12px;padding:12px 15px;font-size:14.5px;font-weight:600;line-height:1.75;color:#33454f;margin-bottom:12px;word-break:keep-all}
+/* Part 페이지 카드 키우기 (2026-12-22): 아래 여백을 줄이고 글자를 크게. PDF 구성은 그대로 */
+.pf-part{padding:2.4cqw 2.8cqw}
+.pf-part h3{font-size:3.9cqw}
+.pf-point{font-size:2.6cqw}
+.pf-includes{font-size:2.3cqw}
+.pf-cards{gap:2cqw;margin-top:2.2cqw}
+.pf-cards .p-card{min-height:30cqw}
+.pf-cards .p-card .unit{font-size:1.65cqw}
+.pf-cards .p-card h3{font-size:2.5cqw}
+.pf-cards .p-card-foot a.go{font-size:1.8cqw;padding:.7cqw 1.3cqw}
+.pf-cards .p-card .go-note{font-size:1.4cqw}
+.pf-page2 .pf-part{padding:2cqw 2.6cqw}
+.pf-page2 .pf-part h3{font-size:3.5cqw}
+.pf-page2 .pf-cards{margin-top:1.9cqw;gap:1.9cqw}
+.pf-page2 .pf-cards .p-card{min-height:26.5cqw}
+.pf-page2 .pf-cards .p-card .unit{font-size:1.55cqw}
+.pf-page2 .pf-cards .p-card h3{font-size:2.3cqw}
+.pf-page2 .pf-cards .p-card-foot a.go{font-size:1.65cqw;padding:.6cqw 1.1cqw}
+#poster .pf-reflect-page .p-reflect h3{font-size:4.6cqw}
+#poster .pf-reflect-page .p-reflect p{font-size:3.4cqw;line-height:1.75}
+/* 책 넘기기 (2026-12-22): 조각 분할 제거. 한 장이 책등 축으로 휘어 넘어가고, 그늘이 함께 이동함 */
+#poster .pf-flip-sheet{position:absolute;inset:0;z-index:6;pointer-events:none;will-change:transform,opacity,filter;backface-visibility:hidden}
+#poster .pf-flip-sheet>.pf-page{display:flex!important;position:absolute;top:0;left:0;width:100%;margin:0}
+.pf-flip-shade{position:absolute;inset:0;border-radius:14px;pointer-events:none;background:linear-gradient(90deg,rgba(25,30,70,.34),rgba(25,30,70,.05) 38%,rgba(255,255,255,.20) 62%,rgba(25,30,70,.16));opacity:0}
+.pf-flip-sheet.prev .pf-flip-shade{background:linear-gradient(270deg,rgba(25,30,70,.34),rgba(25,30,70,.05) 38%,rgba(255,255,255,.20) 62%,rgba(25,30,70,.16))}
+@media(max-width:900px){
+  .stage-grid{grid-template-columns:1fr}
+  .poster-wrap{position:static;width:min(100%,640px);justify-self:center}
+  #partInputs,.theme-grid{grid-template-columns:1fr}
+  header{flex-direction:column;align-items:flex-start}
+}
+@media print{
+  header,.stage-col,footer,.poster-wrap>p,.poster-wrap .book-nav,.method-modal{display:none!important}
+  .stage-grid{display:block}
+  .poster-wrap{position:static;width:100%}
+  #poster .pf-flip-sheet{display:none!important}
+}
+
+<style>
+/* 단계 화면 압축 (2026-12-22) */
+header{padding:8px 20px 0}
+header h1{font-size:25px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+header h1 .sub{display:inline;margin:0;font-size:13px}
+.steps button{padding:5px 11px;font-size:12.5px}
+main{padding-top:6px}
+section.stage-panel{padding:13px 16px}
+section.stage-panel p.hint{margin-bottom:9px;font-size:13.5px}
+.ref-works{padding:8px 12px;margin-bottom:10px}
+.ref-title{font-size:14.5px;margin-bottom:5px}
+.ref-chip{padding:3px 9px;font-size:12.5px}
+.ref-chip small{font-size:11px}
+#partInputs .part-input{padding:8px 11px}
+#partInputs .part-input label{margin:5px 0 3px;font-size:13px}
+#partInputs .part-input input{padding:7px 10px}
+.part-input-head{align-items:center}
+.poster-wrap{width:min(640px,calc((100dvh - 175px)*.7071))}
+#poster{overflow:hidden;border-radius:14px}
+.pf-page2 .pf-cards .p-card{min-height:24.5cqw}
+.pick-guide p{display:none}
+.pick-chip{border-radius:12px;padding:5px 7px;font-size:12.5px}
+.bgm-box p{font-size:13px}
+.stage-panel .top-grid{margin-top:12px}
+@media(max-width:900px){.poster-wrap{width:min(100%,640px)}}
+</style>
+
+<style>
+/* 단계 화면 압축 2 (2026-12-22) */
+.status-card{padding:7px 10px}
+.status-card .st-works{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.part-status{padding:8px 12px;margin-bottom:9px}
+#works .work label{margin:4px 0 2px;font-size:12.5px}
+#works .work input[type=text],#works .work input[type=url]{padding:6px 9px}
+#works .work select.part-select{padding:7px 9px}
+#works .img-row img{width:76px;height:54px}
+#works .img-status{font-size:12px}
+.stage-panel .top-grid{grid-template-columns:1fr;margin-top:10px}
+.pick-guide{padding:9px 13px}
+.bgm-box{margin:0 0 12px}
+.bgm-controls{gap:6px}
+.bgm-btn{padding:6px 13px;font-size:14px}
+#partInputs{gap:8px}
+.ref-works{margin-bottom:9px}
+</style>
+
+<style>
+/* 단계 화면 압축 3 (2026-12-22) */
+#partInputs .part-input{padding:7px 11px}
+#partInputs .part-input label{margin:4px 0 2px;font-size:12.5px}
+#partInputs .part-input input{padding:5px 10px;font-size:14.5px}
+.ref-chip{padding:2px 8px;font-size:12px}
+.status-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.status-card .st-topic{-webkit-line-clamp:1}
+@media(max-width:900px){.status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style>
+/* 표지 꾸미기 (2단계 테마 정하기): 엠블럼·배경음악 입력, 왼쪽 패널 높이를 미리보기와 맞춤 */
+.cover-decorate{margin-top:11px;background:linear-gradient(135deg,#eef7ff,#e8f7f1);border:2px solid #a8d8c8;border-radius:14px;padding:10px 12px}
+.cover-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.cover-title{font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-synthesis:none;font-size:16.5px;color:#0b5a6b;word-break:keep-all}
+.cover-tip{margin:0;font-size:12.5px;font-weight:600;color:#465862;line-height:1.45;word-break:keep-all}
+.cover-tip b{color:#0b6b4a}
+.cover-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cover-card{background:#fff;border:1.5px solid #cfe3da;border-radius:12px;padding:9px 11px;min-width:0}
+.cover-card-title{font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-synthesis:none;font-size:15px;color:#263238;word-break:keep-all}
+.cover-card-title span{font-family:'Gowun Dodum',sans-serif;font-size:12px;font-weight:700;color:#6b7a83;margin-left:5px}
+.cover-card label{margin:5px 0 2px;font-size:12.5px}
+.cover-card input[type=url]{padding:6px 10px;font-size:14px;line-height:1.4}
+.cover-card .img-row{margin-top:6px;gap:8px}
+.cover-card .img-row img{width:64px;height:48px;object-fit:contain;border:2px solid #b9d8c9;background:#fff}
+.cover-card input[type=file]{font-size:12.5px;max-width:190px}
+.cover-card .img-status{font-size:12px;line-height:1.4}
+.cover-card .bgm-link-row{margin-top:0;flex-wrap:nowrap}
+.cover-card .bgm-link-row input{flex:1 1 auto;min-width:0;padding:6px 12px;font-size:13.5px;line-height:1.4}
+.cover-card .bgm-btn{padding:5px 11px;font-size:13px;white-space:nowrap}
+.cover-card .bgm-controls{gap:5px;margin-top:7px;flex-wrap:nowrap}
+.cover-card .bgm-loop,.cover-card .bgm-vol{font-size:12.5px;white-space:nowrap}
+.cover-card .bgm-vol input{width:52px}
+.cover-card .bgm-status{font-size:12.5px;margin-top:6px !important;line-height:1.45;word-break:keep-all}
+.part-foot{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+#addPartBtn{width:auto;margin:0;padding:8px 18px}
+.part-del-note{margin:0;flex:1;min-width:240px}
+/* 큰 화면: 파트 카드와 표지 꾸미기를 키워 미리보기 높이와 맞춤 */
+@media(min-height:900px){
+  section.stage-panel[data-stage="2"]{padding:15px 17px}
+  section.stage-panel[data-stage="2"] p.hint{font-size:14px;margin-bottom:10px}
+  .ref-works{padding:9px 12px;margin-bottom:11px}
+  .ref-chip{padding:3px 10px;font-size:12.5px}
+  #partInputs{gap:11px}
+  #partInputs .part-input{padding:10px 13px}
+  #partInputs .part-input label{margin:6px 0 3px;font-size:13px}
+  #partInputs .part-input input{padding:7px 11px;font-size:15px;line-height:1.45}
+  .part-foot{margin-top:11px}
+  .cover-decorate{margin-top:12px;padding:12px 14px}
+  .cover-title{font-size:17.5px}
+  .cover-card{padding:11px 13px}
+  .cover-card .img-row img{width:80px;height:60px}
+  section.stage-panel[data-stage="2"] .stage-nav{margin-top:14px}
+}
+/* 작은 높이 화면: 표지 꾸미기를 넣은 만큼 다른 곳을 압축해 스크롤을 줄임 */
+@media(max-height:850px){
+  header h1 .sub{display:none}
+  section.stage-panel[data-stage="2"]{padding:10px 13px}
+  section.stage-panel[data-stage="2"] p.hint{font-size:13px;margin-bottom:6px}
+  .ref-works{padding:6px 9px;margin-bottom:7px;display:flex;gap:9px;align-items:flex-start}
+  .ref-title{font-size:13px;margin-bottom:0;flex:0 0 148px;line-height:1.45;word-break:keep-all}
+  footer{padding-bottom:12px}
+  .ref-chip{padding:1px 6px;font-size:11px}
+  #partInputs{gap:6px}
+  #partInputs .part-input{padding:5px 9px}
+  #partInputs .part-input label{margin:2px 0 1px;font-size:11.5px}
+  #partInputs .part-input input{padding:3px 8px;font-size:13.5px;line-height:1.4}
+  .part-foot{margin-top:6px;gap:9px}
+  #addPartBtn{padding:6px 14px;font-size:13.5px}
+  .part-del-note{font-size:12px}
+  .part-input .part-input-head{font-size:13px}
+  .part-del{padding:3px 9px;font-size:12px}
+  .cover-title{font-size:15.5px}
+  .cover-tip{font-size:11.5px}
+  .cover-card .bgm-btn{padding:4px 8px;font-size:12.5px}
+  .cover-card .bgm-vol input{width:40px}
+  .cover-card .bgm-loop input{width:15px;height:15px}
+  .cover-decorate{margin-top:8px;padding:8px 10px}
+  .cover-head{margin-bottom:6px}
+  .cover-card{padding:7px 9px}
+  .cover-card .bgm-controls{flex-wrap:wrap}
+  section.stage-panel[data-stage="2"] .stage-nav{margin-top:9px;padding:6px 9px}
+}
+@media(max-width:900px){.cover-grid{grid-template-columns:1fr}.cover-card .bgm-controls{flex-wrap:wrap}}
+</style>
+<style>
+/* 교재 순서 재배열 (2026-12-22): 1 보물 수집 → 2 테마 → 3 목차. 분류 행 압축 */
+.classify-box{background:#f7f4ff;border:2px solid #d6c9f5;border-radius:14px;padding:9px 12px;margin-top:10px}
+.classify-title{font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-synthesis:none;font-size:15.5px;color:#5b3a9e;margin-bottom:7px}
+.classify-rows{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.classify-row{display:flex;align-items:center;gap:8px;min-width:0;background:#fff;border:1.5px solid #e2d9f7;border-radius:10px;padding:5px 9px}
+.classify-name{flex:0 1 42%;font-size:13px;font-weight:700;color:#33454f;word-break:keep-all;line-height:1.35}
+.classify-row select.part-select{flex:1;min-width:0;padding:5px 8px;font-size:13px}
+section.stage-panel[data-stage="3"] .part-status{margin-top:10px;margin-bottom:0}
+section.stage-panel[data-stage="2"] .cover-decorate{margin-top:10px}
+@media(max-height:850px){
+  section.stage-panel[data-stage="2"],section.stage-panel[data-stage="3"]{padding:10px 13px}
+  section.stage-panel[data-stage="2"] p.hint,section.stage-panel[data-stage="3"] p.hint{font-size:13px;margin-bottom:6px}
+  .classify-box{padding:7px 10px;margin-top:8px}
+  .classify-title{font-size:14px;margin-bottom:5px}
+  .classify-row{padding:3px 8px}
+  .classify-name{font-size:12px}
+  .classify-row select.part-select{padding:3px 7px;font-size:12px}
+  section.stage-panel[data-stage="3"] .part-status{margin-top:8px}
+  section.stage-panel[data-stage="2"] .theme-grid textarea{min-height:32px}
+}
+@media(min-height:900px){
+  section.stage-panel[data-stage="2"],section.stage-panel[data-stage="3"]{padding:15px 17px}
+  .classify-row{padding:7px 10px}
+  .classify-name{font-size:13.5px}
+}
+section.stage-panel[data-stage="2"] .theme-grid{gap:2px 14px}
+section.stage-panel[data-stage="2"] .theme-grid label{margin:5px 0 2px;font-size:13px}
+section.stage-panel[data-stage="2"] .theme-grid input[type=text]{padding:6px 11px}
+section.stage-panel[data-stage="2"] .theme-grid textarea{height:52px;min-height:52px;padding:7px 11px}
+section.stage-panel[data-stage="2"] .theme-btn{padding:6px 2px 5px}
+section.stage-panel[data-stage="2"] .theme-btn .dot{width:28px;height:28px}
+@media(max-height:850px){
+  section.stage-panel[data-stage="2"] .theme-grid label{margin:3px 0 1px;font-size:12px}
+  section.stage-panel[data-stage="2"] .theme-grid input[type=text]{padding:4px 10px;font-size:13.5px}
+  section.stage-panel[data-stage="2"] .theme-grid textarea{height:38px;min-height:38px;padding:5px 10px;font-size:13.5px}
+  section.stage-panel[data-stage="2"] .theme-btn{padding:4px 2px 3px;font-size:12px}
+  section.stage-panel[data-stage="2"] .theme-btn .dot{width:22px;height:22px}
+  section.stage-panel[data-stage="2"] .cover-decorate{margin-top:7px}
+  section.stage-panel[data-stage="3"] #partInputs .part-input{padding:4px 9px}
+  section.stage-panel[data-stage="3"] .part-foot{margin-top:5px}
+  section.stage-panel[data-stage="3"] .status-card{padding:5px 9px}
+}
+@media(min-height:900px){
+  section.stage-panel[data-stage="3"] #partInputs{gap:8px}
+  section.stage-panel[data-stage="3"] #partInputs .part-input{padding:7px 12px}
+  section.stage-panel[data-stage="3"] #partInputs .part-input label{margin:4px 0 2px}
+  section.stage-panel[data-stage="3"] #partInputs .part-input input{padding:5px 11px}
+  section.stage-panel[data-stage="3"] .classify-row{padding:5px 10px}
+  section.stage-panel[data-stage="3"] .status-card{padding:6px 10px}
+  section.stage-panel[data-stage="1"] #works .work{padding:14px 15px}
+  section.stage-panel[data-stage="1"] #works .work label{margin:8px 0 3px}
+  section.stage-panel[data-stage="1"] #works .img-row img{width:104px;height:76px}
+}
+@media(max-width:900px){.classify-rows{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* 1단계 보물 수집 개선 (2026-12-22): 작품 카드 7개를 가로 스크롤 없이 세로 행으로 모두 보여 주고,
+   행마다 링크·사진 입력 상태를 표시함. 왼쪽 패널 높이를 오른쪽 미리보기와 대략 맞춤.
+   단계 순서·저장 키·미리보기·PDF는 건드리지 않음 */
+section.stage-panel[data-stage="1"]{--wcols:72px minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.3fr) 164px 100px}
+section.stage-panel[data-stage="1"] .works-head{margin-top:8px}
+section.stage-panel[data-stage="1"] .works-head #addWork{padding:8px 15px;font-size:13.5px}
+section.stage-panel[data-stage="1"] .works-head #addWork:disabled{opacity:.85;cursor:default;background:#f7f9fb}
+.works-colhead{display:grid;grid-template-columns:var(--wcols);gap:10px;padding:0 12px;margin:9px 0 5px;font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-synthesis:none;font-size:13px;color:#54666f;word-break:keep-all}
+section.stage-panel[data-stage="1"] #works{display:flex;flex-direction:column;gap:7px;overflow:visible;padding:0;scroll-snap-type:none}
+section.stage-panel[data-stage="1"] #works .work{display:grid;grid-template-columns:var(--wcols);gap:10px;align-items:center;flex:none;margin:0;padding:9px 12px;border-radius:16px}
+section.stage-panel[data-stage="1"] .w-badge{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+section.stage-panel[data-stage="1"] .w-badge b{background:var(--soft);border-radius:999px;padding:3px 11px;font-size:13.5px;white-space:nowrap}
+section.stage-panel[data-stage="1"] .w-state{font-size:11.5px;font-weight:700;color:#98a5ad;white-space:nowrap}
+section.stage-panel[data-stage="1"] #works .work.done .w-badge b{background:#dff6ec;color:#0b6b4a}
+section.stage-panel[data-stage="1"] #works .work.done .w-state{color:#0b6b4a}
+section.stage-panel[data-stage="1"] .w-field{margin:0;min-width:0}
+section.stage-panel[data-stage="1"] .w-field>span{display:none}
+section.stage-panel[data-stage="1"] .w-field input{width:100%;padding:8px 10px;font-size:14.5px;line-height:1.35}
+section.stage-panel[data-stage="1"] .w-img{min-width:0}
+section.stage-panel[data-stage="1"] .w-img-label{display:none}
+section.stage-panel[data-stage="1"] #works .img-row{display:flex;gap:8px;align-items:center;margin:0;flex-wrap:nowrap}
+section.stage-panel[data-stage="1"] .thumb-box{flex:0 0 52px;width:52px;height:40px;border:1.5px dashed #c3d2dc;border-radius:9px;background:#f7f9fb;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+section.stage-panel[data-stage="1"] .thumb-box .img-ph{font-size:10.5px;color:#98a5ad;font-weight:700;word-break:keep-all;text-align:center;line-height:1.3;padding:0 2px}
+section.stage-panel[data-stage="1"] #works .img-row img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:none;border-radius:0}
+section.stage-panel[data-stage="1"] #works .img-side{gap:3px;min-width:0}
+section.stage-panel[data-stage="1"] #works label.file{position:relative;display:inline-block;margin:0;cursor:pointer}
+section.stage-panel[data-stage="1"] #works label.file input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;max-width:none;cursor:pointer}
+section.stage-panel[data-stage="1"] .file-btn{display:inline-block;background:#eef6ff;border:1.5px solid #b9d4f2;color:#0e5aa8;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
+section.stage-panel[data-stage="1"] #works label.file:focus-within .file-btn{outline:2px solid var(--accent);outline-offset:1px}
+section.stage-panel[data-stage="1"] #works .img-status{font-size:11px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+section.stage-panel[data-stage="1"] #works .img-remove{padding:2px 8px;font-size:11.5px}
+section.stage-panel[data-stage="1"] #works .ops{display:flex;gap:4px;align-items:center;justify-content:flex-end;flex-wrap:nowrap}
+section.stage-panel[data-stage="1"] #works .ops button{flex:none;white-space:nowrap}
+section.stage-panel[data-stage="1"] #works .move{font-family:'Gowun Dodum','Apple SD Gothic Neo',sans-serif;padding:5px 8px;font-size:13px}
+section.stage-panel[data-stage="1"] #works .move:disabled{opacity:.35;cursor:default}
+section.stage-panel[data-stage="1"] #works .del{padding:5px 8px}
+section.stage-panel[data-stage="1"] .attach-tip{margin-top:9px;padding:7px 12px;font-size:13.5px}
+section.stage-panel[data-stage="1"] .top-grid{margin-top:9px}
+section.stage-panel[data-stage="1"] .pick-guide{padding:10px 13px}
+section.stage-panel[data-stage="1"] .pick-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+section.stage-panel[data-stage="1"] .pick-guide .pick-title{margin:0}
+section.stage-panel[data-stage="1"] .pick-guide .pick-count{display:block;margin:0;font-size:13px}
+section.stage-panel[data-stage="1"] .pick-row{margin-top:7px}
+section.stage-panel[data-stage="1"] .pick-chip{padding:5px 8px;font-size:13px}
+section.stage-panel[data-stage="1"] .pick-chip.todo{background:#fff;border-color:#e8b84b;color:#6b4a00}
+section.stage-panel[data-stage="1"] .pick-chip.todo:hover{background:#fff3d6}
+section.stage-panel[data-stage="1"] .pick-chip.done{background:#dff6ec;border-color:#8fd8b8;color:#0b6b4a}
+section.stage-panel[data-stage="1"] .pick-chip.done:hover{background:#c9f0dc}
+section.stage-panel[data-stage="1"] .pick-chip.missing{background:#fff;border:2px dashed #e8b84b;color:#6b4a00}
+section.stage-panel[data-stage="1"] .pick-chip.missing:hover{background:#fff3d6}
+/* 1366 너비처럼 왼쪽 패널이 좁아지면 고정 칸을 줄여 입력 칸을 지킴 */
+@media(max-width:1500px){
+  section.stage-panel[data-stage="1"]{--wcols:62px minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.3fr) 138px 92px}
+  .works-colhead,section.stage-panel[data-stage="1"] #works .work{gap:8px}
+}
+/* 작은 높이 화면(1366x768 등): 행을 압축해 미리보기 높이와 맞추고 스크롤을 줄임 */
+@media(max-height:850px){
+  section.stage-panel[data-stage="1"]{--wcols:58px minmax(0,1.18fr) minmax(0,1.02fr) minmax(0,1.1fr) 118px 96px;padding:10px 13px}
+  section.stage-panel[data-stage="1"] p.hint{font-size:13px;margin-bottom:6px}
+  section.stage-panel[data-stage="1"] .works-head{margin-top:5px}
+  section.stage-panel[data-stage="1"] .works-head #addWork{padding:6px 12px;font-size:13px}
+  .works-colhead{margin:6px 0 4px;font-size:12px}
+  section.stage-panel[data-stage="1"] .works-label span{display:none}
+  section.stage-panel[data-stage="1"] #works{gap:4px}
+  section.stage-panel[data-stage="1"] #works .work{padding:5px 8px}
+  section.stage-panel[data-stage="1"] .w-badge{gap:2px}
+  section.stage-panel[data-stage="1"] .w-badge b{padding:1px 7px;font-size:12px;line-height:1.35}
+  section.stage-panel[data-stage="1"] .w-state{font-size:10.5px;line-height:1.25}
+  section.stage-panel[data-stage="1"] .w-field input{padding:4px 8px;font-size:13px}
+  section.stage-panel[data-stage="1"] .thumb-box{flex-basis:36px;width:36px;height:30px}
+  section.stage-panel[data-stage="1"] .thumb-box .img-ph{font-size:9.5px}
+  section.stage-panel[data-stage="1"] .file-btn{padding:3px 9px;font-size:12px}
+  section.stage-panel[data-stage="1"] #works .img-status{display:none}
+  section.stage-panel[data-stage="1"] #works .img-status.bad{display:-webkit-box}
+  section.stage-panel[data-stage="1"] #works .move{padding:4px 5px;font-size:12.5px}
+  section.stage-panel[data-stage="1"] #works .del{padding:4px 6px;font-size:12px}
+  section.stage-panel[data-stage="1"] .attach-tip{margin-top:6px;padding:5px 11px;font-size:12px}
+  section.stage-panel[data-stage="1"] .top-grid{margin-top:6px}
+  section.stage-panel[data-stage="1"] .pick-guide{padding:7px 11px}
+  section.stage-panel[data-stage="1"] .pick-guide .pick-title{font-size:15.5px}
+  section.stage-panel[data-stage="1"] .pick-row{margin-top:4px}
+  section.stage-panel[data-stage="1"] .pick-chip{padding:3px 7px;font-size:12px}
+  section.stage-panel[data-stage="1"] .pick-guide .pick-count{font-size:12.5px}
+  section.stage-panel[data-stage="1"] .panel-head h2{font-size:15px}
+  section.stage-panel[data-stage="1"] .help-btn{padding:5px 12px;font-size:13px}
+  section.stage-panel[data-stage="1"] .w-field input{height:32px}
+  section.stage-panel[data-stage="1"] .attach-tip{line-height:1.4}
+  section.stage-panel[data-stage="1"] .pick-guide .pick-title{font-size:15px}
+  section.stage-panel[data-stage="1"] .pick-chip{padding:2px 7px}
+  section.stage-panel[data-stage="1"] .stage-nav{margin-top:8px;padding:5px 9px}
+  section.stage-panel[data-stage="1"] .stage-nav button{padding:7px 16px;font-size:14.5px}
+  section.stage-panel[data-stage="1"] .stage-nav .nav-sub{padding:5px 11px;font-size:13px}
+}
+/* 좁은 화면: 한 줄 행이 찌그러지지 않게 두 줄 행으로 바꾸고 칸 이름을 다시 보여 줌 */
+@media(max-width:1200px){
+  .works-colhead{display:none}
+  section.stage-panel[data-stage="1"] #works .work{grid-template-columns:66px minmax(0,1fr) minmax(0,1fr) 98px;grid-template-areas:"badge title unit ops" "badge link img img";align-items:start}
+  section.stage-panel[data-stage="1"] .w-badge{grid-area:badge}
+  section.stage-panel[data-stage="1"] .w-title{grid-area:title}
+  section.stage-panel[data-stage="1"] .w-unit{grid-area:unit}
+  section.stage-panel[data-stage="1"] .w-link{grid-area:link}
+  section.stage-panel[data-stage="1"] .w-img{grid-area:img}
+  section.stage-panel[data-stage="1"] #works .ops{grid-area:ops}
+  section.stage-panel[data-stage="1"] .w-field>span{display:block;font-size:11.5px;font-weight:700;color:#54666f;margin-bottom:2px}
+  section.stage-panel[data-stage="1"] .w-img-label{display:block;font-size:11.5px;font-weight:700;color:#54666f;margin-bottom:2px}
+}
+@media(max-width:640px){
+  section.stage-panel[data-stage="1"] #works .work{grid-template-columns:62px minmax(0,1fr) 96px;grid-template-areas:"badge title ops" "badge unit unit" "badge link link" "badge img img"}
+}
+/* 현황을 위로 (2026-12-22): 체크 칩을 작품 행 위에 두고, 제목·단원은 글자처럼, 링크 칸을 넓게 */
+section.stage-panel[data-stage="1"] .pick-guide{margin:8px 0 2px}
+section.stage-panel[data-stage="1"] .pick-guide p{margin:3px 0 5px;font-size:13px}
+section.stage-panel[data-stage="1"] .works-head #addWork:disabled{display:none}
+section.stage-panel[data-stage="1"] .w-title input{font-weight:700;border-color:transparent;background:transparent}
+section.stage-panel[data-stage="1"] .w-unit input{font-size:13px;color:#54666f;border-color:transparent;background:transparent}
+section.stage-panel[data-stage="1"] .w-title input:hover,section.stage-panel[data-stage="1"] .w-unit input:hover{border-color:#d5e0e7;background:#fff}
+section.stage-panel[data-stage="1"] .w-title input:focus,section.stage-panel[data-stage="1"] .w-unit input:focus{border-color:var(--accent);background:#fff;outline:none}
+section.stage-panel[data-stage="1"] .w-link input{border-color:#9fc3e8;background:#f4f9ff}
+@media(max-height:850px){
+  section.stage-panel[data-stage="1"] .pick-guide{margin-top:5px}
+  section.stage-panel[data-stage="1"] .pick-guide p{display:none}
+  section.stage-panel[data-stage="1"] .w-unit input{font-size:12px;padding-left:6px;padding-right:4px}
+  section.stage-panel[data-stage="1"] .w-title input{font-size:13px;padding-left:6px;padding-right:4px}
+}
+</style>
+
+<style>
+/* 2단계 테마 정하기 재설계 (2026-12-22): 의미 단위 상자 + 라벨 배지 + 장문 칸 확대.
+   제목(라벨)과 입력 글이 섞여 보이던 문제를 상자 배경·제목 띠·배지 라벨·흰 입력 칸으로 분리함 */
+section.stage-panel[data-stage="2"] .s2-box{border:2px solid;border-radius:16px;padding:0 13px 11px;margin-top:10px;overflow:hidden}
+section.stage-panel[data-stage="2"] .s2-box-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 -13px 10px;padding:7px 14px;font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-synthesis:none;font-size:16.5px;word-break:keep-all}
+section.stage-panel[data-stage="2"] .s2-box-title small{font-family:'Gowun Dodum',sans-serif;font-size:12px;font-weight:700;opacity:.78}
+section.stage-panel[data-stage="2"] .s2-theme-box{background:#f4f7ff;border-color:#c3d2f5}
+section.stage-panel[data-stage="2"] .s2-theme-box .s2-box-title{background:linear-gradient(90deg,#dbe7ff,#eef3ff);color:#2f4a9e}
+section.stage-panel[data-stage="2"] .s2-write-box{background:#fff9ee;border-color:#f0d9a8}
+section.stage-panel[data-stage="2"] .s2-write-box .s2-box-title{background:linear-gradient(90deg,#fdeec9,#fff6e0);color:#8a5a00}
+section.stage-panel[data-stage="2"] .s2-label{display:inline-block;margin:0 0 4px;padding:2px 11px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.45;word-break:keep-all}
+section.stage-panel[data-stage="2"] .s2-theme-box .s2-label{background:#dbe7ff;color:#2f4a9e}
+section.stage-panel[data-stage="2"] .s2-write-box .s2-label{background:#fdeec9;color:#8a5a00}
+section.stage-panel[data-stage="2"] .s2-f{min-width:0}
+section.stage-panel[data-stage="2"] .s2-f input[type=text],section.stage-panel[data-stage="2"] .s2-f textarea{background:#fff;border:1.5px solid #c9d4e2;border-radius:10px;width:100%}
+section.stage-panel[data-stage="2"] .s2-f input[type=text]:focus,section.stage-panel[data-stage="2"] .s2-f textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--soft)}
+section.stage-panel[data-stage="2"] .s2-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 12px}
+section.stage-panel[data-stage="2"] .f-theme,section.stage-panel[data-stage="2"] .f-slogan{grid-column:span 2}
+section.stage-panel[data-stage="2"] .f-kw{grid-column:span 4}
+section.stage-panel[data-stage="2"] .f-dream{grid-column:span 2}
+section.stage-panel[data-stage="2"] .f-colors{grid-column:1/-1}
+section.stage-panel[data-stage="2"] .s2-grid input[type=text]{padding:6px 11px;font-size:14.5px;line-height:1.4}
+section.stage-panel[data-stage="2"] .s2-write-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+section.stage-panel[data-stage="2"] .f-intro{grid-column:1/-1}
+section.stage-panel[data-stage="2"] .s2-write-grid textarea{padding:9px 13px;font-size:15.5px;line-height:1.65;resize:vertical}
+section.stage-panel[data-stage="2"] #intro{height:58px;min-height:58px}
+section.stage-panel[data-stage="2"] #direction,section.stage-panel[data-stage="2"] #plan{height:172px;min-height:172px}
+section.stage-panel[data-stage="2"] .cover-decorate{margin-top:10px;padding-top:0}
+section.stage-panel[data-stage="2"] .cover-head{margin:0 -12px 8px;padding:7px 14px;background:linear-gradient(90deg,#d8f0e4,#eef7ff);border-radius:0}
+@media(max-height:850px){
+  section.stage-panel[data-stage="2"] .s2-box{margin-top:7px;padding:0 10px 8px}
+  section.stage-panel[data-stage="2"] .s2-box-title{margin:0 -10px 7px;padding:5px 12px;font-size:15px}
+  section.stage-panel[data-stage="2"] .s2-box-title small{display:none}
+  section.stage-panel[data-stage="2"] .s2-label{font-size:11.5px;padding:1px 9px;margin-bottom:3px}
+  section.stage-panel[data-stage="2"] .s2-grid{gap:6px 10px}
+  section.stage-panel[data-stage="2"] .s2-grid input[type=text]{padding:4px 9px;font-size:13.5px}
+  section.stage-panel[data-stage="2"] .s2-write-grid{gap:7px 12px}
+  section.stage-panel[data-stage="2"] .s2-write-grid textarea{padding:7px 11px;font-size:14px;line-height:1.55}
+  section.stage-panel[data-stage="2"] #intro{height:46px;min-height:46px}
+  section.stage-panel[data-stage="2"] #direction,section.stage-panel[data-stage="2"] #plan{height:118px;min-height:118px}
+  section.stage-panel[data-stage="2"] .cover-decorate{margin-top:7px}
+  section.stage-panel[data-stage="2"] .cover-head{margin:0 -10px 6px;padding:5px 12px}
+}
+@media(max-width:900px){
+  section.stage-panel[data-stage="2"] .s2-grid{grid-template-columns:1fr 1fr}
+  section.stage-panel[data-stage="2"] .f-theme,section.stage-panel[data-stage="2"] .f-slogan,section.stage-panel[data-stage="2"] .f-kw,section.stage-panel[data-stage="2"] .f-dream{grid-column:1/-1}
+  section.stage-panel[data-stage="2"] .s2-write-grid{grid-template-columns:1fr}
+}
+</style>
+
+<style>
+/* 3단계 목차 만들기 재설계 (2026-12-22): 2단계와 같은 상자 구분 + 라벨 배지(주아체)·입력 글(고운돋움 흰 칸) 분리 */
+section.stage-panel[data-stage="3"] .s3-box{border:2px solid;border-radius:16px;padding:0 13px 11px;margin-top:10px;overflow:hidden}
+section.stage-panel[data-stage="3"] .s3-box-title,section.stage-panel[data-stage="3"] .classify-title,section.stage-panel[data-stage="3"] .status-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 -13px 10px;padding:7px 14px;font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-synthesis:none;font-size:16.5px;word-break:keep-all}
+section.stage-panel[data-stage="3"] .s3-box-title small,section.stage-panel[data-stage="3"] .classify-title small,section.stage-panel[data-stage="3"] .status-title small{font-family:'Gowun Dodum',sans-serif;font-size:12px;font-weight:700;opacity:.78}
+section.stage-panel[data-stage="3"] .s3-parts-box{background:#eefaf3;border-color:#a8d8c0}
+section.stage-panel[data-stage="3"] .s3-parts-box .s3-box-title{background:linear-gradient(90deg,#d8f0e4,#f0faf4);color:#0b5a44}
+section.stage-panel[data-stage="3"] .classify-box{background:#f7f4ff;border:2px solid #d6c9f5;border-radius:16px;padding:0 13px 11px;margin-top:10px;overflow:hidden}
+section.stage-panel[data-stage="3"] .classify-title{background:linear-gradient(90deg,#e6dcfb,#f4efff);color:#5b3a9e}
+section.stage-panel[data-stage="3"] .part-status{background:#f4f8ff;border:2px solid #b9d4f2;border-radius:16px;padding:0 13px 11px;margin-top:10px;overflow:hidden}
+section.stage-panel[data-stage="3"] .status-title{background:linear-gradient(90deg,#dbeafe,#eef5ff);color:#0e5aa8}
+section.stage-panel[data-stage="3"] #partInputs .part-input{background:#fff;border:1.5px solid #cfe6d8;border-radius:13px;padding:8px 12px}
+section.stage-panel[data-stage="3"] .part-badges{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+section.stage-panel[data-stage="3"] .part-badge{font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-synthesis:none;font-size:15px;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border-radius:999px;padding:2px 14px}
+section.stage-panel[data-stage="3"] .part-count-badge{font-size:12px;font-weight:800;background:#d8f0e4;color:#0b5a44;border-radius:999px;padding:2px 10px}
+section.stage-panel[data-stage="3"] .part-del{font-size:12px;padding:4px 10px}
+section.stage-panel[data-stage="3"] #partInputs .part-label{display:inline-block;margin:7px 0 3px;padding:1px 11px;border-radius:999px;background:#d8f0e4;color:#0b5a44;font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-synthesis:none;font-size:13.5px;line-height:1.5}
+section.stage-panel[data-stage="3"] #partInputs .part-input input[type=text]{background:#fff;border:1.5px solid #c9dccf;border-radius:10px;padding:6px 11px;font-size:14.5px;line-height:1.4;color:var(--ink)}
+section.stage-panel[data-stage="3"] #partInputs .part-input input[type=text]:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--soft)}
+section.stage-panel[data-stage="3"] .part-foot{margin-top:9px}
+section.stage-panel[data-stage="3"] .classify-rows{gap:7px 12px}
+section.stage-panel[data-stage="3"] .classify-row{background:#fff;border:1.5px solid #e2d9f7;border-radius:11px;padding:5px 9px;gap:9px}
+section.stage-panel[data-stage="3"] .classify-name{flex:0 1 31%;font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-synthesis:none;font-size:14px;color:#5b3a9e;background:#ede7fb;border-radius:9px;padding:4px 10px;line-height:1.35}
+section.stage-panel[data-stage="3"] .classify-row select.part-select{flex:1;min-width:0;background:#fff;border:1.5px solid #cbbcf0;border-radius:9px;padding:6px 26px 6px 10px;font-size:13px;font-weight:600;color:var(--ink);text-overflow:ellipsis}
+section.stage-panel[data-stage="3"] .status-card{background:#fff;border:1.5px solid #d7e5f5;border-radius:12px;padding:8px 11px}
+section.stage-panel[data-stage="3"] .status-card .st-head{font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-synthesis:none;font-size:14px;color:#0e5aa8}
+section.stage-panel[data-stage="3"] .status-card .st-count{background:#dbeafe;color:#0e5aa8;font-family:'Gowun Dodum',sans-serif;font-size:12px;font-weight:800}
+section.stage-panel[data-stage="3"] .status-card .st-topic{font-size:13.5px;font-weight:700;color:var(--ink)}
+section.stage-panel[data-stage="3"] .status-card .st-works{font-size:12.5px;color:#54666f}
+@media(max-height:850px){
+  section.stage-panel[data-stage="3"] .s3-box,section.stage-panel[data-stage="3"] .classify-box,section.stage-panel[data-stage="3"] .part-status{margin-top:7px;padding:0 10px 8px}
+  section.stage-panel[data-stage="3"] .s3-box-title,section.stage-panel[data-stage="3"] .classify-title,section.stage-panel[data-stage="3"] .status-title{margin:0 -10px 7px;padding:5px 12px;font-size:15px}
+  section.stage-panel[data-stage="3"] .s3-box-title small,section.stage-panel[data-stage="3"] .classify-title small,section.stage-panel[data-stage="3"] .status-title small{display:none}
+  section.stage-panel[data-stage="3"] #partInputs{gap:6px}
+  section.stage-panel[data-stage="3"] #partInputs .part-input{padding:5px 9px}
+  section.stage-panel[data-stage="3"] .part-badge{font-size:13.5px;padding:1px 11px}
+  section.stage-panel[data-stage="3"] .part-count-badge{font-size:11px;padding:1px 8px}
+  section.stage-panel[data-stage="3"] #partInputs .part-label{margin:4px 0 2px;font-size:12px;padding:0 9px}
+  section.stage-panel[data-stage="3"] #partInputs .part-input input[type=text]{padding:4px 9px;font-size:13.5px}
+  section.stage-panel[data-stage="3"] .part-foot{margin-top:6px}
+  section.stage-panel[data-stage="3"] .classify-rows{gap:5px 10px}
+  section.stage-panel[data-stage="3"] .classify-row{padding:3px 8px}
+  section.stage-panel[data-stage="3"] .classify-name{font-size:12.5px;padding:3px 8px}
+  section.stage-panel[data-stage="3"] .classify-row select.part-select{padding:4px 22px 4px 8px;font-size:12px}
+  section.stage-panel[data-stage="3"] .status-card{padding:5px 9px}
+}
+@media(max-width:900px){section.stage-panel[data-stage="3"] .classify-name{flex-basis:38%}}
+</style>
+
+<style>
+/* 2·3단계 한 화면 압축 (2026-12-22): 상자 구분을 유지하며 1920x1080 스크롤 제거.
+   한 줄 소개·대표색 라벨은 칸 옆으로, 파트 주제·포인트 라벨은 입력 칸 왼쪽으로 붙임 */
+header{padding-top:5px}
+main{padding-top:4px}
+.poster-wrap{width:min(600px,calc((100dvh - 175px)*.7071))}
+section.stage-panel[data-stage="2"],section.stage-panel[data-stage="3"]{padding:11px 15px}
+section.stage-panel[data-stage="2"] p.hint,section.stage-panel[data-stage="3"] p.hint{margin-bottom:7px}
+section.stage-panel[data-stage="2"] .s2-box,section.stage-panel[data-stage="3"] .s3-box,section.stage-panel[data-stage="3"] .classify-box,section.stage-panel[data-stage="3"] .part-status{margin-top:8px;padding-bottom:9px}
+section.stage-panel[data-stage="2"] .s2-box-title,section.stage-panel[data-stage="3"] .s3-box-title,section.stage-panel[data-stage="3"] .classify-title,section.stage-panel[data-stage="3"] .status-title{padding:5px 14px;margin-bottom:8px;font-size:16px}
+section.stage-panel[data-stage="2"] .s2-grid{gap:6px 12px}
+section.stage-panel[data-stage="2"] .s2-grid input[type=text]{padding:5px 11px}
+section.stage-panel[data-stage="2"] .f-colors{display:flex;align-items:center;gap:12px}
+section.stage-panel[data-stage="2"] .f-colors .s2-label{margin:0;white-space:nowrap}
+section.stage-panel[data-stage="2"] .f-colors .themes{flex:1;margin-top:0}
+section.stage-panel[data-stage="2"] .theme-btn{padding:5px 2px 4px}
+section.stage-panel[data-stage="2"] .theme-btn .dot{width:25px;height:25px}
+section.stage-panel[data-stage="2"] .f-intro{display:flex;align-items:flex-start;gap:11px}
+section.stage-panel[data-stage="2"] .f-intro .s2-label{margin-top:7px;white-space:nowrap}
+section.stage-panel[data-stage="2"] .f-intro textarea{flex:1}
+section.stage-panel[data-stage="2"] #intro{height:52px;min-height:52px}
+section.stage-panel[data-stage="2"] #direction,section.stage-panel[data-stage="2"] #plan{height:140px;min-height:140px}
+section.stage-panel[data-stage="2"] .cover-decorate{margin-top:8px}
+section.stage-panel[data-stage="2"] .cover-head{padding:5px 14px;margin-bottom:7px}
+section.stage-panel[data-stage="2"] .cover-card{padding:8px 11px}
+section.stage-panel[data-stage="2"] .cover-card label{margin:3px 0 2px}
+section.stage-panel[data-stage="2"] .cover-card .img-row{margin-top:4px}
+section.stage-panel[data-stage="2"] .cover-card .img-row img{width:58px;height:44px}
+section.stage-panel[data-stage="2"] .cover-card .bgm-controls{margin-top:5px}
+section.stage-panel[data-stage="2"] .cover-card .bgm-status{margin-top:4px !important}
+section.stage-panel[data-stage="2"] .stage-nav,section.stage-panel[data-stage="3"] .stage-nav{margin-top:9px;padding:7px 10px}
+section.stage-panel[data-stage="3"] #partInputs{gap:7px}
+section.stage-panel[data-stage="3"] #partInputs .part-input{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:9px;align-items:center;padding:7px 11px}
+section.stage-panel[data-stage="3"] .part-input-head{grid-column:1/-1;margin-bottom:2px}
+section.stage-panel[data-stage="3"] #partInputs .part-label{margin:4px 0;justify-self:start}
+section.stage-panel[data-stage="3"] #partInputs .part-input input[type=text]{margin:4px 0;padding:5px 11px}
+section.stage-panel[data-stage="3"] .part-foot{margin-top:7px}
+section.stage-panel[data-stage="3"] .classify-rows{gap:6px 12px}
+section.stage-panel[data-stage="3"] .classify-row{padding:4px 9px}
+section.stage-panel[data-stage="3"] .classify-name{flex-basis:35%}
+section.stage-panel[data-stage="3"] .status-card{padding:6px 10px}
+section.stage-panel[data-stage="3"] .status-card .st-topic{-webkit-line-clamp:1}
+section.stage-panel[data-stage="3"] .status-card .st-works{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-height:850px){
+  section.stage-panel[data-stage="2"],section.stage-panel[data-stage="3"]{padding:9px 12px}
+  section.stage-panel[data-stage="2"] #direction,section.stage-panel[data-stage="2"] #plan{height:112px;min-height:112px}
+  section.stage-panel[data-stage="2"] #intro{height:46px;min-height:46px}
+  section.stage-panel[data-stage="2"] .theme-btn .dot{width:21px;height:21px}
+  section.stage-panel[data-stage="3"] #partInputs .part-input{grid-template-columns:104px minmax(0,1fr);padding:5px 9px}
+  section.stage-panel[data-stage="3"] #partInputs .part-label{margin:3px 0}
+  section.stage-panel[data-stage="3"] #partInputs .part-input input[type=text]{margin:3px 0}
+}
+@media(max-width:900px){.poster-wrap{width:min(100%,600px)}section.stage-panel[data-stage="2"] .f-colors{flex-direction:column;align-items:stretch}}
+</style>
+
+<style>
+/* 작은 높이 화면(1366x768) 추가 압축: 안내문은 상자 제목이 대신하므로 숨기고 칸 높이를 줄임.
+   장문 칸은 4줄 이상 보이는 높이를 유지함 */
+@media(max-height:850px){
+  section.stage-panel[data-stage="2"] p.hint,section.stage-panel[data-stage="3"] p.hint{display:none}
+  section.stage-panel[data-stage="2"],section.stage-panel[data-stage="3"]{padding:8px 12px}
+  section.stage-panel[data-stage="2"] .s2-box-title,section.stage-panel[data-stage="3"] .s3-box-title,section.stage-panel[data-stage="3"] .classify-title,section.stage-panel[data-stage="3"] .status-title{padding:4px 12px;margin-bottom:6px;font-size:14.5px}
+  section.stage-panel[data-stage="2"] .s2-grid{gap:5px 10px}
+  section.stage-panel[data-stage="2"] .s2-grid input[type=text]{padding:3px 9px}
+  section.stage-panel[data-stage="2"] .theme-btn{padding:3px 2px}
+  section.stage-panel[data-stage="2"] .theme-btn .dot{width:19px;height:19px}
+  section.stage-panel[data-stage="2"] .s2-write-grid{gap:6px 12px}
+  section.stage-panel[data-stage="2"] .s2-write-grid textarea{font-size:13.5px;line-height:1.5;padding:6px 10px}
+  section.stage-panel[data-stage="2"] #intro{height:42px;min-height:42px}
+  section.stage-panel[data-stage="2"] #direction,section.stage-panel[data-stage="2"] #plan{height:102px;min-height:102px}
+  section.stage-panel[data-stage="2"] .cover-head{padding:4px 12px;margin-bottom:5px}
+  section.stage-panel[data-stage="2"] .cover-card{padding:6px 9px}
+  section.stage-panel[data-stage="2"] .cover-card .img-row img{width:44px;height:34px}
+  section.stage-panel[data-stage="2"] .stage-nav,section.stage-panel[data-stage="3"] .stage-nav{margin-top:7px;padding:5px 9px}
+  section.stage-panel[data-stage="3"] #partInputs .part-input input[type=text]{padding:3px 9px}
+  section.stage-panel[data-stage="3"] .classify-row{padding:3px 8px}
+  section.stage-panel[data-stage="3"] .status-card{padding:4px 9px}
+}
+</style>
+
+<style>
+/* 미리보기 상단 바 고정 (2026-12-22): 쪽 제목이 길어져도 두 줄로 넘어가
+   책 전체가 아래로 밀리고 하단 라벨이 사라지지 않게 한 줄 고정 높이로 묶음 */
+.poster-wrap>p{height:20px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book-nav{flex-wrap:nowrap;height:58px;margin:0 0 10px}
+.book-nav button{flex:0 0 auto;white-space:nowrap;height:46px;padding:0 18px;line-height:1}
+.book-nav .book-pos{flex:1 1 auto;min-width:0;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.book-nav #bookPos{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.book-nav .book-dots{white-space:nowrap;line-height:1.2;margin-top:1px}
+/* 책 페이지 높이를 제목·내용 길이에 따라 변하지 않게 A4 비율로 고정.
+   하단 라벨·쪽수는 페이지 안쪽 절대 위치라 항상 보임 */
+#poster .pf-page{height:141.4cqw;min-height:141.4cqw}
+#poster .pf-foot,#poster .pf-pagenum{white-space:nowrap}
+@media print{#poster .pf-page{height:100vh;min-height:0}}
+</style>
+
+<style>
+/* 태블릿 대응 (2026-12-22): 가로 1024·1180에서 미리보기와 입력 칸이 나란히 있으면
+   왼쪽 칸이 눌려 라벨이 세로로 깨지므로, 1200px 이하에서는 입력 위·미리보기 아래로 쌓음.
+   미리보기 폭은 화면 높이에 맞춰 책 한 쪽과 하단 라벨이 한 화면에 들어오게 유지 */
+@media(max-width:1200px){
+  .stage-grid{grid-template-columns:1fr}
+  .poster-wrap{position:static;justify-self:center;width:min(600px,calc((100dvh - 175px)*.7071),100%)}
+  header h1{flex-wrap:wrap}
+}
+/* 손가락으로 누를 크기: 태블릿 폭에서는 입력 칸·버튼 높이를 44px 안팎으로 */
+@media(max-width:1200px){
+  .steps button{min-height:44px}
+  .stage-panel input[type=text],.stage-panel input[type=url],.stage-panel select{min-height:44px}
+  .stage-panel button{min-height:40px}
+  .stage-nav button{min-height:46px}
+  .pick-chip{min-height:44px}
+  .theme-btn{min-height:52px}
+  .book-nav button{height:48px}
+  .stage-panel input[type=range]{min-height:40px}
+}
+</style>
 </head>
 <body>
 <header>
   <h1>나의 진로 포트폴리오
     <span class="sub">꿈을 담은 보물 상자 만들기 · 미래사회와 진로설계 교재 Ⅱ-07 (p.35~37)</span>
   </h1>
-  <div class="steps">
-    <span><b>1</b> 보물 수집하기: 나의 탐색 흔적들</span>
-    <span><b>2</b> 포트폴리오 테마 &amp; 형식 정하기</span>
-    <span><b>3</b> 포트폴리오 목차 만들기</span>
-    <span><b>4</b> 포트폴리오 제작하기</span>
-    <span><b>5</b> 꿈의 데이터베이스, 완료!</span>
+  <div class="steps" role="navigation" aria-label="포트폴리오 단계">
+    <button type="button" data-goto="1"><b>1</b> 보물 수집하기: 나의 탐색 흔적들</button>
+    <button type="button" data-goto="2"><b>2</b> 포트폴리오 테마 정하기</button>
+    <button type="button" data-goto="3"><b>3</b> 포트폴리오 목차 만들기</button>
+    <button type="button" data-goto="4"><b>4</b> 포트폴리오 제작하기</button>
+    <button type="button" data-goto="5"><b>5</b> 꿈의 데이터베이스, 완료!</button>
   </div>
 </header>
 
 <main>
   <div class="banner" id="resumeBanner">↩ 지난 시간에 교재에 적어둔 테마·키워드·작품 목록을 보고 그대로 다시 적어주세요. 같은 기기라 내용이 남아 있으면 확인만 하면 돼요.</div>
 
-  <section class="panel top-panel">
-    <div class="panel-head">
-      <h2><span class="num">1</span>보물 수집하기: 나의 탐색 흔적들</h2>
-      <button class="help-btn" id="btn-help-open" type="button" aria-haspopup="dialog">? 사용 방법</button>
-    </div>
-    <div class="top-grid">
+  <div class="stage-grid">
+    <div class="stage-col">
+
+      <section class="panel stage-panel" data-stage="1">
+        <div class="panel-head">
+          <h2><span class="num">1</span>보물 수집하기: 나의 탐색 흔적들</h2>
+          <button class="help-btn" id="btn-help-open" type="button" aria-haspopup="dialog">? 사용 방법</button>
+        </div>
+        <p class="hint">수업에서 만든 <b>작품 카드 7개</b>의 링크를 먼저 모아요. 작품을 어느 Part에 넣을지 분류하는 일은 <b>3단계 목차 만들기</b>에서 해요.</p>
       <div class="pick-guide">
-        <div class="pick-title">⭐ 작품 8개 전부 + AI 캠페인송 배경음악</div>
-        <p>작품 <b>8개 카드가 아래에 모두</b> 들어 있어요. 각 카드에 링크를 넣어요. 카드를 지웠다면 <b>＋ 표시된 이름</b>을 눌러 다시 넣을 수 있어요.</p>
+        <div class="pick-head"><div class="pick-title">⭐ 작품 카드 7개 모으기</div><p class="pick-count" id="pickCount" aria-live="polite"></p></div>
+        <p>엠블럼·캠페인송은 <b>2단계</b>, Part 분류는 <b>3단계</b>에서 해요. 지운 카드는 <b>＋ 이름</b>을 눌러 다시 넣어요.</p>
         <div class="pick-row" id="pickRow1"></div>
         <div class="pick-row" id="pickRow2"></div>
-        <p class="pick-count" id="pickCount"></p>
       </div>
-      <div class="bgm-box">
-        <div class="bgm-title">🎵 필수 배경음악 — AI 캠페인송</div>
-        <p>패들렛에서 캠페인송 작품의 <b>점 3개(⋯)</b>를 눌러 <b>‘첨부파일 링크 복사’</b>를 고른 뒤 아래 칸에 붙여넣으세요. 음악 파일로 바로 재생되고, 포스터 맨 위에 <b>음악 QR</b>이 생겨요.</p>
-        <div class="bgm-link-row">
-          <input type="url" id="bgmLink" placeholder="패들렛 캠페인송 첨부파일 링크 붙여넣기" aria-label="패들렛 캠페인송 링크">
-          <button class="bgm-btn" id="bgmApplyBtn" type="button">🔗 링크 넣기</button>
+        <div class="works-head">
+          <div class="works-label">작품 링크 넣기 <span>작품 7개가 모두 보여요. 링크나 사진을 넣으면 ✓로 바뀌어요</span></div>
+          <button class="act ghost" id="addWork" type="button">작품 카드 7개가 모두 있어요</button>
         </div>
-        <div class="bgm-controls">
-          <button class="bgm-btn sub" id="bgmPlayBtn" type="button" disabled>▶ 재생</button>
-          <button class="bgm-btn sub" id="bgmStopBtn" type="button" disabled>⏹ 처음부터</button>
-          <button class="bgm-btn sub" id="bgmPreviewBtn" type="button" disabled>미리보기</button>
-          <a class="bgm-btn sub off" id="bgmOpenBtn" href="#" target="_blank" rel="noopener">↗ 패들렛에서 열기</a>
-          <label class="bgm-loop"><input type="checkbox" id="bgmLoop" checked> 반복 재생</label>
-          <span class="bgm-vol">음량 <input type="range" id="bgmVolume" min="0" max="100" value="70" aria-label="배경음악 음량"></span>
+        <div class="works-colhead" aria-hidden="true"><span>작품</span><span>작품 제목</span><span>단원 / 활동 이름</span><span>패들렛 작품·첨부파일 링크</span><span>대표 이미지 (선택)</span><span>순서/삭제</span></div>
+        <div id="works" aria-label="작품 링크 넣는 곳"></div>
+        <div class="attach-tip">📌 패들렛 작품의 <b>점 3개(⋯) → ‘첨부파일 링크 복사’</b>로 복사해 작품 링크 칸에 붙여넣으세요. ‘게시글 링크 복사’가 아니에요.</div>
+        <div class="stage-nav">
+          <div class="nav-side">
+            <button class="nav-sub" id="copyToday" type="button">📋 오늘 내용 복사</button>
+            <button class="nav-sub" id="resumeBtn" type="button">↩ 지난 시간 내용으로 시작하기</button>
+          </div>
+          <button class="nav-next" type="button" data-goto="2">다음: 테마 정하기 →</button>
         </div>
-        <p class="bgm-status" id="bgmStatus">아직 캠페인송 링크를 넣지 않았어요.</p>
-        <audio id="bgmAudio" preload="auto"></audio>
-      </div>
-    </div>
-    <div class="attach-tip">📌 <b>패들렛 첨부파일 링크 복사하기:</b> ① 패들렛에서 내 작품을 찾고 ② 작품의 <b>점 3개(⋯)</b>를 누른 뒤 ③ <b>‘첨부파일 링크 복사’</b>를 골라 ④ 아래 작품 링크 칸이나 위 캠페인송 링크 칸에 붙여넣으세요. ‘게시글 링크 복사’가 아니에요. 그림 파일은 대표 이미지로 바로 가져오고, 음악 파일은 바로 재생할 수 있어요.</div>
-    <div class="works-label">작품 링크 넣는 곳 <span>옆으로 밀면 다음 작품 카드가 보여요</span></div>
-    <div id="works" aria-label="작품 링크 넣는 곳"></div>
-    <button class="act ghost wide" id="addWork" type="button">＋ 작품 카드 추가 (최대 8개)</button>
-  </section>
-
-  <div class="below-grid">
-    <aside class="side-col">
-      <section class="panel">
-        <h2><span class="num">2</span>포트폴리오 테마 &amp; 형식 정하기</h2>
-        <p class="hint">제목과 소개를 쓰면 오른쪽 가로 포스터에 바로 보여요.</p>
-        <div class="row">
-          <div><label for="sid">학번</label><input type="text" id="sid" placeholder="예: 30101"></div>
-          <div><label for="sname">이름</label><input type="text" id="sname" placeholder="예: 홍길동"></div>
-        </div>
-        <label for="theme">포트폴리오 테마 제목</label>
-        <input type="text" id="theme" placeholder="예: 나의 미래 설계 도서관">
-        <label>핵심 키워드 3가지</label>
-        <div class="row3">
-          <input type="text" id="kw1" placeholder="키워드 1">
-          <input type="text" id="kw2" placeholder="키워드 2">
-          <input type="text" id="kw3" placeholder="키워드 3">
-        </div>
-        <label for="dream">꿈 직업 / 목표</label>
-        <input type="text" id="dream" placeholder="예: 사람을 돕는 로봇 공학자">
-        <label for="intro">한 줄 소개</label>
-        <input type="text" id="intro" placeholder="예: 궁금한 건 끝까지 파고드는 탐험가예요">
-        <label for="direction">나의 진로 방향</label>
-        <textarea id="direction" rows="3" placeholder="작품들과 연결해 적어 보세요"></textarea>
-        <label for="plan">앞으로의 계획</label>
-        <textarea id="plan" rows="3" placeholder="고등학교에서 해 볼 일을 적어 보세요"></textarea>
-        <label>포스터 색 테마</label>
-        <div class="themes" id="themes"></div>
       </section>
 
-      <section class="panel">
+      <section class="panel stage-panel" data-stage="2">
+        <h2><span class="num">2</span>포트폴리오 테마 정하기</h2>
+        <p class="hint">상자마다 차례로 채워 보세요. <b>테마</b>를 정하고, <b>마지막 장 글</b>을 쓰고, <b>표지 꾸미기</b>에서 엠블럼과 배경음악을 넣어요.</p>
+        <div class="s2-box s2-theme-box">
+          <div class="s2-box-title"><span class="s2-box-icon">🎨</span>기본 정보와 테마 정하기<small>제목·슬로건·대표색을 정하면 오른쪽 표지에 바로 보여요</small></div>
+          <div class="s2-grid">
+            <div class="s2-f f-sid"><label class="s2-label" for="sid">학번</label><input type="text" id="sid" placeholder="예: 30101"></div>
+            <div class="s2-f f-name"><label class="s2-label" for="sname">이름</label><input type="text" id="sname" placeholder="예: 홍길동"></div>
+            <div class="s2-f f-theme"><label class="s2-label" for="theme">포트폴리오 제목</label><input type="text" id="theme" placeholder="예: 나의 미래 설계 도서관"></div>
+            <div class="s2-f f-slogan"><label class="s2-label" for="slogan">표지 슬로건 — 나를 대표하는 한 문장</label><input type="text" id="slogan" placeholder="나를 한 문장으로 표현해 보세요"></div>
+            <div class="s2-f f-kw"><label class="s2-label">핵심 키워드 3가지</label>
+              <div class="row3">
+                <input type="text" id="kw1" placeholder="키워드 1">
+                <input type="text" id="kw2" placeholder="키워드 2">
+                <input type="text" id="kw3" placeholder="키워드 3">
+              </div>
+            </div>
+            <div class="s2-f f-dream"><label class="s2-label" for="dream">꿈 직업 / 목표</label><input type="text" id="dream" placeholder="예: 사람을 돕는 로봇 공학자"></div>
+            <div class="s2-f f-colors"><label class="s2-label">대표색 — 교재에서 체크한 색을 골라요</label><div class="themes" id="themes"></div></div>
+          </div>
+        </div>
+        <div class="s2-box s2-write-box">
+          <div class="s2-box-title"><span class="s2-box-icon">✍</span>마지막 장 글쓰기<small>한 줄 소개·진로 방향·앞으로의 계획은 맨 마지막 장에 들어가요</small></div>
+          <div class="s2-write-grid">
+            <div class="s2-f f-intro"><label class="s2-label" for="intro">한 줄 소개</label><textarea id="intro" rows="2" placeholder="예: 궁금한 건 끝까지 파고드는 탐험가예요"></textarea></div>
+            <div class="s2-f"><label class="s2-label" for="direction">나의 진로 방향</label><textarea id="direction" rows="6" placeholder="작품들과 연결해 적어 보세요. 어떤 작품에서 무엇을 알게 됐고, 그래서 어떤 방향으로 가고 싶은지 길게 써도 돼요."></textarea></div>
+            <div class="s2-f"><label class="s2-label" for="plan">앞으로의 계획</label><textarea id="plan" rows="6" placeholder="고등학교에서 해 볼 일을 적어 보세요. 듣고 싶은 과목, 해 보고 싶은 활동, 준비할 것을 길게 써도 돼요."></textarea></div>
+          </div>
+        </div>
+        <div class="cover-decorate">
+          <div class="cover-head">
+            <div class="cover-title">표지 꾸미기 — 엠블럼과 배경음악 넣기</div>
+            <p class="cover-tip">패들렛 작품의 <b>점 3개(⋯) → ‘첨부파일 링크 복사’</b>예요. ‘게시글 링크 복사’가 아니에요.</p>
+          </div>
+          <div class="cover-grid">
+            <div class="cover-card">
+              <div class="cover-card-title">🏷 나만의 엠블럼 디자인<span>표지 가운데에 들어가요</span></div>
+              <label for="emblemLink">엠블럼 첨부파일 링크</label>
+              <input type="url" id="emblemLink" placeholder="첨부파일 링크 붙여넣기" aria-label="패들렛 엠블럼 링크">
+              <div class="img-row"><img id="emblemImg" alt="엠블럼 미리보기"><div class="img-side"><label class="file"><input type="file" id="emblemFile" accept="image/*,.heic,.heif" aria-label="엠블럼 사진 파일 올리기"></label>
+              <div class="img-status" id="emblemImgStatus" aria-live="polite"></div><button class="img-remove" id="emblemImgRemove" type="button">사진 지우기</button></div></div>
+            </div>
+            <div class="cover-card">
+              <div class="cover-card-title">🎵 배경음악 — AI 캠페인송<span>작품 카드에는 안 넣어요</span></div>
+              <label for="bgmLink">캠페인송 첨부파일 링크</label>
+              <div class="bgm-link-row">
+                <input type="url" id="bgmLink" placeholder="패들렛 캠페인송 첨부파일 링크 붙여넣기" aria-label="패들렛 캠페인송 링크">
+                <button class="bgm-btn" id="bgmApplyBtn" type="button">🔗 링크 넣기</button>
+              </div>
+              <div class="bgm-controls">
+                <button class="bgm-btn sub" id="bgmPlayBtn" type="button" disabled>▶ 재생</button>
+                <button class="bgm-btn sub" id="bgmStopBtn" type="button" disabled>⏹ 처음부터</button>
+                <button class="bgm-btn sub" id="bgmPreviewBtn" type="button" disabled>미리보기</button>
+                <a class="bgm-btn sub off" id="bgmOpenBtn" href="#" target="_blank" rel="noopener" title="패들렛에서 열기">↗ 열기</a>
+                <label class="bgm-loop"><input type="checkbox" id="bgmLoop" checked> 반복</label>
+                <span class="bgm-vol">음량 <input type="range" id="bgmVolume" min="0" max="100" value="70" aria-label="배경음악 음량"></span>
+              </div>
+              <p class="bgm-status" id="bgmStatus">아직 캠페인송 링크를 넣지 않았어요.</p>
+              <audio id="bgmAudio" preload="auto"></audio>
+            </div>
+          </div>
+        </div>
+        <div class="stage-nav">
+          <button class="nav-prev" type="button" data-goto="1">← 이전: 보물 수집하기</button>
+          <button class="nav-next" type="button" data-goto="3">다음: 목차 만들기 →</button>
+        </div>
+      </section>
+
+      <section class="panel stage-panel" data-stage="3">
         <h2><span class="num">3</span>포트폴리오 목차 만들기</h2>
-        <p class="hint">위 작품 카드의 ←→ 버튼으로 순서를 바꾸면 오른쪽 포스터 순서도 바뀌어요.</p>
-        <div class="btns">
-          <button class="act ghost" id="copyToday" type="button">📋 오늘 내용 복사</button>
-          <button class="act ghost" id="resumeBtn" type="button">↩ 지난 시간 내용으로 시작하기</button>
+        <p class="hint">먼저 <b>파트 주제와 포인트</b>를 정하고, 아래에서 작품마다 <b>넣을 Part</b>를 골라 분류해요. 주제를 바꾸면 분류 선택 이름과 배치 현황이 바로 바뀌어요.</p>
+        <div class="s3-box s3-parts-box">
+          <div class="s3-box-title"><span class="s3-box-icon">📑</span>파트 정하기<small>파트마다 주제와 포인트를 적어요</small></div>
+          <div id="partInputs"></div>
+          <div class="part-foot">
+            <button class="act ghost" id="addPartBtn" type="button">＋ 파트 추가 (최대 6개)</button>
+            <p class="part-del-note">파트를 삭제하면 그 작품은 <b>앞 파트로 옮겨져요</b> (Part 1 삭제 시 새 Part 1에 남아요).</p>
+          </div>
+        </div>
+        <div class="classify-box">
+          <div class="classify-title"><span class="s3-box-icon">🗂</span>작품 분류하기<small>작품마다 주제에 맞는 Part를 골라요</small></div>
+          <div class="classify-rows" id="classifyRows"></div>
+        </div>
+        <div class="part-status" aria-live="polite">
+          <div class="status-title"><span class="s3-box-icon">📊</span>파트별 배치 현황<small>분류한 결과가 바로 보여요</small></div>
+          <div class="status-grid" id="partStatus"></div>
+        </div>
+        <div class="stage-nav">
+          <button class="nav-prev" type="button" data-goto="2">← 이전: 테마 정하기</button>
+          <button class="nav-next" type="button" data-goto="4">다음: 포트폴리오 제작하기 →</button>
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel stage-panel" data-stage="4">
         <h2><span class="num">4</span>포트폴리오 제작하기</h2>
-        <p class="hint">가로 포스터를 이미지로 저장하고, 산출물 목록도 함께 복사하세요.</p>
+        <p class="hint">오른쪽 미리보기를 책처럼 넘겨 보며 확인하세요. 표지 + Part 페이지 + 마지막 장(성찰) 순서로 PDF로 저장하고, 산출물 목록도 함께 복사하세요. 파트 수에 따라 PDF 장수가 달라져요. PDF 속 작품 카드나 ‘작품 보러 가기’ 버튼을 누르면 작품이, 표지의 ‘배경음악 듣기’ 탭을 누르면 캠페인송이 열려요.</p>
+        <div class="make-summary" id="makeSummary"></div>
         <div class="btns">
-          <button class="act primary full" id="savePng" type="button">🖼 포스터 이미지로 저장</button>
+          <button class="act primary full" id="savePng" type="button">📕 PDF로 저장</button>
           <button class="act ghost" id="copyLinks" type="button">🔗 산출물 목록 복사</button>
-          <button class="act ghost" id="printBtn" type="button">🖨 인쇄</button>
+        </div>
+        <div class="stage-nav">
+          <button class="nav-prev" type="button" data-goto="3">← 이전: 목차 만들기</button>
+          <button class="nav-next" type="button" data-goto="5">다음: 꿈의 데이터베이스, 완료! →</button>
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel stage-panel" data-stage="5">
         <h2><span class="num">5</span>꿈의 데이터베이스, 완료!</h2>
-        <div class="guide">작품 8개와 캠페인송 링크를 모두 넣었는지 확인하고 제출하세요.</div>
+        <div class="guide">표지 엠블럼, 작품 카드 7개와 캠페인송 링크를 모두 넣었는지 확인하고 제출하세요. 다운로드는 PDF만 돼요.</div>
         <button type="button" class="submitOpenBtn" id="btn-submit-method" aria-haspopup="dialog">📨 구글 폼으로 제출하는 방법</button>
+        <div class="stage-nav">
+          <button class="nav-prev" type="button" data-goto="4">← 이전: 포트폴리오 제작하기</button>
+          <button class="nav-next" type="button" data-goto="1">처음으로: 보물 수집하기</button>
+        </div>
       </section>
-    </aside>
+
+    </div>
 
     <div class="poster-wrap">
-      <p>가로 포트폴리오 미리보기 — 전체가 한눈에 보여요. QR을 누르면 크게 떠서 찍기 쉬워요.</p>
+      <p>책처럼 넘겨 보는 미리보기 — 버튼·←→ 키·화면 밀기로 넘겨 보세요.</p>
+      <div class="book-nav">
+        <button type="button" id="bookPrev">◀ 이전 쪽</button>
+        <span class="book-pos"><span id="bookPos">1쪽 · 표지</span><span class="book-dots" id="bookDots">● ○ ○</span></span>
+        <button type="button" id="bookNext">다음 쪽 ▶</button>
+      </div>
       <div id="poster"></div>
     </div>
   </div>
@@ -574,12 +1377,14 @@ main{display:block;padding:10px 20px 28px}
     <h3 id="help-title">? 사용 방법</h3>
     <p class="method-sub">긴 설명은 이 창에 모아 두었어요. 화면에서는 작품을 고르고 링크만 넣으면 돼요.</p>
     <ol>
-      <li><b>작품 모으기</b> — 작품 8개 카드가 처음부터 모두 들어 있어요. 각 카드에 링크를 넣으세요. 카드를 지웠다면 위쪽에서 ＋ 표시된 작품 이름을 눌러 다시 넣을 수 있고, ←→ 버튼으로 주제에 맞는 순서로 배열할 수 있어요.</li>
+      <li><b>1단계 보물 수집하기</b> — 작품 카드 7개의 링크만 먼저 모아요. 작품을 어느 Part에 넣을지는 아직 정하지 않아요. ↑↓ 버튼으로는 카드 순서를 바꿔요. 카드를 지웠다면 ＋ 표시된 작품 이름을 눌러 다시 넣을 수 있어요.</li>
+      <li><b>2단계 테마 정하기</b> — 학번·이름, 포트폴리오 제목과 슬로건, 핵심 키워드, 대표색을 정하고, 아래 <b>표지 꾸미기</b>에서 엠블럼 링크와 캠페인송 배경음악 링크를 넣어요. 한 줄 소개와 진로 방향은 맨 마지막 장에 따로 들어가요.</li>
+      <li><b>3단계 목차 만들기</b> — 파트별 주제와 포인트를 먼저 정하고, 아래에서 작품마다 <b>넣을 Part</b>를 골라 주제에 맞게 분류해요. 파트별 배치 현황에서 결과를 바로 확인할 수 있어요. 필요하면 파트를 추가·삭제해요. 파트를 삭제하면 그 작품은 앞 파트로 옮겨져요.</li>
       <li><b>패들렛 첨부파일 링크 넣기</b> — ① 패들렛에서 내 작품을 찾으세요. ② 작품의 <b>점 3개(⋯)</b>를 누르세요. ③ 메뉴에서 <b>‘첨부파일 링크 복사’</b>를 고르세요(‘게시글 링크 복사’가 아니에요). ④ 복사한 링크를 작품 링크 칸에 붙여넣으면 대표 이미지를 바로 가져와요. 캠페인송도 같은 방법으로 복사해 캠페인송 링크 칸에 붙여넣으면 바로 재생할 수 있어요.</li>
       <li><b>게시글 링크만 넣은 경우</b> — 패들렛 게시글 링크만으로는 사진을 자동으로 가져올 수 없어요. 그때는 사진 파일을 직접 올리세요. 캠페인송도 게시글 링크이면 미리보기 창에서 재생하거나 ‘패들렛에서 열기’를 눌러 주세요.</li>
-      <li><b>캠페인송</b> — 작품 카드 목록에는 넣지 않고 필수 배경음악으로 넣어요. 패들렛 캠페인송 작품의 <b>점 3개(⋯) → ‘첨부파일 링크 복사’</b>로 복사한 링크를 캠페인송 링크 칸에 붙여넣으세요. 포스터 맨 위에 음악 QR이 생기고, 산출물 목록 복사에도 캠페인송 링크가 함께 들어가요.</li>
-      <li><b>QR 코드</b> — 주소를 입력하면 QR이 자동으로 만들어져요. 링크가 길수록 QR 칸 수가 늘어나 한 칸이 작아져요. 그래서 그림·음악을 바로 가져오는 첨부파일 링크는 길어서 칸이 작고, 게시글 링크는 짧아서 칸이 커요. QR을 잘 읽히게 하려면 게시글 링크를 넣고 대표 이미지는 파일로 올리는 방법도 있어요. 미리보기 QR을 누르면 크게 떠서 찍기 쉽고, 저장한 가로 포스터 이미지에도 작품마다 큰 QR 코드가 들어가서, 수업 시간이 아니어도 찍어 바로 볼 수 있어요. 패들렛 보드가 비공개이면 QR을 찍어도 로그인이나 권한이 필요할 수 있어요.</li>
-      <li><b>저장</b> — 학번·이름을 입력한 뒤 저장하면 파일 이름이 학번_이름_포트폴리오로 자동 저장돼요.</li>
+      <li><b>캠페인송</b> — 작품 카드 목록에는 넣지 않고 필수 배경음악으로 넣어요. 2단계 표지 꾸미기의 캠페인송 링크 칸에 <b>점 3개(⋯) → ‘첨부파일 링크 복사’</b>로 복사한 링크를 붙여넣으세요. 책과 PDF에는 캠페인송 카드를 넣지 않고, 표지의 ‘배경음악 듣기’ 탭을 누르면 캠페인송이 열려요. 산출물 목록 복사에도 캠페인송 링크가 함께 들어가요.</li>
+      <li><b>작품 열기</b> — 작품 카드에는 QR을 넣지 않아요. 미리보기에서는 작품 이미지나 ‘작품 보러 가기’ 버튼을, 저장한 PDF에서는 카드나 버튼을 누르면 작품 링크가 열려요. 캠페인송은 배경음악이라 카드 없이 표지의 ‘배경음악 듣기’ 탭으로 열어요. 패들렛 보드가 비공개이면 링크를 눌러도 로그인이나 권한이 필요할 수 있어요.</li>
+      <li><b>미리보기와 저장</b> — 오른쪽 미리보기는 책처럼 한 쪽씩 넘겨 볼 수 있어요. 다운로드는 PDF만 돼요. 학번·이름을 입력한 뒤 저장하면 표지 + Part 페이지 + 마지막 장(성찰) 순서의 PDF가 학번_이름_포트폴리오.pdf로 저장돼요. 파트 수에 따라 장수가 달라져요. PDF 속 작품 카드나 버튼을 누르면 작품이 열려요.</li>
       <li><b>지난 시간 내용</b> — 오늘 내용을 복사해 교재에 적어두세요. 다음 시간에는 교재를 보고 다시 입력해요.</li>
     </ol>
     <div class="method-close-row"><button type="button" class="method-close-btn" data-close-modal>닫기</button></div>
@@ -608,11 +1413,11 @@ main{display:block;padding:10px 20px 28px}
 <div class="method-modal" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-title">
   <div class="method-box">
     <h3 id="submit-title">📨 구글 폼으로 제출하는 방법</h3>
-    <p class="method-sub">산출물 목록을 복사해 붙여넣고, 포스터 이미지를 첨부하면 끝이에요. 저장한 이미지의 작품 QR 코드를 찍으면 작품 링크를, 맨 위 음악 QR을 찍으면 캠페인송을 바로 열 수 있고, 캠페인송 링크는 복사한 목록에도 들어가요.</p>
+    <p class="method-sub">산출물 목록을 복사해 붙여넣고, PDF를 첨부하면 끝이에요. PDF의 작품 카드나 ‘작품 보러 가기’ 버튼을 누르면 작품 링크가 열리고, 표지의 ‘배경음악 듣기’ 탭을 누르면 캠페인송이 열려요. 캠페인송 링크는 복사한 목록에도 들어가요.</p>
     <ol>
       <li><b>산출물 목록 복사</b> 버튼을 눌러 복사하기</li>
       <li>선생님이 알려 준 <b>구글 폼</b>을 열고, <b>기록 칸</b>에 복사한 내용을 붙여넣기</li>
-      <li><b>포스터 이미지로 저장</b> 버튼으로 이미지를 저장해 폼의 <b>파일 첨부 칸</b>에 첨부하기 (학번·이름을 입력한 뒤 저장하면 파일 이름은 <b>학번_이름_포트폴리오</b>로 자동 저장돼요. 이미지 속 작품 QR 코드를 찍으면 작품 링크를 열 수 있어요. 맨 위 음악 QR을 찍으면 캠페인송을 들을 수 있고, 링크가 들어간 산출물 목록도 함께 제출하세요.)</li>
+      <li><b>PDF로 저장</b> 버튼으로 PDF를 저장해 폼의 <b>파일 첨부 칸</b>에 첨부하기 (학번·이름을 입력한 뒤 저장하면 파일 이름은 <b>학번_이름_포트폴리오.pdf</b>로 자동 저장돼요. PDF 속 작품 카드나 버튼을 누르면 작품 링크를, 표지의 ‘배경음악 듣기’ 탭을 누르면 캠페인송을 열 수 있어요. 캠페인송 링크가 들어간 산출물 목록도 함께 제출하세요.)</li>
       <li><b>학번·이름</b>이 맞는지 확인하고 <b>제출</b> 버튼 누르기</li>
     </ol>
     <div class="method-close-row"><button type="button" class="method-close-btn" id="btn-submit-close">닫기</button></div>
@@ -620,16 +1425,32 @@ main{display:block;padding:10px 20px 28px}
 </div>
 
 <script>
+/* 대표색 8개 (2026-12-22): 교재 표 순서 빨강·주황·노랑·초록·파랑·남색·보라·분홍.
+   원색 단색이 아니라 깊은 색 → 중간 색 → 부드러운 색의 은은한 그라데이션.
+   밝은 색(노랑·주황·분홍)은 끝색을 깊게 잡아 흰 글자 대비를 확보함(끝색 대비 3.5:1 이상) */
 var THEMES=[
-  {name:"보라 꿈결", c1:"#5b6ee1", c2:"#8b5cf6", accent:"#5b6ee1"},
-  {name:"바다 하늘", c1:"#0e7cc4", c2:"#12b5a5", accent:"#0e7cc4"},
-  {name:"노을 따뜻", c1:"#e2603f", c2:"#f2a03d", accent:"#e2603f"},
-  {name:"숲 초록",   c1:"#2e8b57", c2:"#7fb069", accent:"#2e8b57"}
+  {name:"빨강", c1:"#7a1f2b", cm:"#a83242", c2:"#bc4f57", accent:"#8e2434", soft:"#fbecec"},
+  {name:"주황", c1:"#7c3510", cm:"#b85c22", c2:"#c47436", accent:"#9a4718", soft:"#fdf0e4"},
+  {name:"노랑", c1:"#6e4a00", cm:"#9c6d08", c2:"#b07f0e", accent:"#7a5200", soft:"#fbf3da"},
+  {name:"초록", c1:"#12452c", cm:"#256f47", c2:"#4c8a63", accent:"#1c5c3a", soft:"#e7f3ec"},
+  {name:"파랑", c1:"#0a4a73", cm:"#0f74ad", c2:"#2388a8", accent:"#0b5f8f", soft:"#e6f2f8"},
+  {name:"남색", c1:"#141f4d", cm:"#24366e", c2:"#38508f", accent:"#1e2d5e", soft:"#e9edf7"},
+  {name:"보라", c1:"#38245e", cm:"#5f4390", c2:"#7a5daa", accent:"#4c3480", soft:"#f0eaf8"},
+  {name:"분홍", c1:"#7d2147", cm:"#b03a68", c2:"#c05c87", accent:"#96294f", soft:"#fbeaf1"}
 ];
+function curTheme(){return THEMES[state.themeIdx]||THEMES[4]}
+function themeBg(t){return "background:radial-gradient(120% 85% at 88% 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),linear-gradient(155deg,"+t.c1+" 0%,"+t.cm+" 55%,"+t.c2+" 100%)"}
+function applyThemeVars(){
+  var t=curTheme(),r=document.documentElement.style;
+  r.setProperty("--accent",t.accent);r.setProperty("--accent2",t.cm);r.setProperty("--soft",t.soft);
+}
 var MAXW=8, KEY="career-portfolio-v1";
-var state={sid:"",sname:"",theme:"",kw:["","",""],dream:"",intro:"",direction:"",plan:"",themeIdx:0,works:[],bgmLink:""};
+var state={sid:"",sname:"",theme:"",slogan:"",kw:["","",""],dream:"",intro:"",direction:"",plan:"",themeIdx:4,themeVer:0,works:[],bgmLink:"",bgmPart:2,parts:null};
+var MAXPARTS=6,MINPARTS=1;
 var bgmLoaded=false;
-function blankWork(){return{title:"",unit:"",link:"",img:"",imgAuto:false}}
+function blankWork(){return{title:"",unit:"",link:"",img:"",imgAuto:false,part:3}}
+var bookPage=0;
+var bookFlipTimer=null,bookFlipMidTimer=null,bookFlipCleanup=null,bookDisplayedPage=0,bookPendingPage=null,bookFlipping=false;
 /* 작품 8개 전부 (교재 순서) */
 var ALL_WORKS=[
   {title:"미래 교실 이미지",unit:"1.1 지능 정보 기술과 우리"},
@@ -641,10 +1462,22 @@ var ALL_WORKS=[
   {title:"수학 융합 직업 현장 스케치",unit:"2.5 수학으로 보는 세상"},
   {title:"진로 로드맵 인포그래픽",unit:"2.6 진로 정보의 바다"}
 ];
-/* 칩 2줄 배치: 기계가 대신할 수 없는 무기를 첫 줄 첫 칸에 */
+/* 교재 목차 Part 1~4 (p.36): 포함 작품은 교재 순서, 주제·포인트는 학생이 직접 정함 (2026-12-21) */
+var PART_DEFS=[
+  {label:"Part 1",topic:"[나의 뿌리] 내 안의 가능성 발견하기",point:"“나는 어떤 사람인가?”에 대한 대답",
+   titles:["기계가 대신할 수 없는 무기"]},
+  {label:"Part 2",topic:"[나의 시선] 변화하는 세상과 마주하기",point:"“내가 살아갈 세상은 어떤 모습인가?”에 대한 탐구",
+   titles:["미래 교실 이미지","입장 알리기 카드뉴스·포스터","인터뷰 잡지 표지"]},
+  {label:"Part 3",topic:"[나의 실천] 더 나은 내일을 위한 발걸음",point:"“나는 세상에 어떤 가치를 더할 것인가?”에 대한 실천",
+   titles:["미래 에너지 포스터"]},
+  {label:"Part 4",topic:"[나의 약속] 꿈을 향한 구체적인 설계도",point:"“그래서 나는 무엇이 될 것인가?”에 대한 최종 결론",
+   titles:["수학 융합 직업 현장 스케치","진로 로드맵 인포그래픽"]}
+];
+function defaultParts(){return PART_DEFS.map(function(d){return{topic:d.topic,point:d.point}})}
+/* 칩 2줄 배치 (2026-12-22): 표지 엠블럼은 빼고 작품 카드 7개만, 위 행 순서와 같은 교재 순서로 4+3 */
 var PICK_ROWS=[
-  ["기계가 대신할 수 없는 무기","나만의 엠블럼 디자인","인터뷰 잡지 표지","진로 로드맵 인포그래픽"],
-  ["미래 교실 이미지","입장 알리기 카드뉴스·포스터","미래 에너지 포스터","수학 융합 직업 현장 스케치"]
+  ["미래 교실 이미지","입장 알리기 카드뉴스·포스터","미래 에너지 포스터","기계가 대신할 수 없는 무기"],
+  ["인터뷰 잡지 표지","수학 융합 직업 현장 스케치","진로 로드맵 인포그래픽"]
 ].map(function(row){return row.map(function(title){
   return ALL_WORKS.filter(function(w){return w.title===title})[0];
 })});
@@ -652,11 +1485,25 @@ try{
   var saved=JSON.parse(localStorage.getItem(KEY)||"null");
   if(saved&&typeof saved==="object")state=Object.assign(state,saved);
 }catch(e){}
+/* 옛 색 테마 4개(보라 꿈결·바다 하늘·노을 따뜻·숲 초록) 저장값을 대표색 8개로 옮김 */
+if(state.themeVer!==2){
+  var OLD_THEME_MAP=[6,4,1,3];
+  state.themeIdx=(typeof state.themeIdx==="number"&&OLD_THEME_MAP[state.themeIdx]!==undefined)?OLD_THEME_MAP[state.themeIdx]:4;
+  state.themeVer=2;
+}
+if(typeof state.themeIdx!=="number"||state.themeIdx<0||state.themeIdx>=THEMES.length)state.themeIdx=4;
 if(!Array.isArray(state.works))state.works=[];
 state.works=state.works.slice(0,MAXW);
 if(!Array.isArray(state.kw))state.kw=["","",""];
+if(!Array.isArray(state.parts)||!state.parts.length)state.parts=defaultParts();
+state.parts=state.parts.slice(0,MAXPARTS).map(function(pt,i){
+  var d=PART_DEFS[i]||{topic:"",point:""};
+  return{topic:(pt&&typeof pt.topic==="string")?pt.topic:d.topic,point:(pt&&typeof pt.point==="string")?pt.point:d.point};
+});
+if(typeof state.bgmPart!=="number"||state.bgmPart<0||state.bgmPart>=state.parts.length)state.bgmPart=Math.min(2,state.parts.length-1);
+function partLabel(i){return "Part "+(i+1)}
 state.works.forEach(function(w){delete w.desc;delete w.learned;if(typeof w.img!=="string")w.img="";w.imgAuto=!!w.imgAuto});
-/* 캠페인송은 작품 카드가 아니라 맨 위 음악 QR로 (2026-12-19) */
+/* 캠페인송은 배경음악이라 책·PDF 카드에는 넣지 않음 (2026-12-21) */
 state.works.forEach(function(w){if(/캠페인송/.test(w.title||"")&&!state.bgmLink&&(w.link||"").trim())state.bgmLink=w.link.trim()});
 state.works=state.works.filter(function(w){return !/캠페인송/.test(w.title||"")});
 /* 작품 8개 전부 넣기: 빈 카드는 정리하고 빠진 작품 카드를 자동으로 채움 (2026-12-19) */
@@ -664,6 +1511,16 @@ state.works=state.works.filter(function(w){return w.title||w.unit||w.link||w.img
 ALL_WORKS.forEach(function(item){
   var exists=state.works.some(function(w){return (w.title||"").trim()===item.title});
   if(!exists&&state.works.length<MAXW)state.works.push({title:item.title,unit:item.unit,link:"",img:"",imgAuto:false});
+});
+/* 엠블럼은 표지에만, 나머지 작품은 학생이 Part를 골라 옮길 수 있음 (2026-12-21) */
+function isEmblemWork(w){return /엠블럼/.test((w&&w.title)||"")}
+function defaultPartForTitle(title){
+  for(var i=0;i<PART_DEFS.length;i++)if(PART_DEFS[i].titles.indexOf((title||"").trim())>=0)return i;
+  return 3;
+}
+state.works.forEach(function(w){
+  if(isEmblemWork(w))w.part=-1;
+  else if(typeof w.part!=="number"||w.part<0||w.part>=state.parts.length)w.part=Math.min(defaultPartForTitle(w.title),state.parts.length-1);
 });
 
 var $=function(id){return document.getElementById(id)};
@@ -695,6 +1552,7 @@ function bindText(id,get,set){
 bindText("sid",function(){return state.sid},function(v){state.sid=v});
 bindText("sname",function(){return state.sname},function(v){state.sname=v});
 bindText("theme",function(){return state.theme},function(v){state.theme=v});
+bindText("slogan",function(){return state.slogan},function(v){state.slogan=v});
 bindText("dream",function(){return state.dream},function(v){state.dream=v});
 bindText("intro",function(){return state.intro},function(v){state.intro=v});
 bindText("direction",function(){return state.direction},function(v){state.direction=v});
@@ -703,14 +1561,63 @@ bindText("plan",function(){return state.plan},function(v){state.plan=v});
   bindText("kw"+n,function(){return state.kw[n-1]},function(v){state.kw[n-1]=v});
 });
 
+function renderPartInputs(){
+  var box=$("partInputs");if(!box)return;box.innerHTML="";
+  state.parts.forEach(function(pt,i){
+    var div=document.createElement("div");div.className="part-input";
+    div.innerHTML='<div class="part-input-head"><span class="part-badges"><span class="part-badge">'+partLabel(i)+'</span><span class="part-count-badge">포함 작품 <span id="partIncludes'+i+'"></span></span></span>'+
+      '<button type="button" class="part-del" '+(state.parts.length<=MINPARTS?"disabled":"")+'>이 파트 삭제</button></div>'+
+      '<label class="part-label">주제 (내가 정하기)</label><input type="text" data-pf="topic" placeholder="이 파트의 주제를 적어 보세요">'+
+      '<label class="part-label">포인트</label><input type="text" data-pf="point" placeholder="이 파트에서 보여 주고 싶은 점">';
+    ["topic","point"].forEach(function(f){
+      var inp=div.querySelector('[data-pf="'+f+'"]');inp.value=pt[f]||"";
+      inp.addEventListener("input",function(){state.parts[i][f]=inp.value;save();renderPoster()});
+    });
+    div.querySelector(".part-del").addEventListener("click",function(){deletePart(i)});
+    box.appendChild(div);
+  });
+  var addBtn=$("addPartBtn");
+  if(addBtn){
+    addBtn.disabled=state.parts.length>=MAXPARTS;
+    addBtn.textContent=state.parts.length>=MAXPARTS?"파트는 최대 "+MAXPARTS+"개예요":"＋ 파트 추가 (지금 "+state.parts.length+"개, 최대 "+MAXPARTS+"개)";
+  }
+  updatePartIncludes();
+}
+function addPart(){
+  if(state.parts.length>=MAXPARTS){toast("파트는 최대 "+MAXPARTS+"개까지 만들 수 있어요");return}
+  state.parts.push({topic:"",point:""});
+  save();renderPartInputs();renderWorks();renderPoster();
+  toast(partLabel(state.parts.length-1)+"를 추가했어요. 주제를 적고 작품을 옮겨 보세요");
+  var inputs=document.querySelectorAll("#partInputs .part-input");
+  var last=inputs[inputs.length-1];
+  if(last){last.scrollIntoView({behavior:"smooth",block:"center"});var t=last.querySelector('[data-pf="topic"]');if(t)setTimeout(function(){t.focus()},350)}
+}
+function deletePart(idx){
+  if(state.parts.length<=MINPARTS){toast("파트는 최소 "+MINPARTS+"개 있어야 해요");return}
+  var moved=0;
+  state.works.forEach(function(w){
+    if(isEmblemWork(w))return;
+    if(w.part===idx){w.part=Math.max(0,idx-1);moved++}
+    else if(typeof w.part==="number"&&w.part>idx)w.part--;
+  });
+  state.parts.splice(idx,1);
+  save();renderPartInputs();renderWorks();renderPoster();
+  toast(partLabel(idx)+"를 삭제했어요"+(moved?(idx===0?" · 작품 "+moved+"개는 새 Part 1에 남아 있어요":" · 작품 "+moved+"개는 앞 파트로 옮겼어요"):""));
+}
 function renderThemes(){
+  applyThemeVars();
   var box=$("themes");box.innerHTML="";
   THEMES.forEach(function(t,i){
     var b=document.createElement("button");b.type="button";
-    b.className="theme-btn"+(i===state.themeIdx?" on":"");
-    b.textContent=t.name;
-    b.style.background="linear-gradient(120deg,"+t.c1+","+t.c2+")";
-    b.addEventListener("click",function(){state.themeIdx=i;save();renderThemes();renderPoster()});
+    var on=i===state.themeIdx;
+    b.className="theme-btn"+(on?" on":"");
+    b.setAttribute("aria-pressed",on?"true":"false");
+    b.title="대표색 "+t.name;
+    if(on){b.style.background=t.soft;b.style.color=t.accent}
+    b.innerHTML='<span class="chk" style="color:'+t.accent+'">✓</span>'+
+      '<span class="dot" style="background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),linear-gradient(140deg,'+t.c1+','+t.cm+' 55%,'+t.c2+')"></span>'+
+      '<span>'+t.name+"</span>";
+    b.addEventListener("click",function(){state.themeIdx=i;state.themeVer=2;save();renderThemes();renderPoster()});
     box.appendChild(b);
   });
 }
@@ -725,23 +1632,41 @@ function addPick(item){
   var target=null;
   for(var i=0;i<state.works.length;i++){if(isBlankWork(state.works[i])){target=state.works[i];break}}
   if(!target){
-    if(state.works.length>=MAXW){toast("작품 카드는 최대 8개예요. 먼저 카드를 지우거나 제목을 바꿔 주세요",3600);return}
+    if(stage1CardCount()>=7||state.works.length>=MAXW){toast("작품 카드는 7개까지예요. 먼저 카드를 지워 주세요",3600);return}
     target=blankWork();state.works.push(target);
   }
-  target.title=item.title;target.unit=item.unit;
+  target.title=item.title;target.unit=item.unit;target.part=isEmblemWork(target)?-1:defaultPartForTitle(item.title);
   save();renderWorks();renderPoster();
   toast("‘"+item.title+"’ 카드를 넣었어요");
+}
+/* 1단계 입력 상태 (2026-12-22): 링크나 사진 중 하나라도 넣으면 넣은 것으로 봄. 엠블럼은 카드 수에 넣지 않음 */
+function workDone(w){return !!(((w&&w.link)||"").trim()||(w&&w.img))}
+function stage1CardCount(){return state.works.filter(function(w){return !isEmblemWork(w)}).length}
+function findCardByTitle(title){
+  for(var i=0;i<state.works.length;i++){
+    if(!isEmblemWork(state.works[i])&&(state.works[i].title||"").trim()===title)return state.works[i];
+  }
+  return null;
+}
+function focusWorkLink(title){
+  var w=findCardByTitle(title);if(!w)return;
+  var idx=state.works.indexOf(w),row=null;
+  document.querySelectorAll("#works .work").forEach(function(r){if(Number(r.getAttribute("data-wi"))===idx)row=r});
+  if(!row)return;
+  row.scrollIntoView({behavior:"smooth",block:"center"});
+  var inp=row.querySelector('[data-f="link"]');
+  if(inp)setTimeout(function(){inp.focus()},320);
 }
 function renderPickRow(boxId,items){
   var box=$(boxId);if(!box)return;box.innerHTML="";
   items.forEach(function(item){
-    var added=state.works.some(function(w){return (w.title||"").trim()===item.title});
+    var w=findCardByTitle(item.title);
+    var done=!!(w&&workDone(w));
     var b=document.createElement("button");b.type="button";
-    b.className="pick-chip"+(added?" added":"");
-    b.textContent=(added?"✓ ":"＋ ")+item.title;
-    b.disabled=added;
-    b.title=added?"이미 들어 있는 작품이에요":"눌러서 카드 넣기";
-    b.addEventListener("click",function(){addPick(item)});
+    b.className="pick-chip "+(!w?"missing":done?"done":"todo");
+    b.textContent=(!w?"＋ ":done?"✓ ":"○ ")+item.title;
+    b.title=!w?"눌러서 지운 카드 다시 넣기":done?"링크나 사진을 넣었어요. 누르면 그 칸으로 가요":"아직 링크나 사진이 없어요. 누르면 그 칸으로 가요";
+    b.addEventListener("click",function(){if(w)focusWorkLink(item.title);else addPick(item)});
     box.appendChild(b);
   });
 }
@@ -749,16 +1674,26 @@ function renderPicks(){
   renderPickRow("pickRow1",PICK_ROWS[0]);
   renderPickRow("pickRow2",PICK_ROWS[1]);
   var el=$("pickCount");if(!el)return;
-  var n=ALL_WORKS.filter(function(item){
-    return state.works.some(function(w){return (w.title||"").trim()===item.title});
-  }).length;
-  var linked=state.works.filter(function(w){return (w.link||"").trim()&&!/캠페인송/.test(w.title||"")}).length;
-  var bgmOk=!!bgmLoaded;
-  if(n===8&&linked>=8&&bgmOk){
-    el.innerHTML="작품 <b>8개</b>와 캠페인송 배경음악 링크를 모두 넣었어요 ✓";
+  var done=0;
+  PICK_ROWS.forEach(function(row){row.forEach(function(item){
+    var w=findCardByTitle(item.title);if(w&&workDone(w))done++;
+  })});
+  if(done===7){
+    el.innerHTML="작품 카드 <b>7개</b>에 링크나 사진을 모두 넣었어요 ✓";
   }else{
-    el.innerHTML="현재 작품 <b>"+n+"/8개</b> · 링크 넣은 작품 <b>"+linked+"/8개</b> · 배경음악 <b>"+(bgmOk?"링크 넣음 ✓":"아직 링크를 넣지 않음")+"</b>. 작품 8개와 캠페인송 링크를 모두 넣어 보세요.";
+    el.innerHTML="링크나 사진을 넣은 카드 <b>"+done+"/7개</b> · 엠블럼과 캠페인송은 2단계에서 넣어요";
   }
+}
+/* 입력 중 행 배지와 칩만 갱신해 입력 칸 포커스를 잃지 않음 */
+function updateStage1State(){
+  document.querySelectorAll("#works .work").forEach(function(row){
+    var w=state.works[Number(row.getAttribute("data-wi"))];if(!w)return;
+    var done=workDone(w);
+    row.classList.toggle("done",done);
+    var st=row.querySelector(".w-state");
+    if(st)st.textContent=done?"✓ 넣음":"링크 없음";
+  });
+  renderPicks();
 }
 
 /* ---------- 캠페인송 배경음악: 필수, 작품 카드 목록에는 넣지 않음. 패들렛 링크 삽입 방식 ---------- */
@@ -796,9 +1731,9 @@ function bgmApplyLink(link,quiet){
 function bgmSetStatus(){
   var el=$("bgmStatus");if(!el)return;
   if(bgmLoaded&&state.bgmLink){
-    el.innerHTML=bgmIsDirectAudio(state.bgmLink)?"✓ 캠페인송 링크를 넣었어요 — <b>재생 버튼</b>을 눌러 들어 보세요.":"✓ 캠페인송 링크를 넣었어요 — 패들렛 게시글 링크는 <b>미리보기 버튼</b>을 눌러 직접 재생해 주세요. 미리보기가 안 보이면 ‘패들렛에서 열기’를 눌러 주세요.";
+    el.innerHTML=bgmIsDirectAudio(state.bgmLink)?"✓ 링크를 넣었어요 — <b>재생 버튼</b>으로 들어 보세요.":"✓ 링크를 넣었어요 — <b>미리보기 버튼</b>으로 재생해 주세요.";
   }else{
-    el.textContent="아직 캠페인송 링크를 넣지 않았어요. 패들렛 게시글 링크를 붙여넣어 주세요.";
+    el.textContent="아직 링크를 넣지 않았어요. 첨부파일 링크를 붙여넣어 주세요.";
   }
   var direct=bgmLoaded&&bgmIsDirectAudio(state.bgmLink);
   $("bgmPlayBtn").disabled=!direct;
@@ -862,18 +1797,18 @@ function showWorkImg(w,imgEl,statusEl,removeBtn){
     if(removeBtn)removeBtn.classList.remove("show");
   }
 }
-function applyLinkImage(w,imgEl,statusEl,removeBtn,announce){
+function applyLinkImage(w,imgEl,statusEl,removeBtn,announce,short){
   var link=(w.link||"").trim();
   if(isDirectImageLink(link)){
     if(w.imgAuto||!w.img){
       var changed=w.img!==link;
       w.img=link;w.imgAuto=true;
       showWorkImg(w,imgEl,statusEl,removeBtn);
-      setImgStatus(statusEl,"✓ 사진 주소에서 대표 이미지를 자동으로 가져왔어요.","ok");
+      setImgStatus(statusEl,short?"✓ 사진 가져옴":"✓ 사진 주소에서 대표 이미지를 자동으로 가져왔어요.","ok");
       if(changed){save();renderPoster();if(announce)toast("사진 주소에서 대표 이미지를 가져왔어요");}
       return true;
     }
-    setImgStatus(statusEl,"✓ 올린 사진이 대표 이미지로 들어가 있어요.","ok");
+    setImgStatus(statusEl,short?"✓ 올린 사진 있음":"✓ 올린 사진이 대표 이미지로 들어가 있어요.","ok");
     return false;
   }
   if(w.imgAuto){
@@ -882,11 +1817,11 @@ function applyLinkImage(w,imgEl,statusEl,removeBtn,announce){
     save();renderPoster();
   }
   if(link&&isPadletLink(link)&&!w.img){
-    setImgStatus(statusEl,"패들렛 게시글 링크만으로는 사진을 자동으로 가져올 수 없어요. 아래에서 사진 파일을 올려 주세요.","bad");
+    setImgStatus(statusEl,short?"게시글 링크예요. 사진을 올려 주세요":"게시글 링크만으로는 사진을 가져올 수 없어요. 사진 파일을 올려 주세요.","bad");
   }else if(w.img){
-    setImgStatus(statusEl,"✓ 대표 이미지가 들어가 있어요. 아래 오른쪽 포스터에서 확인해 보세요.","ok");
+    setImgStatus(statusEl,short?"✓ 이미지 있음":"✓ 이미지가 들어가 있어요. 미리보기에서 확인해 보세요.","ok");
   }else{
-    setImgStatus(statusEl,"아직 대표 이미지가 없어요. 사진 파일을 올리면 아래 오른쪽 포스터에 바로 보여요.","");
+    setImgStatus(statusEl,short?"":"아직 이미지가 없어요. 링크나 사진 파일을 넣어 주세요.","");
   }
   return false;
 }
@@ -903,10 +1838,10 @@ async function decodeImageFile(file){
     im.src=url;
   });
 }
-async function handleImageFile(w,file,imgEl,statusEl,removeBtn,inputEl){
+async function handleImageFile(w,file,imgEl,statusEl,removeBtn,inputEl,short){
   var name=(file&&file.name)||"";
   if(/\.(heic|heif|tiff?)$/i.test(name)||/image\/(heic|heif|tiff)/i.test(file.type||"")){
-    setImgStatus(statusEl,"이 사진 형식(HEIC 등)은 브라우저에서 바로 열 수 없어요. JPG나 PNG로 바꿔서 올려 주세요.","bad");
+    setImgStatus(statusEl,short?"HEIC는 안 돼요. JPG·PNG로 올려 주세요":"이 사진 형식(HEIC 등)은 브라우저에서 바로 열 수 없어요. JPG나 PNG로 바꿔서 올려 주세요.","bad");
     toast("HEIC 사진은 바로 열 수 없어요. JPG·PNG로 바꿔 올려 주세요",4200);
     if(inputEl)inputEl.value="";
     return;
@@ -916,7 +1851,7 @@ async function handleImageFile(w,file,imgEl,statusEl,removeBtn,inputEl){
   try{
     objectUrl=URL.createObjectURL(file);
     imgEl.src=objectUrl;imgEl.style.display="block";
-    setImgStatus(statusEl,"사진을 읽고 있어요…","");
+    setImgStatus(statusEl,short?"읽는 중…":"사진을 읽고 있어요…","");
   }catch(e){}
   try{
     var bmp=await decodeImageFile(file);
@@ -934,10 +1869,10 @@ async function handleImageFile(w,file,imgEl,statusEl,removeBtn,inputEl){
     showWorkImg(w,imgEl,statusEl,removeBtn);
     var saved=save();renderPoster();
     if(saved){
-      setImgStatus(statusEl,"✓ 대표 이미지를 넣었어요. 아래 오른쪽 포스터에서 확인해 보세요.","ok");
+      setImgStatus(statusEl,short?"✓ 사진 넣음":"✓ 대표 이미지를 넣었어요. 오른쪽 미리보기에서 확인해 보세요.","ok");
       toast("대표 이미지를 넣었어요");
     }else{
-      setImgStatus(statusEl,"✓ 미리보기는 됐지만 자동 저장이 안 됐어요. 이 화면을 닫기 전에 포스터를 저장해 주세요.","bad");
+      setImgStatus(statusEl,short?"저장이 안 됐어요. PDF를 저장해 주세요":"✓ 미리보기는 됐지만 자동 저장이 안 됐어요. 이 화면을 닫기 전에 PDF를 저장해 주세요.","bad");
       toast("미리보기는 됐지만 자동 저장이 안 됐어요",4200);
     }
   }catch(e){
@@ -948,7 +1883,7 @@ async function handleImageFile(w,file,imgEl,statusEl,removeBtn,inputEl){
       if(removeBtn)removeBtn.classList.add("show");
       renderPoster();
     }
-    setImgStatus(statusEl,"사진을 읽지 못했어요. JPG·PNG 사진으로 다시 올려 주세요.","bad");
+    setImgStatus(statusEl,short?"못 읽었어요. JPG·PNG로 다시 올려 주세요":"사진을 읽지 못했어요. JPG·PNG 사진으로 다시 올려 주세요.","bad");
     toast("사진을 읽지 못했어요. JPG·PNG로 다시 올려 주세요",4200);
   }finally{
     if(inputEl)inputEl.value="";
@@ -957,54 +1892,65 @@ async function handleImageFile(w,file,imgEl,statusEl,removeBtn,inputEl){
 
 function renderWorks(){
   var box=$("works");box.innerHTML="";
-  state.works.forEach(function(w,i){
-    var d=document.createElement("div");d.className="work";
+  /* 엠블럼 입력은 2단계 표지 꾸미기에 있음: 1단계에는 작품 카드 링크만 표시 */
+  var display=state.works.map(function(w,i){return{w:w,i:i}}).filter(function(x){return !isEmblemWork(x.w)});
+  display.forEach(function(x,di){
+    var w=x.w,i=x.i;
+    var d=document.createElement("div");
+    d.className="work"+(workDone(w)?" done":"");d.setAttribute("data-wi",i);
     d.innerHTML=
-      '<div class="work-head"><b>작품 '+(i+1)+'</b><span class="ops">'+
-      '<button class="move" type="button" data-m="-1" title="왼쪽으로 이동" aria-label="왼쪽으로 이동"'+(i===0?" disabled":"")+'>←</button>'+
-      '<button class="move" type="button" data-m="1" title="오른쪽으로 이동" aria-label="오른쪽으로 이동"'+(i===state.works.length-1?" disabled":"")+'>→</button>'+
-      (state.works.length>1?'<button class="del" type="button">삭제</button>':"")+'</span></div>'+
-      '<label>작품 제목</label><input type="text" data-f="title" placeholder="예: 나만의 엠블럼 디자인">'+
-      '<label>단원 / 활동 이름</label><input type="text" data-f="unit" placeholder="예: 1.6 나를 보여주는 이미지">'+
-      '<label>패들렛 작품·첨부파일 링크</label><input type="url" data-f="link" placeholder="첨부파일 링크를 붙여넣으면 그림을 바로 가져와요">'+
-      '<label>대표 이미지 (선택)</label>'+
-      '<p class="img-help">패들렛 첨부파일 링크를 넣으면 그림 파일을 바로 가져와요. 게시글 링크만으로는 사진을 자동으로 가져올 수 없어요.</p>'+
-      '<div class="img-row"><img alt="대표 이미지 미리보기"><div class="img-side"><label class="file"><input type="file" accept="image/*,.heic,.heif"></label>'+
-      '<div class="img-status" aria-live="polite"></div><button class="img-remove" type="button">사진 지우기</button></div></div>';
+      '<div class="w-badge"><b>작품 '+(di+1)+'</b><span class="w-state">'+(workDone(w)?"✓ 넣음":"링크 없음")+'</span></div>'+
+      '<label class="w-field w-title"><span>작품 제목</span><input type="text" data-f="title" placeholder="작품 제목 적기" aria-label="작품 제목"></label>'+
+      '<label class="w-field w-unit"><span>단원 / 활동 이름</span><input type="text" data-f="unit" placeholder="예: 1.1 지능 정보 기술과 우리" aria-label="단원 / 활동 이름"></label>'+
+      '<label class="w-field w-link"><span>패들렛 작품·첨부파일 링크</span><input type="url" data-f="link" placeholder="링크 붙여넣기" aria-label="패들렛 작품·첨부파일 링크"></label>'+
+      '<div class="w-img"><span class="w-img-label">대표 이미지 (선택)</span>'+
+      '<div class="img-row"><span class="thumb-box"><span class="img-ph">사진 없음</span><img alt="대표 이미지 미리보기"></span><div class="img-side"><label class="file"><input type="file" accept="image/*,.heic,.heif" aria-label="대표 이미지 사진 파일 올리기"><span class="file-btn">사진 올리기</span></label>'+
+      '<div class="img-status" aria-live="polite"></div><button class="img-remove" type="button">사진 지우기</button></div></div></div>'+
+      '<span class="ops">'+
+      '<button class="move" type="button" data-m="-1" title="위로 이동" aria-label="위로 이동"'+(di===0?" disabled":"")+'>↑</button>'+
+      '<button class="move" type="button" data-m="1" title="아래로 이동" aria-label="아래로 이동"'+(di===display.length-1?" disabled":"")+'>↓</button>'+
+      (display.length>1?'<button class="del" type="button">삭제</button>':"")+'</span>';
     var img=d.querySelector(".img-row img");
     var imgStatus=d.querySelector(".img-status");
     var imgRemove=d.querySelector(".img-remove");
     ["title","unit","link"].forEach(function(f){
       var inp=d.querySelector('[data-f="'+f+'"]');inp.value=w[f]||"";
       inp.addEventListener("input",function(){
-        w[f]=inp.value;save();renderPoster();if(f==="title")renderPicks();
-        if(f==="link")applyLinkImage(w,img,imgStatus,imgRemove,false);
+        w[f]=inp.value;save();renderPoster();if(f==="title"){renderPicks();var ct=null;document.querySelectorAll('.classify-row').forEach(function(r){if(Number(r.getAttribute('data-wi'))===i)ct=r.querySelector('.classify-name')});if(ct)ct.textContent=w.title||"작품"}
+        if(f==="link"){applyLinkImage(w,img,imgStatus,imgRemove,false,true);updateStage1State()}
       });
-      if(f==="link")inp.addEventListener("change",function(){applyLinkImage(w,img,imgStatus,imgRemove,true)});
+      if(f==="link")inp.addEventListener("change",function(){applyLinkImage(w,img,imgStatus,imgRemove,true,true);updateStage1State()});
     });
     showWorkImg(w,img,imgStatus,imgRemove);
-    applyLinkImage(w,img,imgStatus,imgRemove,false);
+    applyLinkImage(w,img,imgStatus,imgRemove,false,true);
     img.addEventListener("error",function(){
       if(w.img&&w.imgAuto){
-        setImgStatus(imgStatus,"사진 주소를 불러오지 못했어요. 사진 파일을 직접 올려 주세요.","bad");
+        setImgStatus(imgStatus,"사진을 못 불러왔어요. 파일을 올려 주세요.","bad");
       }
     });
     imgRemove.addEventListener("click",function(){
       w.img="";w.imgAuto=false;
       showWorkImg(w,img,imgStatus,imgRemove);
       save();renderPoster();
-      applyLinkImage(w,img,imgStatus,imgRemove,false);
+      applyLinkImage(w,img,imgStatus,imgRemove,false,true);
+      updateStage1State();
       toast("대표 이미지를 지웠어요");
     });
     d.querySelector('input[type=file]').addEventListener("change",function(ev){
       var file=ev.target.files&&ev.target.files[0];
       if(!file){ev.target.value="";return}
-      handleImageFile(w,file,img,imgStatus,imgRemove,ev.target);
+      handleImageFile(w,file,img,imgStatus,imgRemove,ev.target,true).then(updateStage1State);
+    });
+    var titleInp=d.querySelector('[data-f="title"]');
+    titleInp.addEventListener("change",function(){
+      w.part=isEmblemWork(w)?-1:(typeof w.part==="number"&&w.part>=0?w.part:defaultPartForTitle(w.title));
+      save();renderWorks();renderPoster();
     });
     d.querySelectorAll(".move").forEach(function(b){
       b.addEventListener("click",function(){
-        var j=i+Number(b.getAttribute("data-m"));
-        if(j<0||j>=state.works.length)return;
+        var dj=di+Number(b.getAttribute("data-m"));
+        if(dj<0||dj>=display.length)return;
+        var j=display[dj].i;
         var tmp=state.works[i];state.works[i]=state.works[j];state.works[j]=tmp;
         save();renderWorks();renderPoster();
       });
@@ -1015,14 +1961,64 @@ function renderWorks(){
     });
     box.appendChild(d);
   });
-  $("addWork").disabled=state.works.length>=MAXW;
-  $("addWork").textContent=state.works.length>=MAXW?"작품 카드는 최대 8개예요":"＋ 작품 카드 추가 (최대 8개)";
+  renderClassify();
+  var full=stage1CardCount()>=7||state.works.length>=MAXW;
+  $("addWork").disabled=full;
+  $("addWork").textContent=full?"작품 카드 7개가 모두 있어요":"＋ 빈 작품 카드 추가 (7개까지)";
   renderPicks();
 }
+/* 3단계 목차 만들기: 작품 분류 행 (링크 수집과 분류를 분리, 2026-12-22 교재 순서) */
+function renderClassify(){
+  var box=$("classifyRows");if(!box)return;box.innerHTML="";
+  state.works.map(function(w,i){return{w:w,i:i}}).filter(function(x){return !isEmblemWork(x.w)}).forEach(function(x){
+    var w=x.w,row=document.createElement("div");
+    row.className="classify-row";row.setAttribute("data-wi",x.i);
+    row.innerHTML='<span class="classify-name">'+esc(w.title||"작품")+'</span>'+
+      '<select class="part-select" aria-label="넣을 Part 고르기">'+
+      state.parts.map(function(pt,pi){return '<option value="'+pi+'"'+(w.part===pi?" selected":"")+' title="'+esc(partLabel(pi)+(pt.topic?' — '+pt.topic:''))+'">'+esc(partSelectLabel(pi,pt))+'</option>'}).join("")+
+      '</select>';
+    row.querySelector(".part-select").addEventListener("change",function(ev){
+      w.part=Number(ev.target.value);save();renderPoster();
+      toast("‘"+(w.title||"작품")+"’을(를) "+partLabel(w.part)+"로 옮겼어요");
+    });
+    box.appendChild(row);
+  });
+}
+
 $("addWork").addEventListener("click",function(){
-  if(state.works.length>=MAXW)return;
+  if(stage1CardCount()>=7||state.works.length>=MAXW){toast("작품 카드는 7개까지예요. 먼저 카드를 지워 주세요");return}
   state.works.push(blankWork());save();renderWorks();renderPoster();
 });
+
+/* ---------- 2단계 표지 꾸미기: 엠블럼 입력 ---------- */
+function initEmblemInput(){
+  var w=emblemWork();
+  var inp=$("emblemLink"),img=$("emblemImg"),status=$("emblemImgStatus"),removeBtn=$("emblemImgRemove");
+  if(!w||!inp)return;
+  inp.value=w.link||"";
+  inp.addEventListener("input",function(){
+    w.link=inp.value;save();renderPoster();
+    applyLinkImage(w,img,status,removeBtn,false);
+  });
+  inp.addEventListener("change",function(){applyLinkImage(w,img,status,removeBtn,true)});
+  showWorkImg(w,img,status,removeBtn);
+  applyLinkImage(w,img,status,removeBtn,false);
+  img.addEventListener("error",function(){
+    if(w.img&&w.imgAuto)setImgStatus(status,"사진 주소를 불러오지 못했어요. 사진 파일을 직접 올려 주세요.","bad");
+  });
+  removeBtn.addEventListener("click",function(){
+    w.img="";w.imgAuto=false;
+    showWorkImg(w,img,status,removeBtn);
+    save();renderPoster();
+    applyLinkImage(w,img,status,removeBtn,false);
+    toast("엠블럼 사진을 지웠어요");
+  });
+  $("emblemFile").addEventListener("change",function(ev){
+    var file=ev.target.files&&ev.target.files[0];
+    if(!file){ev.target.value="";return}
+    handleImageFile(w,file,img,status,removeBtn,ev.target);
+  });
+}
 
 /* ---------- QR 코드 만들기 (오프라인 내장, 오류 정정 L, 바이트 모드) ----------
    긴 패들렛 링크는 오류 정정을 낮춰 칸 수를 줄여야 작게 보여도 읽힘 (2026-12-19) */
@@ -1249,47 +2245,110 @@ function drawQr(ctx,link,x,y,size){
 
 /* ---------- 포스터 미리보기 ---------- */
 function filledWorks(){return state.works.filter(function(w){return (w.title||w.unit||w.link||w.img)&&!/캠페인송/.test(w.title||"")})}
+function workPartIndex(w){
+  if(isEmblemWork(w))return -1;
+  if(typeof w.part==="number"&&w.part>=0&&w.part<state.parts.length)return w.part;
+  return Math.min(defaultPartForTitle(w.title),state.parts.length-1);
+}
+function cardWorks(){return filledWorks().filter(function(w){return !isEmblemWork(w)})}
+function worksInPart(i){
+  /* state.works 순서를 그대로 써서 ←→ 순서 바꾸기가 파트 안에서도 반영됨 */
+  return cardWorks().filter(function(w){return workPartIndex(w)===i});
+}
+function titlesInPart(i){
+  var ts=worksInPart(i).map(function(w){return (w.title||"작품").trim()});
+  return ts;
+}
+function emblemWork(){
+  for(var i=0;i<state.works.length;i++)if(isEmblemWork(state.works[i]))return state.works[i];
+  return null;
+}
+function updatePartIncludes(){
+  state.parts.forEach(function(pt,i){
+    var el=$("partIncludes"+i);if(!el)return;
+    var ts=titlesInPart(i);
+    el.textContent=ts.length+"개";
+  });
+}
+function cardHtml(w){
+  var link=(w.link||"").trim();
+  var img=w.img?'<img src="'+esc(w.img)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'💎\'">':"💎";
+  var thumb=link?'<a class="thumb" href="'+esc(link)+'" target="_blank" rel="noopener" aria-label="작품 보러 가기">'+img+"</a>":'<div class="thumb">'+img+"</div>";
+  var btn=link
+    ?'<a class="go" href="'+esc(link)+'" target="_blank" rel="noopener">작품 보러 가기 →</a>'
+    :'<a class="go off">작품 보러 가기 →</a><span class="go-note">링크를 넣으면 열려요</span>';
+  return '<div class="p-card">'+thumb+'<div class="body">'+
+    (w.unit?'<div class="unit">'+esc(w.unit)+"</div>":"")+
+    "<h3>"+esc(w.title||"작품 제목")+"</h3>"+
+    '<div class="p-card-foot">'+btn+"</div></div></div>";
+}
+function partHtml(i){
+  var pt=state.parts[i]||{};
+  var cards=worksInPart(i).map(cardHtml).join("");
+  if(!cards)cards='<div class="empty">아직 작품 카드가 없어요.</div>';
+  return '<section class="pf-part"><div class="pf-part-head"><span class="pf-part-badge">'+partLabel(i)+'</span>'+
+    "<h3>"+esc(pt.topic||partLabel(i))+"</h3></div>"+
+    (pt.point?'<div class="pf-point">포인트: '+esc(pt.point)+"</div>":"")+
+    '<div class="pf-includes">포함 내용: '+esc(titlesInPart(i).join(" · ")||"아직 작품이 없어요")+"</div>"+
+    '<div class="pf-cards">'+cards+"</div></section>";
+}
+function pageGroups(){
+  var groups=[{type:"cover",label:"표지"}];
+  for(var i=0;i<state.parts.length;i+=2){
+    var idxs=[i];if(i+1<state.parts.length)idxs.push(i+1);
+    groups.push({type:"parts",parts:idxs,label:"Part "+idxs.map(function(i){return i+1}).join("·")});
+  }
+  groups.push({type:"reflect",label:"성찰"});
+  return groups;
+}
 function renderPoster(){
-  var t=THEMES[state.themeIdx]||THEMES[0];
+  if(bookFlipping&&bookFlipCleanup){var finishFlip=bookFlipCleanup;bookFlipCleanup=null;bookPendingPage=null;finishFlip()}
+  var t=curTheme();
+  applyThemeVars();
   var p=$("poster");
-  p.style.background="linear-gradient(155deg,"+t.c1+","+t.c2+")";
+  p.style.background="none";
   p.style.setProperty("--accent",t.accent);
+  var bg=themeBg(t);
   var chips=state.kw.filter(Boolean).map(function(k){return '<span class="chip"># '+esc(k)+"</span>"}).join("");
   if(state.dream)chips+='<span class="chip">🎯 '+esc(state.dream)+"</span>";
   var who=[state.sid,state.sname].filter(Boolean).join(" ");
-  var works=filledWorks();
-  var cards=works.length?works.map(function(w){
-    var thumb=w.img?'<div class="thumb"><img src="'+esc(w.img)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'💎\'"></div>':'<div class="thumb">💎</div>';
-    var link=(w.link||"").trim();
-    var btn=link
-      ?'<a class="go" href="'+esc(link)+'" target="_blank" rel="noopener">작품 보러 가기 →</a>'
-      :'<a class="go off">작품 보러 가기 →</a>';
-    var qr=link?'<div class="p-qr"><canvas width="624" height="624" data-qr="'+esc(link)+'" aria-label="작품 링크 QR 코드"></canvas><span>QR 찍어 보기</span></div>'
-      :'<div class="p-qr"><div class="p-qr-empty-box">링크를 넣으면 QR이 생겨요</div><span>QR 찍어 보기</span></div>';
-    return '<div class="p-card">'+thumb+'<div class="body">'+
-      (w.unit?'<div class="unit">'+esc(w.unit)+"</div>":"")+
-      "<h3>"+esc(w.title||"작품 제목")+"</h3>"+
-      '<div class="p-card-foot">'+btn+qr+"</div></div></div>";
-  }).join(""):'<div class="empty">아직 작품 카드가 없어요.<br>위 목록에서 내가 만든 작품을 모아 보세요 💎</div>';
-  var bgmLink=(state.bgmLink||"").trim();
-  var bgm='<div class="p-bgm"><div class="p-bgm-text"><div class="p-bgm-title">🎵 AI 캠페인송 배경음악</div>'+
-    '<div class="p-bgm-sub">'+(bgmLink?"QR 찍어 듣기":"캠페인송 링크를 넣으면 QR이 생겨요")+"</div></div>"+
-    (bgmLink?'<div class="p-qr"><canvas width="624" height="624" data-qr="'+esc(bgmLink)+'" aria-label="캠페인송 링크 QR 코드"></canvas></div>'
-             :'<div class="p-bgm-empty">링크를 넣으면 QR이 생겨요</div>')+"</div>";
-  p.innerHTML=
-    '<div class="p-head"><div class="p-head-main"><div class="p-kicker">MY CAREER PORTFOLIO</div>'+
-    "<h2>"+esc(state.theme||"나의 진로 포트폴리오")+"</h2>"+
-    (chips?'<div class="p-meta">'+chips+"</div>":"")+
-    (who?'<div class="p-who"><b>'+esc(who)+"</b>의 보물 상자</div>":"")+
-    '</div>'+bgm+'</div>'+
-    '<div class="p-cards">'+cards+"</div>"+
-    ((state.intro||state.direction||state.plan)
-      ?'<div class="p-reflect"><h3>🧭 한 줄 소개와 나의 진로 방향</h3>'+
-       (state.intro?'<p><b>한 줄 소개</b> '+esc(state.intro)+"</p>":"")+
-       (state.direction?'<p><b>진로 방향</b> '+esc(state.direction)+"</p>":"")+
-       (state.plan?'<p><b>앞으로의 계획</b> '+esc(state.plan)+"</p>":"")+"</div>"
-      :"")+
-    '<div class="p-foot"><span>미래사회와 진로설계 · Ⅱ-07 나의 진로 포트폴리오</span><span>꿈의 데이터베이스, 완료!</span></div>';
+  var emb=emblemWork();
+  var emblem=(emb&&emb.img)
+    ?'<div class="pf-emblem"><img src="'+esc(emb.img)+'" alt="나만의 엠블럼" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'엠블럼 작품 이미지를 넣으면 표지에 보여요\'"></div>'
+    :'<div class="pf-emblem">엠블럼 작품 이미지를<br>넣으면 표지에 보여요</div>';
+  var toc=state.parts.map(function(pt,i){
+    return '<div class="pf-toc-row"><b>'+partLabel(i)+'</b><span>'+esc(pt.topic||partLabel(i))+
+      "<br>"+esc(titlesInPart(i).join(" · ")||"아직 작품이 없어요")+"</span></div>";
+  }).join("");
+  var head='<div class="pf-page-head"><span>'+esc(state.theme||"나의 진로 포트폴리오")+"</span><span>"+esc(who)+"</span></div>";
+  var groups=pageGroups(),totalPages=groups.length;
+  if(bookPage>=totalPages)bookPage=totalPages-1;
+  if(bookPage<0)bookPage=0;
+  bookDisplayedPage=bookPage;
+  var foot=function(n){return '<div class="pf-foot">미래사회와 진로설계 · Ⅱ-07 나의 진로 포트폴리오</div><div class="pf-pagenum">'+n+" / "+totalPages+"</div>"};
+  var reflect='<div class="p-reflect"><h3>🧭 나의 성찰</h3>'+
+     (state.intro?'<p><b>한 줄 소개</b> '+esc(state.intro)+"</p>":"")+
+     (state.direction?'<p><b>진로 방향</b> '+esc(state.direction)+"</p>":"")+
+     (state.plan?'<p><b>앞으로의 계획</b> '+esc(state.plan)+"</p>":"")+
+     ((!state.intro&&!state.direction&&!state.plan)?'<p>2단계에서 한 줄 소개·진로 방향·앞으로의 계획을 적으면 성찰 장에 보여요.</p>':"")+"</div>";
+  var pagesHtml=groups.map(function(g,gi){
+    var cls="pf-page"+(g.type==="parts"&&g.parts.length===2?" pf-page2":"")+(g.type==="reflect"?" pf-reflect-page":"")+(bookPage===gi?" active":"");
+    if(g.type==="cover"){
+      return '<div class="'+cls+'" style="'+bg+'"><div class="pf-kicker">MY CAREER PORTFOLIO</div>'+
+      '<h2 class="pf-cover-title">'+esc(state.theme||"나의 진로 포트폴리오")+"</h2>"+
+      '<div class="pf-slogan">'+esc(state.slogan||state.intro||"나를 대표하는 한 문장을 적어 보세요")+"</div>"+
+      emblem+'<div class="pf-emblem-cap"><span>나만의 엠블럼</span>'+
+      ((state.bgmLink||"").trim()?'<a class="pf-bgm-tab" href="'+esc(state.bgmLink.trim())+'" target="_blank" rel="noopener" aria-label="배경음악 듣기 — 캠페인송 열기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.2c0-.4.26-.76.64-.9l10-3.33A1 1 0 0 1 19 1.92v12.75a3 3 0 1 1-2-2.83V5.02L9 7.69v10.81z"/></svg>배경음악 듣기</a>':"")+"</div>"+
+      (chips?'<div class="p-meta">'+chips+"</div>":"")+
+      (who?'<div class="pf-who"><b>'+esc(who)+"</b>의 보물 상자</div>":"")+
+      '<div class="pf-toc"><h3>목차</h3>'+toc+"</div>"+foot(gi+1)+"</div>";
+    }
+    if(g.type==="reflect"){
+      return '<div class="'+cls+'" style="'+bg+'">'+head+reflect+foot(gi+1)+"</div>";
+    }
+    return '<div class="'+cls+'" style="'+bg+'">'+head+g.parts.map(partHtml).join("")+foot(gi+1)+"</div>";
+  }).join("");
+  p.innerHTML=pagesHtml;
   Array.prototype.forEach.call(p.querySelectorAll("canvas[data-qr]"),function(cv){
     drawQr(cv.getContext("2d"),cv.getAttribute("data-qr"),0,0,cv.width);
     cv.title="눌러서 QR 크게 보기";
@@ -1300,21 +2359,144 @@ function renderPoster(){
       openModal("qr-modal");
     });
   });
+  updatePartIncludes();
+  renderPartStatus();
+  updateBookNav();
 }
-
+function updateBookNav(){
+  var groups=pageGroups(),total=groups.length;
+  if(bookPage>=total)bookPage=total-1;
+  if(bookPage<0)bookPage=0;
+  if(bookDisplayedPage>=total)bookDisplayedPage=total-1;
+  if(bookDisplayedPage<0)bookDisplayedPage=0;
+  var pos=$("bookPos"),dots=$("bookDots"),prev=$("bookPrev"),next=$("bookNext");
+  /* 쪽 표시(쪽수·제목·점)는 실제로 보이는 쪽 기준. 전환 중에는 이전 쪽 표시를 유지하고,
+     전환이 끝나는 순간 새 쪽으로 바꿔 화면과 어긋나지 않게 함 (2026-12-22) */
+  if(pos)pos.textContent=(bookDisplayedPage+1)+" / "+total+"쪽 · "+groups[bookDisplayedPage].label;
+  if(dots)dots.textContent=groups.map(function(g,i){return i===bookDisplayedPage?"●":"○"}).join(" ");
+  /* 이전/다음 버튼은 목표 쪽(bookPage) 기준으로 켜고 끔. 빠른 연속 클릭은 큐에 쌓여 순서대로 넘어감 */
+  if(prev)prev.disabled=bookPage<=0;
+  if(next)next.disabled=bookPage>=total-1;
+}
+function showBookPage(n){
+  var total=pageGroups().length;
+  n=Math.max(0,Math.min(total-1,n));
+  if(bookFlipping){
+    /* 전환 중 클릭은 버리지 않고 마지막 목표만 큐에 남김. 쪽이 건너뛰거나 깨지지 않음 */
+    bookPendingPage=n;
+    bookPage=n;
+    updateBookNav();
+    return;
+  }
+  if(n===bookDisplayedPage){bookPage=n;updateBookNav();return}
+  var poster=$("poster");
+  var pages=poster.querySelectorAll(".pf-page");
+  var oldPage=pages[bookDisplayedPage],newPage=pages[n];
+  var forward=n>bookDisplayedPage;
+  var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  bookPage=n;
+  if(!oldPage||!newPage||reduceMotion||!oldPage.animate){
+    Array.prototype.forEach.call(pages,function(pg,i){
+      pg.classList.toggle("active",i===n);
+      pg.classList.remove("flip-next","flip-prev");
+    });
+    poster.style.minHeight="";
+    bookDisplayedPage=n;
+    updateBookNav();
+    return;
+  }
+  bookFlipping=true;
+  var oldHeight=oldPage.offsetHeight,newHeight=newPage.offsetHeight;
+  /* 다음 쪽을 아래에 깔고, 넘어가는 쪽은 조각으로 나누지 않은 한 장 그대로
+     책등(왼쪽)을 축으로 휘어 넘어감. 이전 쪽으로 갈 때는 새 쪽이 책등에서 펼쳐지며 덮음.
+     넘어가는 쪽은 좁아질 때까지 불투명하게 유지해 아래 글자와 겹쳐 이중으로 읽히지 않게 함 */
+  Array.prototype.forEach.call(pages,function(pg,i){
+    pg.classList.toggle("active",i===n);
+    pg.classList.remove("flip-next","flip-prev");
+  });
+  poster.style.minHeight=Math.max(oldHeight,newHeight)+"px";
+  var sheet=document.createElement("div");
+  sheet.className="pf-flip-sheet"+(forward?"":" prev");
+  sheet.setAttribute("aria-hidden","true");
+  sheet.style.height=(forward?oldHeight:newHeight)+"px";
+  sheet.style.transformOrigin="0% 50%";
+  var clone=(forward?oldPage:newPage).cloneNode(true);
+  clone.classList.remove("active","flip-next","flip-prev");
+  clone.style.height=(forward?oldHeight:newHeight)+"px";
+  clone.setAttribute("aria-hidden","true");
+  Array.prototype.forEach.call(clone.querySelectorAll("[id]"),function(el){el.removeAttribute("id")});
+  var srcCanvas=(forward?oldPage:newPage).querySelectorAll("canvas"),dstCanvas=clone.querySelectorAll("canvas");
+  Array.prototype.forEach.call(dstCanvas,function(cv,ci){
+    if(srcCanvas[ci]){try{cv.getContext("2d").drawImage(srcCanvas[ci],0,0)}catch(e){}}
+  });
+  var shade=document.createElement("div");
+  shade.className="pf-flip-shade";
+  clone.appendChild(shade);
+  sheet.appendChild(clone);
+  poster.appendChild(sheet);
+  var DUR=720,anims=[];
+  var frames=forward?[
+    {transform:"translateX(0%) rotateY(0deg) skewY(0deg) scaleX(1)",opacity:1,filter:"brightness(1)",offset:0},
+    {transform:"translateX(-1%) rotateY(-24deg) skewY(-1deg) scaleX(.985)",opacity:1,filter:"brightness(.97)",offset:.32},
+    {transform:"translateX(-3%) rotateY(-52deg) skewY(-1.8deg) scaleX(.94)",opacity:1,filter:"brightness(.93)",offset:.62},
+    {transform:"translateX(-6%) rotateY(-74deg) skewY(-2.2deg) scaleX(.86)",opacity:.45,filter:"brightness(.95)",offset:.85},
+    {transform:"translateX(-9%) rotateY(-86deg) skewY(-2.4deg) scaleX(.78)",opacity:0,filter:"brightness(1)",offset:1}
+  ]:[
+    {transform:"translateX(-9%) rotateY(-86deg) skewY(-2.4deg) scaleX(.78)",opacity:0,filter:"brightness(.95)",offset:0},
+    {transform:"translateX(-6%) rotateY(-74deg) skewY(-2.2deg) scaleX(.86)",opacity:.55,filter:"brightness(.94)",offset:.15},
+    {transform:"translateX(-3%) rotateY(-52deg) skewY(-1.8deg) scaleX(.94)",opacity:1,filter:"brightness(.93)",offset:.38},
+    {transform:"translateX(-1%) rotateY(-24deg) skewY(-1deg) scaleX(.985)",opacity:1,filter:"brightness(.97)",offset:.68},
+    {transform:"translateX(0%) rotateY(0deg) skewY(0deg) scaleX(1)",opacity:1,filter:"brightness(1)",offset:1}
+  ];
+  anims.push(sheet.animate(frames,{duration:DUR,easing:"cubic-bezier(.4,.25,.3,1)",fill:"both"}));
+  anims.push(shade.animate([
+    {opacity:0,offset:0},{opacity:.85,offset:.45},{opacity:.5,offset:.75},{opacity:0,offset:1}
+  ],{duration:DUR,easing:"ease-in-out",fill:"both"}));
+  /* 쪽 표시는 넘어가는 쪽이 절반을 지나 새 쪽이 더 많이 보이는 순간 바꿈 */
+  bookFlipMidTimer=setTimeout(function(){bookDisplayedPage=n;updateBookNav()},Math.round(DUR*.55));
+  var done=false;
+  var cleanup=function(){
+    if(done)return;done=true;
+    if(bookFlipTimer){clearTimeout(bookFlipTimer);bookFlipTimer=null}
+    if(bookFlipMidTimer){clearTimeout(bookFlipMidTimer);bookFlipMidTimer=null}
+    anims.forEach(function(a){try{a.cancel()}catch(e){}});
+    if(sheet.parentNode)sheet.parentNode.removeChild(sheet);
+    poster.style.minHeight="";
+    if(bookFlipCleanup===cleanup)bookFlipCleanup=null;
+    bookFlipping=false;
+    bookDisplayedPage=n;
+    updateBookNav();
+    if(bookPendingPage!==null&&bookPendingPage!==bookDisplayedPage){
+      var pending=bookPendingPage;bookPendingPage=null;
+      showBookPage(pending);
+    }else{
+      bookPendingPage=null;
+      bookPage=bookDisplayedPage;
+      updateBookNav();
+    }
+  };
+  bookFlipCleanup=cleanup;
+  bookFlipTimer=setTimeout(cleanup,DUR+60);
+}
 /* ---------- 복사 ---------- */
 $("copyToday").addEventListener("click",function(){
   var lines=["[나의 진로 포트폴리오]"];
   var who=[state.sid,state.sname].filter(Boolean).join(" ");
   if(who)lines.push("학번·이름: "+who);
-  if(state.theme)lines.push("테마 제목: "+state.theme);
+  if(state.theme)lines.push("포트폴리오 제목: "+state.theme);
+  if(state.slogan)lines.push("표지 슬로건: "+state.slogan);
+  state.parts.forEach(function(pt,i){lines.push(partLabel(i)+" 주제: "+(pt.topic||"")+" / 포인트: "+(pt.point||""))});
   var kw=state.kw.filter(Boolean);
   if(kw.length)lines.push("핵심 키워드: "+kw.join(", "));
   if(state.dream)lines.push("꿈 직업/목표: "+state.dream);
   if(state.intro)lines.push("한 줄 소개: "+state.intro);
-  filledWorks().forEach(function(w,i){
-    lines.push("작품 "+(i+1)+": "+(w.title||"")+(w.unit?" ("+w.unit+")":""));
-    if((w.link||"").trim())lines.push("  산출물 주소: "+w.link.trim());
+  var emb0=emblemWork();
+  if(emb0)lines.push("표지 엠블럼: "+(emb0.title||"")+((emb0.link||"").trim()?" — "+emb0.link.trim():""));
+  state.parts.forEach(function(pt,i){
+    worksInPart(i).forEach(function(w){
+      lines.push(partLabel(i)+" 작품: "+(w.title||"")+(w.unit?" ("+w.unit+")":""));
+      if((w.link||"").trim())lines.push("  산출물 주소: "+w.link.trim());
+    });
   });
   if(state.bgmLink)lines.push("🎵 배경음악(필수): AI 캠페인송 — "+state.bgmLink);
   if(state.direction)lines.push("나의 진로 방향: "+state.direction);
@@ -1323,21 +2505,27 @@ $("copyToday").addEventListener("click",function(){
 });
 $("resumeBtn").addEventListener("click",function(){
   $("resumeBanner").classList.add("show");
-  window.scrollTo({top:0,behavior:"smooth"});
+  showStage(1);
   toast("교재를 보고 그대로 다시 적어주세요");
 });
 $("copyLinks").addEventListener("click",function(){
-  var works=filledWorks();
+  var works=cardWorks();
   if(!works.length){toast("작품 카드가 없어요. 먼저 작품을 모아 보세요");return}
   var who=[state.sid,state.sname].filter(Boolean).join(" ");
   var lines=["["+(state.theme||"나의 진로 포트폴리오")+"]"+(who?" "+who:"")];
   var kw=state.kw.filter(Boolean);
   if(kw.length)lines.push("핵심 키워드: "+kw.join(", "));
-  var noLink=0;
-  works.forEach(function(w,i){
-    lines.push((i+1)+". "+(w.title||"작품")+(w.unit?" ("+w.unit+")":""));
-    if((w.link||"").trim())lines.push("   "+w.link.trim());
-    else{noLink++;lines.push("   (산출물 주소 아직 없음)")}
+  if(state.slogan)lines.push("표지 슬로건: "+state.slogan);
+  state.parts.forEach(function(pt,i){lines.push(partLabel(i)+" 주제: "+(pt.topic||"")+" / 포인트: "+(pt.point||""))});
+  var noLink=0,num=0,emb1=emblemWork();
+  if(emb1)lines.push("표지 엠블럼: "+(emb1.title||"나만의 엠블럼 디자인")+((emb1.link||"").trim()?" — "+emb1.link.trim():""));
+  state.parts.forEach(function(pt,i){
+    worksInPart(i).forEach(function(w){
+      num++;
+      lines.push(num+". ["+partLabel(i)+"] "+(w.title||"작품")+(w.unit?" ("+w.unit+")":""));
+      if((w.link||"").trim())lines.push("   "+w.link.trim());
+      else{noLink++;lines.push("   (산출물 주소 아직 없음)")}
+    });
   });
   lines.push("🎵 배경음악(필수): AI 캠페인송"+(state.bgmLink?" — "+state.bgmLink:" — 아직 링크를 넣지 않음"));
   if(state.direction)lines.push("🧭 나의 진로 방향: "+state.direction);
@@ -1346,9 +2534,8 @@ $("copyLinks").addEventListener("click",function(){
     ?"✅ 복사됐어요! 구글 폼 기록 칸에 붙여넣고, 산출물 주소가 비어 있는 작품 "+noLink+"개도 확인해 주세요"
     :"✅ 복사됐어요! 구글 폼 기록 칸에 붙여넣으세요");
 });
-$("printBtn").addEventListener("click",function(){window.print()});
 
-/* ---------- PNG 저장 (canvas로 직접 그리기) ---------- */
+/* ---------- PDF 저장용 canvas 도우미 ---------- */
 function wrapText(ctx,text,maxW){
   var tokens=String(text||"").split(/(\s+)/),lines=[],line="";
   tokens.forEach(function(tok){
@@ -1371,187 +2558,387 @@ function roundRect(ctx,x,y,w,h,r){
   ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
 }
-$("savePng").addEventListener("click",function(){
-  /* 학번·이름이 비어 있으면 파일 이름에 학번·이름이 빠지므로, 먼저 입력하게 안내하고 저장을 멈춤 (2026-12-19, 시간표와 같은 방식) */
+/* ---------- PDF 저장 (오프라인 내장, 표지 / Part 페이지 / 마지막 장) ----------
+   각 쪽을 canvas로 그려 JPEG로 넣고, 작품 카드·QR 자리에는 링크를 걸어
+   PDF에서도 눌러 열 수 있게 함 (2026-12-21) */
+function pdfEscapeUri(u){
+  try{u=encodeURI(String(u||"").trim())}catch(e){u=String(u||"").trim()}
+  return u.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+}
+function buildPdf(pages){
+  /* pages: [{jpeg:Uint8Array, w, h, links:[{x,y,w,h,url}]}] — A4 세로 */
+  var PW=595.28,PH=841.89;
+  var objects=[]; /* {parts:[string|Uint8Array]} index+1 = 객체 번호 */
+  function addObj(parts){objects.push(parts);return objects.length}
+  var catalogId=addObj([""]),pagesId=addObj([""]);
+  var pageIds=[];
+  pages.forEach(function(pg){
+    var imgId=addObj(["<< /Type /XObject /Subtype /Image /Width "+pg.w+" /Height "+pg.h+
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+pg.jpeg.length+" >>\nstream\n",
+      pg.jpeg,"\nendstream"]);
+    var content="q "+PW+" 0 0 "+PH+" 0 0 cm /Im0 Do Q";
+    var contentId=addObj(["<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream"]);
+    var annotIds=(pg.links||[]).filter(function(l){return l.url}).map(function(l){
+      var x1=(l.x/pg.w*PW).toFixed(2),x2=((l.x+l.w)/pg.w*PW).toFixed(2);
+      var y1=(PH-(l.y+l.h)/pg.h*PH).toFixed(2),y2=(PH-l.y/pg.h*PH).toFixed(2);
+      return addObj(["<< /Type /Annot /Subtype /Link /Rect ["+x1+" "+y1+" "+x2+" "+y2+
+        "] /Border [0 0 0] /A << /Type /Action /S /URI /URI ("+pdfEscapeUri(l.url)+") >> >>"]);
+    });
+    var pageId=addObj(["<< /Type /Page /Parent "+pagesId+" 0 R /MediaBox [0 0 "+PW+" "+PH+
+      "] /Resources << /XObject << /Im0 "+imgId+" 0 R >> >> /Contents "+contentId+" 0 R"+
+      (annotIds.length?" /Annots ["+annotIds.map(function(id){return id+" 0 R"}).join(" ")+"]":"")+" >>"]);
+    pageIds.push(pageId);
+  });
+  objects[catalogId-1]=["<< /Type /Catalog /Pages "+pagesId+" 0 R >>"];
+  objects[pagesId-1]=["<< /Type /Pages /Kids ["+pageIds.map(function(id){return id+" 0 R"}).join(" ")+
+    "] /Count "+pageIds.length+" >>"];
+  var enc=new TextEncoder(),chunks=[],len=0,offsets=[];
+  function push(part){
+    var b=(typeof part==="string")?enc.encode(part):part;
+    chunks.push(b);len+=b.length;
+  }
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  objects.forEach(function(parts,i){
+    offsets[i]=len;
+    push((i+1)+" 0 obj\n");
+    parts.forEach(push);
+    push("\nendobj\n");
+  });
+  var xrefAt=len;
+  push("xref\n0 "+(objects.length+1)+"\n0000000000 65535 f \n");
+  offsets.forEach(function(off){
+    push(("0000000000"+off).slice(-10)+" 00000 n \n");
+  });
+  push("trailer\n<< /Size "+(objects.length+1)+" /Root "+catalogId+" 0 R >>\nstartxref\n"+xrefAt+"\n%%EOF");
+  return new Blob(chunks,{type:"application/pdf"});
+}
+function dataUrlToBytes(u){
+  var b64=u.split(",")[1]||"",bin=atob(b64),out=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+  return out;
+}
+$("savePng").addEventListener("click",async function(){
   var sid=(state.sid||"").trim(),sname=(state.sname||"").trim();
   if(!sid||!sname){
-    toast("학번과 이름을 먼저 입력해 주세요. 그래야 파일 이름이 학번_이름_포트폴리오로 저장돼요.",4200);
+    toast("학번과 이름을 먼저 입력해 주세요. 그래야 파일 이름이 학번_이름_포트폴리오.pdf로 저장돼요.",4200);
     var emptyEl=!sid?$("sid"):$("sname");
-    emptyEl.scrollIntoView({behavior:"smooth",block:"center"});
-    setTimeout(function(){emptyEl.focus()},350);
+    showStage(2);
+    setTimeout(function(){emptyEl.focus()},80);
     return;
   }
   var safe=function(v){return (v||"").trim().replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g,"")};
-  var fname=safe(sid)+"_"+safe(sname)+"_포트폴리오.png";
-  var t=THEMES[state.themeIdx]||THEMES[0];
-  var works=filledWorks();
-  /* 가로 포스터로 저장: 전체를 한눈에 볼 수 있게 2400×1580, 실제 파일은 2배 해상도(4800×3160)로 그려 QR 칸 경계가 또렷하게 */
-  var W=2400,H=1580,SCALE=2,cv=document.createElement("canvas");cv.width=W*SCALE;cv.height=H*SCALE;
-  var ctx=cv.getContext("2d");ctx.scale(SCALE,SCALE);ctx.imageSmoothingEnabled=false;
-  var grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,t.c1);grad.addColorStop(1,t.c2);
-  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#fff";ctx.textBaseline="top";
-  var pad=72;
-  ctx.font="700 28px 'Gowun Dodum','Malgun Gothic',sans-serif";
-  ctx.fillText("M Y   C A R E E R   P O R T F O L I O",pad,50);
-  ctx.font="64px 'Jua','Gowun Dodum',sans-serif";
-  var titleY=88;
-  wrapText(ctx,state.theme||"나의 진로 포트폴리오",1540).slice(0,2).forEach(function(l){ctx.fillText(l,pad,titleY);titleY+=74});
-  var chips=state.kw.filter(Boolean).map(function(k){return"# "+k});
-  if(state.dream)chips.push("🎯 "+state.dream);
-  ctx.font="700 36px 'Gowun Dodum','Malgun Gothic',sans-serif";
-  var cx=pad,metaY=Math.max(238,titleY+6);
-  chips.forEach(function(c){
-    var w=ctx.measureText(c).width+52;
-    if(cx+w>1640)return;
-    ctx.fillStyle="rgba(255,255,255,.22)";roundRect(ctx,cx,metaY,w,58,29);ctx.fill();
-    ctx.strokeStyle="rgba(255,255,255,.5)";ctx.stroke();
-    ctx.fillStyle="#fff";ctx.fillText(c,cx+26,metaY+11);cx+=w+14;
-  });
-  var who=[state.sid,state.sname].filter(Boolean).join(" ");
-  if(who){
-    var whoText=who+"의 보물 상자";
-    var whoSize=38;
-    ctx.font="700 "+whoSize+"px 'Gowun Dodum','Malgun Gothic',sans-serif";
-    while(whoSize>30&&cx+8+ctx.measureText(whoText).width>1640){whoSize-=2;ctx.font="700 "+whoSize+"px 'Gowun Dodum','Malgun Gothic',sans-serif"}
-    if(cx+8+ctx.measureText(whoText).width<=1640)ctx.fillText(whoText,cx+8,metaY+10);
-    else{ctx.font="700 38px 'Gowun Dodum','Malgun Gothic',sans-serif";ctx.fillText(whoText,pad,metaY+66)}
+  var fname=safe(sid)+"_"+safe(sname)+"_포트폴리오.pdf";
+  var t=curTheme();
+  if(document.fonts&&document.fonts.ready){try{await document.fonts.ready}catch(e){}}
+  /* 작품 대표 이미지 미리 불러오기 */
+  var works=filledWorks(),imgMap={};
+  await Promise.all(works.map(function(w){
+    return new Promise(function(resolve){
+      if(!w.img){resolve();return}
+      var im=new Image();
+      if(/^https?:\/\//i.test(w.img))im.crossOrigin="anonymous";
+      im.referrerPolicy="no-referrer";
+      im.onload=function(){imgMap[w.title]=im;resolve()};
+      im.onerror=function(){resolve()};
+      im.src=w.img;
+    });
+  }));
+  var W=1240,H=1754,pad=72;
+  function newPage(){
+    var cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    var ctx=cv.getContext("2d");
+    var grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,t.c1);grad.addColorStop(.55,t.cm);grad.addColorStop(1,t.c2);
+    ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+    ctx.textBaseline="top";ctx.fillStyle="#fff";
+    return {cv:cv,ctx:ctx,links:[]};
   }
-  /* 맨 위 오른쪽 음악 QR */
-  var bgmLink=(state.bgmLink||"").trim();
-  var bgmX=1664,bgmY=42,bgmW=W-pad-bgmX,bgmH=216;
-  ctx.save();
-  ctx.fillStyle="rgba(255,255,255,.18)";roundRect(ctx,bgmX,bgmY,bgmW,bgmH,26);ctx.fill();
-  ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=3;ctx.stroke();
-  ctx.fillStyle="#fff";ctx.font="42px 'Jua','Gowun Dodum',sans-serif";
-  ctx.fillText("🎵 AI 캠페인송",bgmX+30,bgmY+44);
-  ctx.font="700 29px 'Gowun Dodum','Malgun Gothic',sans-serif";
-  ctx.fillText(bgmLink?"배경음악 · QR 찍어 듣기":"링크를 넣으면 QR이 생겨요",bgmX+30,bgmY+112);
-  var bqx=W-pad-20-188,bqy=bgmY+14;
-  if(bgmLink){
-    ctx.fillStyle="#fff";roundRect(ctx,bqx-6,bqy-6,200,200,14);ctx.fill();
-    drawQr(ctx,bgmLink,bqx,bqy,188);
-  }else{
-    ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=3;ctx.setLineDash([10,8]);
-    roundRect(ctx,bqx,bqy,188,188,14);ctx.stroke();ctx.setLineDash([]);
-    ctx.fillStyle="#fff";ctx.font="700 22px 'Gowun Dodum','Malgun Gothic',sans-serif";ctx.textAlign="center";
-    ctx.fillText("링크를",bqx+94,bqy+58);ctx.fillText("넣으면",bqx+94,bqy+94);ctx.fillText("QR이 생겨요",bqx+94,bqy+130);
+  function text(ctx,str,x,y,maxW,size,font,align,lineH,maxLines){
+    ctx.font=(font==="jua"?size+"px 'Jua','Gowun Dodum',sans-serif"
+      :"700 "+size+"px 'Gowun Dodum','Malgun Gothic',sans-serif");
+    ctx.textAlign=align||"left";
+    var lines=wrapText(ctx,str,maxW);
+    if(maxLines)lines=lines.slice(0,maxLines);
+    lines.forEach(function(l,i){ctx.fillText(l,x,y+i*(lineH||size*1.35))});
     ctx.textAlign="left";
+    return y+lines.length*(lineH||size*1.35);
   }
-  ctx.restore();
-
-  /* 작품 8개를 가로 4칸 × 2줄로 배치. 왼쪽 그림은 카드 왼쪽에 꽉 차게 cover, 버튼은 오른쪽 위, QR은 오른쪽 아래 */
-  var y=312,cw=549,ch=424,gap=16,cols=4;
-  var reflectY=1200,reflectH=252,footerY=1496,finalH=H;
-  var reflectCols=[
-    {label:"한 줄 소개",text:state.intro},
-    {label:"진로 방향",text:state.direction},
-    {label:"앞으로의 계획",text:state.plan}
-  ].filter(function(c){return c.text});
-  var pending=works.filter(function(w){return w.img}).length;
-  function finish(){
-    if(reflectCols.length){
-      ctx.save();roundRect(ctx,pad,reflectY,W-pad*2,reflectH,26);ctx.clip();
-      ctx.fillStyle="rgba(255,255,255,.97)";ctx.fillRect(pad,reflectY,W-pad*2,reflectH);
-      ctx.fillStyle=t.accent;ctx.font="46px 'Jua','Gowun Dodum',sans-serif";
-      ctx.fillText("🧭 한 줄 소개와 나의 진로 방향",pad+32,reflectY+24);
-      var colW=(W-pad*2-60-44)/3;
-      reflectCols.forEach(function(c,i){
-        var x=pad+32+i*(colW+22),ry=reflectY+96;
-        ctx.fillStyle=t.accent;ctx.font="700 34px 'Gowun Dodum','Malgun Gothic',sans-serif";
-        ctx.fillText(c.label,x,ry);ry+=46;
-        ctx.fillStyle="#3f525c";ctx.font="700 34px 'Gowun Dodum','Malgun Gothic',sans-serif";
-        wrapText(ctx,c.text,colW).slice(0,2).forEach(function(l){ctx.fillText(l,x,ry);ry+=44});
-      });
-      ctx.restore();
-    }
-    ctx.fillStyle="#fff";ctx.globalAlpha=1;ctx.font="700 28px 'Gowun Dodum','Malgun Gothic',sans-serif";
-    ctx.fillText("미래사회와 진로설계 · Ⅱ-07 나의 진로 포트폴리오",pad,footerY);
-    var right="꿈의 데이터베이스, 완료!";
-    ctx.fillText(right,W-pad-ctx.measureText(right).width,footerY);
-    ctx.globalAlpha=1;
-    var out=document.createElement("canvas");out.width=W*SCALE;out.height=finalH*SCALE;
-    out.getContext("2d").drawImage(cv,0,0);
-    var a=document.createElement("a");
-    a.download=fname;
-    try{a.href=out.toDataURL("image/png")}catch(e){
-      toast("사진 주소 이미지 때문에 포스터 저장이 막혔어요. 대표 이미지를 파일로 올려 다시 저장해 주세요",4800);
-      return;
-    }
-    a.click();
-    toast((!state.intro||!state.direction||!state.plan
-      ?"✅ 저장했어요! 맨 아래 한 줄 소개·진로 방향·계획이 빠진 곳이 없는지 확인해 주세요. 맨 위 음악 QR을 찍으면 캠페인송을 들을 수 있고, 산출물 목록 복사도 함께 제출하세요."
-      :"✅ 가로 포스터 이미지를 저장했어요! 작품 QR 코드를 찍으면 링크를 열 수 있어요. 맨 위 음악 QR을 찍으면 캠페인송을 들을 수 있어요. 링크가 들어간 산출물 목록 복사를 구글 폼 기록 칸에 붙여넣으세요")
-      +" ("+fname+")",4600);
+  function coverImg(ctx,img,x,y,w,h){
+    var sc=Math.max(w/img.width,h/img.height),dw=img.width*sc,dh=img.height*sc;
+    ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
   }
-  function drawCard(w,i,img){
-    var x=pad+(i%cols)*(cw+gap),cy=y+Math.floor(i/cols)*(ch+gap);
-    ctx.save();roundRect(ctx,x,cy,cw,ch,24);ctx.clip();
-    ctx.fillStyle="rgba(255,255,255,.97)";ctx.fillRect(x,cy,cw,ch);
-    /* 왼쪽 그림: 카드 왼쪽에 꽉 차게 cover로 채움 */
-    var iw=300;
-    ctx.imageSmoothingEnabled=true;
-    if(img){
-      ctx.save();ctx.beginPath();ctx.rect(x,cy,iw,ch);ctx.clip();
-      var sc=Math.max(iw/img.width,ch/img.height);
-      var dw=img.width*sc,dh=img.height*sc;
-      ctx.drawImage(img,x+(iw-dw)/2,cy+(ch-dh)/2,dw,dh);
-      ctx.restore();
-    }else{
-      ctx.fillStyle="rgba(0,0,0,.07)";ctx.fillRect(x,cy,iw,ch);
-      ctx.font="58px sans-serif";ctx.textAlign="center";ctx.fillText("💎",x+iw/2,cy+ch/2-32);ctx.textAlign="left";
-    }
-    ctx.fillStyle="rgba(0,0,0,.08)";ctx.fillRect(x+iw,cy,2,ch);
-    var hasLink=!!(w.link||"").trim();
-    var tx=x+iw+18,tw=cw-iw-36;
-    /* 오른쪽 위: 작품 보러 가기 버튼 */
-    ctx.font="700 22px 'Gowun Dodum','Malgun Gothic',sans-serif";
-    var btnText="작품 보러 가기";
-    var bw=Math.min(ctx.measureText(btnText).width+32,tw);
-    ctx.fillStyle=hasLink?t.accent:"#c9d2d8";roundRect(ctx,x+cw-20-bw,cy+20,bw,46,23);ctx.fill();
-    ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(btnText,x+cw-20-bw/2,cy+31);ctx.textAlign="left";
-    /* 가운데: 단원명·작품명 (버튼·QR과 겹치지 않게) */
-    var ty=cy+76;
-    if(w.unit){ctx.fillStyle=t.accent;ctx.font="700 20px 'Gowun Dodum','Malgun Gothic',sans-serif";
-      wrapText(ctx,w.unit,tw).slice(0,2).forEach(function(l){ctx.fillText(l,tx,ty);ty+=25});}
-    ctx.fillStyle="#263238";ctx.font="700 29px 'Gowun Dodum','Malgun Gothic',sans-serif";
-    wrapText(ctx,w.title||"작품 제목",tw).slice(0,2).forEach(function(l){ctx.fillText(l,tx,ty);ty+=35});
-    /* 오른쪽 아래: QR 코드 */
-    var qx=x+cw-16-204,qy=cy+ch-232;
-    if(hasLink){
-      ctx.imageSmoothingEnabled=false;var qrOk=drawQr(ctx,w.link,qx,qy,204);
-      ctx.fillStyle=t.accent;ctx.font="700 22px 'Gowun Dodum','Malgun Gothic',sans-serif";ctx.textAlign="center";
-      ctx.fillText(qrOk?"QR 찍어 보기":"링크가 길어 QR이 없어요",qx+102,qy+208);
-      ctx.textAlign="left";
-    }else{
-      ctx.strokeStyle="#b9c9d1";ctx.lineWidth=3;ctx.setLineDash([10,8]);
-      roundRect(ctx,qx,qy,204,204,14);ctx.stroke();ctx.setLineDash([]);
-      ctx.fillStyle="#6b7a83";ctx.font="700 21px 'Gowun Dodum','Malgun Gothic',sans-serif";ctx.textAlign="center";
-      ctx.fillText("링크를",qx+102,qy+64);ctx.fillText("넣으면",qx+102,qy+100);ctx.fillText("QR이 생겨요",qx+102,qy+136);
-      ctx.fillStyle=t.accent;ctx.font="700 22px 'Gowun Dodum','Malgun Gothic',sans-serif";
-      ctx.fillText("QR 찍어 보기",qx+102,qy+208);
-      ctx.textAlign="left";
-    }
+  var pdfGroups=pageGroups(),pdfTotal=pdfGroups.length;
+  function foot(pg,n){
+    pg.ctx.fillStyle="#fff";pg.ctx.globalAlpha=.92;
+    text(pg.ctx,"미래사회와 진로설계 · Ⅱ-07 나의 진로 포트폴리오",pad,H-58,W-pad*2-140,25);
+    text(pg.ctx,n+" / "+pdfTotal,W-pad,H-58,120,25,null,"right");
+    pg.ctx.globalAlpha=1;
+  }
+  function drawCard(pg,w,x,y,cw,ch){
+    var ctx=pg.ctx,img=imgMap[w.title],link=(w.link||"").trim();
+    ctx.save();roundRect(ctx,x,y,cw,ch,26);ctx.clip();
+    ctx.fillStyle="rgba(255,255,255,.97)";ctx.fillRect(x,y,cw,ch);
+    /* 그림은 왼쪽 가득, 작품 이름·보러 가기는 오른쪽에 작게. 작품 QR 없음 — 카드 전체·버튼 링크로 열기 */
+    var iw=Math.floor(cw*.55);
+    ctx.fillStyle="#eef4f3";ctx.fillRect(x,y,iw,ch);
+    if(img){ctx.save();ctx.beginPath();ctx.rect(x,y,iw,ch);ctx.clip();
+      var sc=Math.min((iw-14)/img.width,(ch-14)/img.height),dw=img.width*sc,dh=img.height*sc;
+      ctx.drawImage(img,x+(iw-dw)/2,y+(ch-dh)/2,dw,dh);ctx.restore()}
+    else{ctx.font="56px sans-serif";ctx.textAlign="center";ctx.fillText("💎",x+iw/2,y+ch/2-30);ctx.textAlign="left"}
+    var tx=x+iw+20,textW=cw-iw-40,ty=y+26;
+    if(w.unit){ctx.fillStyle=t.accent;ty=text(ctx,w.unit,tx,ty,textW,21,null,"left",27,2)}
+    ctx.fillStyle="#263238";ty=text(ctx,w.title||"작품 제목",tx,ty+3,textW,30,null,"left",38,3);
+    ctx.font="700 23px 'Gowun Dodum','Malgun Gothic',sans-serif";
+    var btnText="작품 보러 가기 →",bw=Math.min(textW,ctx.measureText(btnText).width+34);
+    if(!link){ctx.fillStyle="#6b7a83";text(ctx,"링크를 넣으면 열려요",tx,y+ch-96,textW,20,null,"left",26,2)}
+    ctx.fillStyle=link?t.accent:"#c9d2d8";roundRect(ctx,tx,y+ch-64,bw,48,24);ctx.fill();
+    ctx.fillStyle="#fff";ctx.fillText(btnText,tx+17,y+ch-53);
+    if(link){pg.links.push({x:x,y:y,w:cw,h:ch,url:link})}
     ctx.restore();
   }
-  if(!works.length){
-    ctx.font="700 34px 'Gowun Dodum','Malgun Gothic',sans-serif";ctx.textAlign="center";
-    ctx.fillText("아직 작품 카드가 없어요",W/2,y+80);ctx.textAlign="left";
-    finish();return;
+  function partRows(i){return Math.ceil(worksInPart(i).length/2)}
+  function fitCardH(partIdxs,availH){
+    var rows=partIdxs.reduce(function(a,i){return a+partRows(i)},0);
+    if(!rows)return 430;
+    var fixed=partIdxs.reduce(function(a,i){return a+178+Math.max(0,partRows(i)-1)*20},0);
+    return Math.max(210,Math.min(430,Math.floor((availH-fixed)/rows)));
   }
-  if(!pending){works.forEach(function(w,i){drawCard(w,i,null)});finish();return}
-  works.forEach(function(w,i){
-    if(!w.img){drawCard(w,i,null);return}
-    var im=new Image();
-    if(/^https?:\/\//i.test(w.img))im.crossOrigin="anonymous";
-    im.referrerPolicy="no-referrer";
-    im.onload=function(){drawCard(w,i,im);if(--pending===0)finish()};
-    im.onerror=function(){drawCard(w,i,null);if(--pending===0)finish()};
-    im.src=w.img;
+  function drawPart(pg,i,y,cardH){
+    var ctx=pg.ctx,pt=state.parts[i]||{};
+    var ws=worksInPart(i);
+    var rows=partRows(i);
+    var headH=150,secH=rows?headH+rows*cardH+(rows-1)*20+28:headH+64;
+    ctx.save();
+    ctx.fillStyle="rgba(255,255,255,.16)";roundRect(ctx,pad,y,W-pad*2,secH,30);ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle="#fff";roundRect(ctx,pad+28,y+26,118,46,23);ctx.fill();
+    ctx.fillStyle=t.accent;text(ctx,partLabel(i),pad+87,y+35,118,27,null,"center",34,1);
+    ctx.fillStyle="#fff";
+    text(ctx,pt.topic||partLabel(i),pad+164,y+24,W-pad*2-192,40,"jua","left",50,1);
+    var ty=y+82;
+    if(pt.point)ty=text(ctx,"포인트: "+pt.point,pad+28,ty,W-pad*2-56,27,null,"left",34,1);
+    ctx.globalAlpha=.92;
+    text(ctx,"포함 내용: "+(titlesInPart(i).join(" · ")||"아직 작품이 없어요"),pad+28,ty+2,W-pad*2-56,24,null,"left",30,1);
+    ctx.globalAlpha=1;
+    ctx.restore();
+    var cw=(W-pad*2-56-20)/2,cx=pad+28,cy=y+headH;
+    if(!rows){ctx.fillStyle="#fff";text(ctx,"아직 이 Part에 넣은 작품이 없어요.",cx,cy-6,W-pad*2-56,26,null,"left",34,1)}
+    var items=ws.slice();
+    items.forEach(function(w,j){
+      drawCard(pg,w,cx+(j%2)*(cw+20),cy+Math.floor(j/2)*(cardH+20),cw,cardH);
+    });
+    return y+secH;
+  }
+  function pageHead(pg){
+    var who=[state.sid,state.sname].filter(Boolean).join(" ");
+    pg.ctx.fillStyle="#fff";
+    text(pg.ctx,state.theme||"나의 진로 포트폴리오",pad,44,W-pad*2-320,27,null,"left",34,1);
+    if(who)text(pg.ctx,who,W-pad,44,320,27,null,"right",34,1);
+    return 104;
+  }
+  var pages=[];
+  /* 1쪽 표지 */
+  (function(){
+    var pg=newPage(),ctx=pg.ctx;
+    text(ctx,"M Y   C A R E E R   P O R T F O L I O",W/2,64,W-pad*2,27,null,"center",34,1);
+    var ty=text(ctx,state.theme||"나의 진로 포트폴리오",W/2,116,W-pad*2,76,"jua","center",94,2);
+    ty=text(ctx,state.slogan||state.intro||"나를 대표하는 한 문장을 적어 보세요",W/2,ty+10,W-pad*2-80,38,null,"center",52,2);
+    var emb=emblemWork(),embImg=emb?imgMap[emb.title]:null;
+    var d=470,ex=(W-d)/2,ey=Math.max(ty+36,470);
+    ctx.save();
+    ctx.beginPath();ctx.arc(W/2,ey+d/2,d/2+14,0,Math.PI*2);
+    ctx.fillStyle="rgba(255,255,255,.55)";ctx.fill();
+    ctx.beginPath();ctx.arc(W/2,ey+d/2,d/2,0,Math.PI*2);ctx.clip();
+    if(embImg)coverImg(ctx,embImg,ex,ey,d,d);
+    else{ctx.fillStyle="rgba(255,255,255,.94)";ctx.fillRect(ex,ey,d,d);
+      ctx.fillStyle="#54666f";text(ctx,"엠블럼 작품 이미지를 넣으면 표지에 보여요",W/2,ey+d/2-44,d-90,30,null,"center",42,2)}
+    ctx.restore();
+    ty=ey+d+24;
+    ctx.fillStyle="#fff";
+    var bgmUrl=(state.bgmLink||"").trim();
+    if(bgmUrl){
+      /* 표지 음악 바로가기 탭: 엠블럼 캡션 줄 오른쪽에 흰 알약 버튼을 그리고 링크 주석을 검.
+         음표는 내장 폰트에 ♪ 글리프가 없어 도형으로 그림 */
+      var capText="나만의 엠블럼",tabText="배경음악 듣기";
+      ctx.font="700 27px 'Gowun Dodum','Malgun Gothic',sans-serif";
+      var capW=ctx.measureText(capText).width;
+      ctx.font="700 29px 'Gowun Dodum','Malgun Gothic',sans-serif";
+      var tabW=ctx.measureText(tabText).width+104,tabH=56;
+      var rowW=capW+34+tabW,rowX=(W-rowW)/2,tabX=rowX+capW+34,tabY=ty-11;
+      ctx.fillStyle="#fff";ctx.fillText(capText,rowX,ty);
+      ctx.save();
+      ctx.shadowColor="rgba(30,40,80,.28)";ctx.shadowBlur=12;ctx.shadowOffsetY=4;
+      ctx.fillStyle="rgba(255,255,255,.97)";roundRect(ctx,tabX,tabY,tabW,tabH,tabH/2);ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=2;roundRect(ctx,tabX,tabY,tabW,tabH,tabH/2);ctx.stroke();
+      var nx=tabX+30,ny=tabY+tabH/2;
+      ctx.fillStyle=t.accent;ctx.strokeStyle=t.accent;
+      ctx.beginPath();ctx.ellipse(nx,ny+11,8.5,6.5,-.35,0,Math.PI*2);ctx.fill();
+      ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(nx+8,ny+10);ctx.lineTo(nx+8,ny-15);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(nx+8,ny-15);ctx.quadraticCurveTo(nx+22,ny-11,nx+20,ny+1);
+      ctx.quadraticCurveTo(nx+15,ny-6,nx+8,ny-4);ctx.closePath();ctx.fill();
+      ctx.fillStyle=t.accent;ctx.fillText(tabText,tabX+56,tabY+13);
+      pg.links.push({x:tabX,y:tabY,w:tabW,h:tabH,url:bgmUrl});
+      ty+=34;
+    }else{
+      ty=text(ctx,"나만의 엠블럼",W/2,ty,W-pad*2,27,null,"center",34,1);
+    }
+    var chips=state.kw.filter(Boolean).map(function(k){return"# "+k});
+    if(state.dream)chips.push("🎯 "+state.dream);
+    if(chips.length){
+      ctx.font="700 30px 'Gowun Dodum','Malgun Gothic',sans-serif";
+      var widths=chips.map(function(c){return ctx.measureText(c).width+48});
+      var total=widths.reduce(function(a,b){return a+b},0)+(chips.length-1)*14;
+      var cx=(W-total)/2;ty+=18;
+      chips.forEach(function(c,j){
+        ctx.fillStyle="rgba(255,255,255,.22)";roundRect(ctx,cx,ty,widths[j],54,27);ctx.fill();
+        ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=2;ctx.stroke();
+        ctx.fillStyle="#fff";ctx.fillText(c,cx+24,ty+11);cx+=widths[j]+14;
+      });
+      ty+=54;
+    }
+    var who=[state.sid,state.sname].filter(Boolean).join(" ");
+    if(who)ty=text(ctx,who+"의 보물 상자",W/2,ty+22,W-pad*2,38,null,"center",48,1);
+    /* 목차 */
+    var tocH=98+state.parts.length*82+18,tocY=H-110-tocH;
+    ctx.save();roundRect(ctx,pad,tocY,W-pad*2,tocH,30);ctx.clip();
+    ctx.fillStyle="rgba(255,255,255,.97)";ctx.fillRect(pad,tocY,W-pad*2,tocH);
+    ctx.fillStyle=t.accent;text(ctx,"목차",pad+36,tocY+28,W-pad*2-72,40,"jua","left",50,1);
+    var ry=tocY+98;
+    state.parts.forEach(function(pt,i){
+      if(i>0){ctx.strokeStyle="#dbe4ea";ctx.lineWidth=2;ctx.setLineDash([7,6]);
+        ctx.beginPath();ctx.moveTo(pad+36,ry-8);ctx.lineTo(W-pad-36,ry-8);ctx.stroke();ctx.setLineDash([])}
+      ctx.fillStyle=t.accent;text(ctx,partLabel(i),pad+36,ry,130,29,null,"left",36,1);
+      ctx.fillStyle="#263238";
+      var ny=text(ctx,pt.topic||partLabel(i),pad+176,ry,W-pad*2-212,29,null,"left",37,1);
+      ctx.fillStyle="#54666f";
+      text(ctx,titlesInPart(i).join(" · ")||"아직 작품이 없어요",pad+176,ny+1,W-pad*2-212,24,null,"left",30,1);
+      ry+=82;
+    });
+    ctx.restore();
+    foot(pg,1);pages.push(pg);
+  })();
+  /* Part 페이지들 (2개 파트씩 한 쪽) */
+  pdfGroups.forEach(function(g,gi){
+    if(g.type!=="parts")return;
+    var pg=newPage(),y=pageHead(pg);
+    var ch=fitCardH(g.parts,H-110-y-(g.parts.length-1)*26);
+    g.parts.forEach(function(pi,k){
+      y=drawPart(pg,pi,y,ch)+(k<g.parts.length-1?26:0);
+    });
+    foot(pg,gi+1);pages.push(pg);
   });
+  /* 마지막 장: 성찰 */
+  (function(){
+    var pg=newPage(),ctx=pg.ctx,y=pageHead(pg);
+    var boxY=y+30,boxH=H-110-boxY;
+    ctx.save();roundRect(ctx,pad,boxY,W-pad*2,boxH,30);ctx.clip();
+    ctx.fillStyle="rgba(255,255,255,.97)";ctx.fillRect(pad,boxY,W-pad*2,boxH);
+    ctx.fillStyle=t.accent;text(ctx,"🧭 나의 성찰",pad+44,boxY+44,W-pad*2-88,46,"jua","left",58,1);
+    var cols=[{label:"한 줄 소개",text:state.intro},{label:"진로 방향",text:state.direction},
+              {label:"앞으로의 계획",text:state.plan}].filter(function(c){return c.text});
+    var ry=boxY+170;
+    if(!cols.length){
+      ctx.fillStyle="#54666f";
+      text(ctx,"2단계에서 한 줄 소개·진로 방향·앞으로의 계획을 적으면 성찰 장에 보여요.",W/2,ry,W-pad*2-120,32,null,"center",46,3);
+    }
+    cols.forEach(function(c){
+      ctx.fillStyle=t.accent;ry=text(ctx,c.label,pad+44,ry,W-pad*2-88,34,null,"left",44,1);
+      ctx.fillStyle="#3f525c";ry=text(ctx,c.text,pad+44,ry+8,W-pad*2-88,33,null,"left",50,8)+56;
+    });
+    ctx.restore();
+    foot(pg,pdfTotal);pages.push(pg);
+  })();
+  var pdfPages;
+  try{
+    pdfPages=pages.map(function(pg){
+      return {jpeg:dataUrlToBytes(pg.cv.toDataURL("image/jpeg",0.88)),w:W,h:H,links:pg.links};
+    });
+  }catch(e){
+    toast("사진 주소 이미지 때문에 PDF 저장이 막혔어요. 대표 이미지를 파일로 올려 다시 저장해 주세요",4800);
+    return;
+  }
+  var blob=buildPdf(pdfPages);
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=fname;a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  toast("✅ 표지 + Part 페이지 + 마지막 장, 총 "+pdfTotal+"페이지 PDF를 저장했어요! ("+fname+") PDF 속 작품 카드나 버튼을 누르면 작품이, 표지의 ‘배경음악 듣기’ 탭을 누르면 캠페인송이 열려요. 산출물 목록 복사도 함께 제출하세요.",5200);
 });
 
-renderThemes();renderWorks();renderPoster();if(state.bgmLink){bgmApplyLink(state.bgmLink,true)}else{bgmSetStatus()}
+
+$("addPartBtn").addEventListener("click",addPart);
+$("bookPrev").addEventListener("click",function(){showBookPage(bookPage-1)});
+$("bookNext").addEventListener("click",function(){showBookPage(bookPage+1)});
+(function(){
+  var sx=null;
+  var wrap=document.querySelector(".poster-wrap");
+  wrap.addEventListener("touchstart",function(e){sx=e.changedTouches[0].clientX},{passive:true});
+  wrap.addEventListener("touchend",function(e){
+    if(sx===null)return;
+    var dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(dx<-50)showBookPage(bookPage+1);
+    else if(dx>50)showBookPage(bookPage-1);
+  },{passive:true});
+  document.addEventListener("keydown",function(e){
+    var tag=(e.target&&e.target.tagName)||"";
+    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+    if(e.key==="ArrowRight")showBookPage(bookPage+1);
+    else if(e.key==="ArrowLeft")showBookPage(bookPage-1);
+  });
+})();
+renderThemes();renderPartInputs();renderWorks();initEmblemInput();renderPoster();showStage(1);if(state.bgmLink){bgmApplyLink(state.bgmLink,true)}else{bgmSetStatus()}
+
+/* ---------- 단계 이동 (2026-12-22): 앞뒤로 자유롭게 오가도 입력값은 그대로 유지됨 ---------- */
+var currentStage=1;
+function showStage(n){
+  currentStage=Math.max(1,Math.min(5,n));
+  Array.prototype.forEach.call(document.querySelectorAll(".stage-panel"),function(el){
+    el.classList.toggle("active",Number(el.getAttribute("data-stage"))===currentStage);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".steps button[data-goto]"),function(b){
+    var on=Number(b.getAttribute("data-goto"))===currentStage;
+    b.classList.toggle("on",on);
+    if(on)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"),function(b){
+  b.addEventListener("click",function(){showStage(Number(b.getAttribute("data-goto")))});
+});
+/* 파트 주제를 바꾸면 분류 화면의 Part 선택 이름도 바로 바뀜 */
+/* 분류 선택 칸 라벨: 주제 앞 [나의 약속] 같은 꼬리표는 빼고 보여 줘 끝말이 잘리지 않게 함 */
+function partSelectLabel(pi,pt){
+  var t=pt&&pt.topic?String(pt.topic).replace(/^\[[^\]]+\]\s*/,""):"";
+  return partLabel(pi)+(t?" — "+t:"");
+}
+function refreshPartSelectLabels(){
+  Array.prototype.forEach.call(document.querySelectorAll(".part-select"),function(sel){
+    Array.prototype.forEach.call(sel.options,function(op,pi){
+      var pt=state.parts[pi];
+      op.textContent=partSelectLabel(pi,pt);op.title=partLabel(pi)+(pt&&pt.topic?" — "+pt.topic:"");
+    });
+  });
+}
+/* 3단계 배치 현황 + 4단계 요약: 미리보기가 바뀔 때마다 함께 갱신 */
+function renderPartStatus(){
+  var box=$("partStatus");
+  if(box){
+    box.innerHTML=state.parts.map(function(pt,i){
+      var ts=titlesInPart(i);
+      return '<div class="status-card"><div class="st-head"><span>'+partLabel(i)+'</span><span class="st-count">작품 '+ts.length+'개</span></div>'+
+        '<div class="st-topic">'+esc(pt.topic||"주제를 아직 정하지 않았어요")+"</div>"+
+        '<div class="st-works">'+esc(ts.join(" · ")||"아직 작품이 없어요")+"</div></div>";
+    }).join("");
+  }
+  var ms=$("makeSummary");
+  if(ms){
+    var cards=cardWorks(),linked=cards.filter(function(w){return (w.link||"").trim()}).length;
+    var emb=emblemWork();
+    ms.innerHTML="대표색 <b>"+curTheme().name+"</b> · 파트 <b>"+state.parts.length+"개</b> · 작품 카드 <b>"+cards.length+"개</b> 중 링크 넣은 카드 <b>"+linked+"개</b><br>"+
+      "표지 엠블럼 링크 <b>"+((emb&&(emb.link||"").trim())?"넣음 ✓":"아직 없음 (2단계 표지 꾸미기에서 넣어요)")+"</b> · 캠페인송 배경음악 링크 <b>"+(state.bgmLink?"넣음 ✓":"아직 없음 (2단계 표지 꾸미기에서 넣어요)")+"</b><br>"+
+      "PDF는 표지 + Part 페이지 + 마지막 장, 총 <b>"+pageGroups().length+"페이지</b>로 저장돼요.";
+  }
+  refreshPartSelectLabels();
+}
 /* 도움말·미리보기·제출 방법 팝업 */
 function openModal(id){var m=$(id);if(m)m.classList.add("open")}
 function closeModal(m){
