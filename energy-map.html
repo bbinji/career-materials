@@ -651,6 +651,27 @@ svg.map{height:clamp(523px,calc(100vh - 390px),690px)}
 @media(min-width:1220px) and (max-width:1250px) and (max-height:820px){
   svg.map{height:clamp(440px,calc(100vh - 320px),532px)}
 }
+
+/* 하단 출처·버튼 글씨 확대 (태블릿 가독성) */
+body{padding-top:2px}
+header{margin-bottom:2px}
+.tabs{margin:0 0 4px}
+.map-footer-note{font-size:15px;line-height:1.45;margin-top:6px}
+.panel .official,.panel .directions{font-size:16.5px;padding:7px 13px}
+.panel .src{font-size:14.5px}
+.src-link,.src-nolink{font-size:14.5px;padding:4px 12px}
+
+/* 키운 글씨만큼 지도 높이 조정해 한 화면 유지 */
+@media(min-height:980px){svg.map{height:clamp(511px,calc(100vh - 402px),678px)}}
+@media(min-height:941px) and (max-height:979px){svg.map{height:clamp(527px,calc(100vh - 403px),576px)}}
+@media(max-width:1600px) and (min-height:941px) and (max-height:979px){svg.map{height:clamp(506px,calc(100vh - 424px),555px)}}
+@media(min-height:901px) and (max-height:940px){svg.map{height:clamp(472px,calc(100vh - 431px),509px)}}
+@media(min-width:1700px) and (min-height:901px) and (max-height:940px){svg.map{height:clamp(487px,calc(100vh - 403px),537px)}}
+@media(min-width:1600px) and (max-height:900px) and (min-height:821px){svg.map{height:clamp(402px,calc(100vh - 423px),477px)}}
+@media(min-width:1700px) and (max-height:900px) and (min-height:821px){svg.map{height:clamp(418px,calc(100vh - 407px),493px)}}
+@media(min-width:1251px) and (max-width:1350px) and (min-height:821px) and (max-height:900px){svg.map{height:clamp(340px,calc(100vh - 490px),410px)}}
+@media(min-width:1101px) and (max-width:1250px) and (min-height:821px) and (max-height:900px){svg.map{height:clamp(320px,calc(100vh - 520px),380px)}}
+@media(max-width:1500px) and (min-height:980px){svg.map{height:clamp(480px,calc(100vh - 470px),610px)}}
 </style>
 </head>
 <body>
@@ -729,8 +750,8 @@ svg.map{height:clamp(523px,calc(100vh - 390px),690px)}
       </div>
     </div>
   </div>
-  <p class="mapnote bottomnote map-footer-note">※ 실제 <b>행정구역 경계</b> 위에 시설 주소를 기준으로 위치를 표시했습니다. 포승읍 시설 4곳은 실제 위치가 가까워, 작은 점이 실제 위치이고 번호 핀은 연결선을 따라 벌려 놓았습니다. 점선 핀은 아직 <b>건설 예정</b>인 시설입니다. 거리는 용이중학교에서 시설까지의 <b>직선거리</b>라 실제 이동 거리와 다릅니다.<br>
-          경계 출처: 본 데이터는 통계청 통계지리정보서비스(SGIS, https://sgis.kostat.go.kr)에서 공공누리 제1유형으로 개방한 행정동 경계를 가공한 것이며(가공: vuski/admdongkor, https://github.com/vuski/admdongkor, 2026-10-01 기준), CC BY 4.0으로 배포됩니다. 행정동을 시·군 단위로 합치고 화면 표시용으로 단순화했습니다.</p>
+  <p class="mapnote bottomnote map-footer-note">※ <b>행정구역 경계</b>에 시설 주소 기준으로 표시했습니다. 포승읍 4곳은 작은 점이 실제 위치이고 번호 핀은 벌려 놓았습니다. 점선 핀은 <b>건설 예정</b>, 거리는 <b>직선거리</b>입니다.<br>
+          경계 출처: 통계청 SGIS(sgis.kostat.go.kr) 공공누리 제1유형 행정동 경계 가공(vuski/admdongkor, 2026-10-01, CC BY 4.0) — 시·군 단위로 합치고 단순화했습니다.</p>
 </section>
 
 <!-- ===== 에너지 정보 탭 ===== -->
